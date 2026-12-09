@@ -6,6 +6,13 @@ export type Question = {
   variantes?: string[];     // autres réponses acceptées
   contexte?: string;        // phrase dite après la bonne réponse
   image?: string;           // URL d'une image (questions image)
+  niveau?: 1 | 2 | 3;       // 1 facile, 2 moyen, 3 costaud (voir data/README.md)
+  source?: string;          // provenance (club-paris:…, clubs:…, openquizzdb:…)
+  statut?: 'brut' | 'relu'; // brut = reprise automatique à relire
+  rang?: number;            // Quatre à la suite : position dans la série (1 à 4)
+  serie?: string;           // Quatre à la suite : identifiant de la série d'origine
+  indices?: string[];       // Face-à-face : indices lus, du plus dur au plus facile
+  date_actu?: string;       // questions d'actualité : date (AAAA-MM), retirée après 2 ans
 };
 
 export type Joueur = {
