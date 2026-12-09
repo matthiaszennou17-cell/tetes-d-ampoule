@@ -1,0 +1,15 @@
+/* Habillage provisoire : toute l'identité visuelle (couleurs, police, arrondis) est ici, en attendant la vraie charte. */
+:root {
+  --fond: #0d1030;
+  --fond2: #161a45;
+  --carte: #1e2358;
+  --texte: #f4f1ea;
+  --discret: #9aa0d0;
+  --ampoule: #ffd23f;
+  --menthe: #3bceac;
+  --rouge: #ee4266;
+  --rayon: 18px;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--texte);
+  background: radial-gradient(1200px 700px at 30% 0%, #23296b 0%, var(--fond) 60%) fixed;
+}

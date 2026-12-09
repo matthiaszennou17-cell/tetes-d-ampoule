@@ -1,0 +1,11 @@
+@import './theme.css';
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button {
+  font: inherit; border: 0; border-radius: 999px; padding: .8em 1.6em; cursor: pointer;
+  background: var(--ampoule); color: #1b1600; font-weight: 800;
+}
+button[disabled] { opacity: .4; cursor: default; }
+button.secondaire { background: transparent; color: var(--texte); border: 2px solid #ffffff44; }
+input, select { font: inherit; padding: .6em .8em; border-radius: 12px; border: 2px solid #ffffff33; background: #0b0e28; color: var(--texte); }
+.discret { color: var(--discret); font-size: .9em; }

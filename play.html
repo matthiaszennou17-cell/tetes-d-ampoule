@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0d1030" />
+  <title>Têtes d'Ampoule · buzzer</title>
+  <script src="/vendor/ably.min.js"></script>
+</head>
+<body data-ecran="rejoindre">
+  <header class="haut">
+    <span class="pastille"></span><strong id="mon-nom"></strong>
+    <span id="mon-score" class="score"></span>
+    <span id="reseau" class="reseau"></span>
+  </header>
+  <p id="info" class="info"></p>
+
+  <section class="ecran rejoindre">
+    <h1>💡 Têtes d'Ampoule</h1>
+    <p>Partie <strong id="code-partie"></strong></p>
+    <form id="form-rejoindre">
+      <input id="nom" maxlength="16" placeholder="Ton prénom" autocomplete="given-name" required />
+      <button type="submit">Rejoindre</button>
+    </form>
+    <p class="discret">Autorise le micro : tu répondras à voix haute.</p>
+  </section>
+
+  <section class="ecran buzzer-ecran">
+    <button id="buzzer" class="buzzer" disabled>BUZZ</button>
+    <p id="sous-buzzer" class="sous"></p>
+  </section>
+
+  <section class="ecran micro">
+    <div class="micro-icone">🎙️</div>
+    <h2>À toi ! Réponds maintenant</h2>
+    <div class="chrono"><span id="chrono-joueur"></span></div>
+    <p id="entendu" class="entendu"></p>
+  </section>
+
+  <section class="ecran clavier">
+    <h2>À toi ! Tape ta réponse</h2>
+    <div class="chrono"><span id="chrono-joueur-c"></span></div>
+    <form id="form-reponse">
+      <input id="reponse-texte" autocomplete="off" autocapitalize="off" />
+      <button type="submit">Valider</button>
+    </form>
+  </section>
+
+  <section class="ecran message attente"><p id="message" class="gros-message">Connexion…</p></section>
+  <p id="alerte" class="alerte"></p>
+  <script type="module" src="/src/phone/main.ts"></script>
+</body>
+</html>

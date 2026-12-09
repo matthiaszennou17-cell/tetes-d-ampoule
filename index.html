@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Têtes d'Ampoule · écran principal</title>
+  <script src="/vendor/ably.min.js"></script>
+  <script src="/vendor/qrcode.js"></script>
+</head>
+<body data-phase="accueil">
+  <header class="bandeau">
+    <div class="logo"><span class="ampoule-mini">💡</span> Têtes d'Ampoule</div>
+    <div id="manche-info"></div>
+    <div class="code-box">Code <strong id="code">····</strong></div>
+    <div id="reseau" class="reseau"></div>
+  </header>
+
+  <main>
+    <section class="scene">
+      <div id="volt" class="volt-box"></div>
+
+      <div class="accueil">
+        <h1>Rejoignez la partie</h1>
+        <div id="qr" class="qr"></div>
+        <p id="lien" class="lien"></p>
+        <p id="nb-joueurs" class="nb"></p>
+        <div class="reglages">
+          <label>Réponses des joueurs
+            <select id="voix-joueurs">
+              <option value="speechmatics">À la voix (Speechmatics)</option>
+              <option value="texte">Au clavier (test)</option>
+            </select>
+          </label>
+          <span id="voix-volt" class="discret"></span>
+        </div>
+        <div class="actions">
+          <button id="btn-lancer" class="gros" disabled>Lancer la manche 1</button>
+          <button id="reprendre" class="secondaire" hidden>Reprendre la partie interrompue</button>
+        </div>
+      </div>
+
+      <div class="plateau">
+        <div class="entete-question"><span id="valeur" class="valeur"></span><span id="theme" class="theme"></span></div>
+        <p id="question" class="question"></p>
+        <p id="reponse" class="reponse"></p>
+        <div id="repondant" class="repondant" hidden>
+          <div class="qui"><span class="pastille"></span><span id="repondant-nom"></span></div>
+          <div class="chrono"><span id="chrono"></span></div>
+          <p id="transcription" class="transcription"></p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="cote">
+      <h2>Joueurs</h2>
+      <ol id="joueurs" class="joueurs"></ol>
+      <details class="journal-box"><summary>Journal</summary><ol id="journal" class="journal"></ol></details>
+    </aside>
+  </main>
+  <script type="module" src="/src/console/main.ts"></script>
+</body>
+</html>

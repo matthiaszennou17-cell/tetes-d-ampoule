@@ -1,0 +1,29 @@
+@import './base.css';
+html, body { height: 100%; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.haut { display: flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+.haut .pastille { width: 14px; height: 14px; border-radius: 50%; background: var(--c, var(--ampoule)); }
+.haut .score { margin-left: auto; font-weight: 900; color: var(--ampoule); }
+.reseau { font-size: .7rem; color: var(--discret); }
+.info { color: var(--discret); text-align: center; min-height: 1.2em; margin: 6px 0; }
+.ecran { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+body[data-ecran="rejoindre"] .rejoindre, body[data-ecran="buzzer"] .buzzer-ecran, body[data-ecran="micro"] .micro,
+body[data-ecran="clavier"] .clavier, body[data-ecran="message"] .message, body[data-ecran="attente"] .attente, body[data-ecran="refus"] .message { display: flex; }
+body[data-ecran="rejoindre"] .haut, body[data-ecran="rejoindre"] .info { visibility: hidden; }
+form { display: grid; gap: 12px; width: min(340px, 90vw); }
+.buzzer {
+  width: min(72vw, 340px); aspect-ratio: 1; border-radius: 50%; font-size: 2.6rem; letter-spacing: .1em;
+  background: radial-gradient(circle at 35% 30%, #ffffff55, transparent 45%), var(--c, var(--ampoule)); color: #0d1030;
+  box-shadow: 0 14px 0 #0006, 0 0 0 10px #ffffff14; transition: transform .08s, box-shadow .08s, filter .2s; touch-action: manipulation;
+}
+.buzzer[disabled] { filter: grayscale(.85) brightness(.55); opacity: 1; }
+.buzzer.actif { animation: pulse 1.4s infinite; }
+.buzzer.appuye { transform: translateY(10px); box-shadow: 0 4px 0 #0006, 0 0 0 10px #ffffff14; }
+@keyframes pulse { 50% { box-shadow: 0 14px 0 #0006, 0 0 0 22px #ffffff10; } }
+.sous { color: var(--discret); font-size: 1.1rem; }
+.micro-icone { font-size: 4rem; animation: pulse 1s infinite; border-radius: 50%; }
+.chrono { width: 80%; height: 10px; background: #ffffff22; border-radius: 99px; overflow: hidden; }
+.chrono span { display: block; height: 100%; width: 100%; background: var(--c, var(--ampoule)); }
+.entendu { font-size: 1.4rem; font-style: italic; min-height: 2em; }
+.gros-message { font-size: 1.6rem; font-weight: 800; padding: 0 10px; }
+.alerte { color: var(--rouge); text-align: center; min-height: 1em; font-size: .9rem; }
