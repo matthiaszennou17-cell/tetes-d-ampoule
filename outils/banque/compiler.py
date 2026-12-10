@@ -131,6 +131,15 @@ for q in json.load(open(os.path.join(SRC, 'openquizzdb.json'))):
 for q in json.load(open(os.path.join(SRC, 'international.json'))):
     neuf.append({'id': 'i' + q['id'], 'theme': q.get('theme', ''), 'bloc': 'international', 'texte': q['texte'], 'reponse': q['reponse'], 'variantes': q.get('variantes', []), 'contexte': q.get('contexte'), 'niveau': q.get('niveau', 2), 'source': q['source'], 'statut': 'brut'})
 
+# Actualité (tâche « Actu du mois ») : retirée après 24 mois
+import datetime, glob as _glob
+_auj = datetime.date.today(); _limite = f'{_auj.year - 2:04d}-{_auj.month:02d}'
+for f in sorted(_glob.glob(os.path.join(SRC, 'actu', '*.json'))):
+    for q in json.load(open(f)):
+        if q.get('date_actu', '9999') < _limite:
+            continue
+        neuf.append({**q, 'bloc': 'actu', 'statut': q.get('statut', 'brut')})
+
 def dedoublonner(lst):
     vus, out = set(), []
     for q in lst:
