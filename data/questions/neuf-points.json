@@ -69539,5 +69539,826 @@
   "source": "opentdb:ot_0533",
   "statut": "brut",
   "points": 2
+ },
+ {
+  "id": "actu-2026-11-001",
+  "theme": "Actu États-Unis",
+  "texte": "Aux élections de mi-mandat du 3 novembre, Donald Trump a perdu le Congrès : quel parti a remporté à la fois la Chambre et le Sénat ?",
+  "reponse": "Le Parti démocrate",
+  "variantes": [
+   "Parti démocrate",
+   "Les démocrates",
+   "Démocrates",
+   "Démocrate"
+  ],
+  "contexte": "Le 3 novembre 2026, les démocrates reprennent la majorité dans les deux chambres du Congrès, mettant fin à la majorité républicaine.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-002",
+  "theme": "Actu États-Unis",
+  "texte": "Aux midterms de novembre, Keisha Lance Bottoms est devenue la première femme noire élue gouverneure de l'histoire américaine, dans quel État ?",
+  "reponse": "La Géorgie",
+  "variantes": [
+   "Géorgie",
+   "Georgia"
+  ],
+  "contexte": "Keisha Lance Bottoms, ancienne maire d'Atlanta, a battu le républicain Rick Jackson le 3 novembre 2026.",
+  "niveau": 3,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 3
+ },
+ {
+  "id": "actu-2026-11-003",
+  "theme": "Actu États-Unis",
+  "texte": "Gina Hinojosa est devenue en novembre la première démocrate élue gouverneure depuis 1990 dans le plus grand État républicain du pays : lequel ?",
+  "reponse": "Le Texas",
+  "variantes": [
+   "Texas"
+  ],
+  "contexte": "Le même soir, James Talarico est devenu le premier démocrate élu sénateur du Texas depuis 1988.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-004",
+  "theme": "Actu États-Unis",
+  "texte": "Soupçonnée d'espionnage pour la Chine, une liaison a poussé Jensen Huang à démissionner, avant d'être rappelé deux semaines plus tard, à la tête de quel géant des puces ?",
+  "reponse": "Nvidia",
+  "variantes": [
+   "NVIDIA"
+  ],
+  "contexte": "Jensen Huang a démissionné le 12 novembre 2026 puis a été réinstallé comme PDG de Nvidia le 23 novembre.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-005",
+  "theme": "Actu États-Unis",
+  "texte": "Le 19 novembre, la plus grosse introduction en Bourse de l'histoire, 81 milliards levés, est celle du créateur de l'IA Claude : quel est son nom ?",
+  "reponse": "Anthropic",
+  "contexte": "Anthropic a levé environ 81 milliards de dollars pour une valorisation de 1 750 milliards ; l'action est repassée sous son prix d'introduction le 24 novembre.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-006",
+  "theme": "Actu États-Unis",
+  "texte": "Sorti le 19 novembre, il a dépassé 2,3 milliards de dollars de ventes et signé le plus gros lancement culturel de l'histoire : quel jeu vidéo de Rockstar ?",
+  "reponse": "GTA VI",
+  "variantes": [
+   "GTA 6",
+   "Grand Theft Auto VI",
+   "Grand Theft Auto 6",
+   "GTA"
+  ],
+  "contexte": "Il bat de plus de 600 millions de dollars le précédent record de Call of Duty: Modern Warfare II (2022).",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-007",
+  "theme": "Actu États-Unis",
+  "texte": "Vendu 190 millions de dollars chez Sotheby's à New York, le tableau « Marronniers en fleurs » a battu le record de quel peintre néerlandais ?",
+  "reponse": "Vincent van Gogh",
+  "variantes": [
+   "Van Gogh"
+  ],
+  "contexte": "Peint en 1890, il dépasse les 117 millions de dollars payés en 2022 pour « Verger avec cyprès ».",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-008",
+  "theme": "Actu États-Unis",
+  "texte": "Avec 26 buts, il est le premier joueur de l'histoire de la MLS à finir deux fois de suite meilleur buteur, sous le maillot de l'Inter Miami : qui ?",
+  "reponse": "Lionel Messi",
+  "variantes": [
+   "Messi"
+  ],
+  "contexte": "Messi reçoit le Soulier d'or de la MLS 2026 le 8 novembre.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-009",
+  "theme": "Actu États-Unis",
+  "texte": "Mort le 28 novembre à 85 ans, Mike Love était le chanteur de « Surfin' USA » et « Kokomo » avec quel groupe californien ?",
+  "reponse": "The Beach Boys",
+  "variantes": [
+   "Beach Boys",
+   "Les Beach Boys"
+  ],
+  "contexte": "Mike Love était membre fondateur des Beach Boys aux côtés de ses cousins Wilson.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/D%C3%A9c%C3%A8s_en_novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-010",
+  "theme": "Actu États-Unis",
+  "texte": "En novembre, les États-Unis ont officiellement perdu leur statut de pays débarrassé de quelle maladie infantile, après plus de 5 700 cas en 2026 ?",
+  "reponse": "La rougeole",
+  "variantes": [
+   "Rougeole"
+  ],
+  "contexte": "L'Organisation panaméricaine de la santé a retiré ce statut aux États-Unis, au Mexique et à la Bolivie le 17 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-011",
+  "theme": "Actu États-Unis",
+  "texte": "Pour la première fois en cent éditions, la grande parade Macy's de New York a été reportée à cause d'une tempête : la parade de quelle fête ?",
+  "reponse": "Thanksgiving",
+  "variantes": [
+   "Action de grâce",
+   "Le Thanksgiving"
+  ],
+  "contexte": "La 100e parade Macy's de Thanksgiving, prévue le 26 novembre, a été décalée au 28 novembre.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-012",
+  "theme": "Actu États-Unis",
+  "texte": "Au sommet de l'APEC à Shenzhen, Donald Trump et Xi Jinping ont tenu leur première réunion à trois avec quel autre dirigeant ?",
+  "reponse": "Vladimir Poutine",
+  "variantes": [
+   "Poutine",
+   "Putin"
+  ],
+  "contexte": "La rencontre du 19 novembre 2026 a débouché sur une déclaration commune sur la guerre nucléaire, le pétrole et la réforme de l'ONU.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-013",
+  "theme": "Actu États-Unis",
+  "texte": "Envoyé spécial de Donald Trump pour les négociations entre l'Ukraine et la Russie, il est aussi son gendre : qui est-ce ?",
+  "reponse": "Jared Kushner",
+  "variantes": [
+   "Kushner"
+  ],
+  "contexte": "Le 12 novembre 2026, Zelensky et Jared Kushner annoncent que les Européens rejoindront les futures négociations de paix.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-014",
+  "theme": "Actu États-Unis",
+  "texte": "Début décembre, la Chambre des représentants a voté une loi permettant aux victimes d'attaquer l'État pour la rétention des dossiers de quel financier ?",
+  "reponse": "Jeffrey Epstein",
+  "variantes": [
+   "Epstein"
+  ],
+  "contexte": "L'Epstein Files Transparency Act II a été adopté par la Chambre le 1er décembre 2026.",
+  "niveau": 1,
+  "date_actu": "2026-12",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/December_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-015",
+  "theme": "Actu États-Unis",
+  "texte": "Le régulateur américain a autorisé jusqu'à un million de satellites pour des centres de données en orbite, au profit de quelle entreprise d'Elon Musk ?",
+  "reponse": "SpaceX",
+  "variantes": [
+   "Space X"
+  ],
+  "contexte": "La FCC a donné son feu vert le 26 novembre 2026 malgré les craintes sur les débris spatiaux.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-016",
+  "theme": "Actu États-Unis",
+  "texte": "Fraude bancaire, vol de secrets industriels, contournement des sanctions contre l'Iran : un jury de Brooklyn a reconnu coupable quel géant chinois des télécoms ?",
+  "reponse": "Huawei",
+  "contexte": "Huawei et trois filiales ont été reconnus coupables de 10 chefs d'accusation sur 12 le 25 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-017",
+  "theme": "Actu États-Unis",
+  "texte": "Lancée par la NASA en 1977, quelle sonde est devenue le 18 novembre le premier objet humain situé à un jour-lumière de la Terre ?",
+  "reponse": "Voyager 1",
+  "variantes": [
+   "Voyager",
+   "Voyager un"
+  ],
+  "contexte": "Voyager 1 est l'objet humain le plus éloigné de la Terre depuis 1998.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/Novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-018",
+  "theme": "Actu États-Unis",
+  "texte": "Couronnée chez elle à San Juan, Jennifer Barreto, première mère de famille élue Miss Univers, représentait quelle île américaine des Caraïbes ?",
+  "reponse": "Porto Rico",
+  "variantes": [
+   "Puerto Rico"
+  ],
+  "contexte": "Elle est la sixième Portoricaine à remporter le titre, le 24 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-019",
+  "theme": "Actu États-Unis",
+  "texte": "Dans le golfe d'Oman, l'armée américaine a tiré sur un cargo qui tentait de forcer son blocus des ports de quel pays ?",
+  "reponse": "L'Iran",
+  "variantes": [
+   "Iran"
+  ],
+  "contexte": "Le 26 novembre 2026, le CENTCOM a immobilisé le cargo Pacific Archer ; les États-Unis bombardent aussi l'île iranienne de Qeshm en novembre.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-020",
+  "theme": "Actu États-Unis",
+  "texte": "L'agence américaine du médicament impose un avertissement sur un risque de cécité pour les médicaments amaigrissants à base de sémaglutide, dont le plus célèbre porte quel nom ?",
+  "reponse": "Ozempic",
+  "variantes": [
+   "Wegovy",
+   "Sémaglutide"
+  ],
+  "contexte": "La FDA a demandé le 10 novembre 2026 d'ajouter ce risque de neuropathie optique aux notices des GLP-1 (sémaglutide, tirzépatide).",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-021",
+  "theme": "Actu États-Unis",
+  "texte": "Surnommé le « Quad God », l'Américain Ilia Malinin a battu fin novembre au Japon le record du monde du programme court dans quel sport ?",
+  "reponse": "Le patinage artistique",
+  "variantes": [
+   "Patinage artistique",
+   "Patinage"
+  ],
+  "contexte": "Avec 114,81 points au Trophée NHK, il bat le record de Nathan Chen datant des JO de 2022.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-022",
+  "theme": "Actu États-Unis",
+  "texte": "La FIFA a confirmé que les États-Unis, le Mexique, le Costa Rica et la Jamaïque accueilleront ensemble en 2031 quelle compétition ?",
+  "reponse": "La Coupe du monde féminine",
+  "variantes": [
+   "Coupe du monde féminine",
+   "Mondial féminin",
+   "Coupe du monde féminine de football"
+  ],
+  "contexte": "Annonce du 23 novembre 2026 ; l'édition 2035 ira au Royaume-Uni.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-023",
+  "theme": "Actu États-Unis",
+  "texte": "Avec 119 millions de dollars dès son premier week-end, « Lever de soleil sur la moisson » domine le box-office américain : c'est le nouveau film de quelle saga ?",
+  "reponse": "Hunger Games",
+  "variantes": [
+   "The Hunger Games",
+   "Les Hunger Games"
+  ],
+  "contexte": "Le film reste numéro un trois week-ends de suite, du 22 novembre au 6 décembre 2026.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/List_of_2026_box_office_number-one_films_in_the_United_States",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-024",
+  "theme": "Actu États-Unis",
+  "texte": "Meilleur démarrage de l'histoire pour un film non anglophone aux États-Unis, « Minus Zero » met en scène quel monstre japonais ?",
+  "reponse": "Godzilla",
+  "contexte": "Godzilla Minus Zero a pris la tête du box-office le 8 novembre 2026 avec 30,6 millions de dollars.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/List_of_2026_box_office_number-one_films_in_the_United_States",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-025",
+  "theme": "Actu États-Unis",
+  "texte": "Le chef du Pentagone Pete Hegseth a signé un accord militaire avec Delcy Rodríguez, présidente par intérim de quel pays ?",
+  "reponse": "Le Venezuela",
+  "variantes": [
+   "Venezuela"
+  ],
+  "contexte": "L'accord du 18 novembre 2026 prévoit entraînements communs et partage de renseignement.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-026",
+  "theme": "Actu monde",
+  "texte": "L'acteur britannique de « Twilight » et de « The Batman » a été choisi en novembre pour incarner le nouveau James Bond : qui est-ce ?",
+  "reponse": "Robert Pattinson",
+  "variantes": [
+   "Pattinson"
+  ],
+  "contexte": "L'annonce a été faite le 16 novembre 2026.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-027",
+  "theme": "Actu monde",
+  "texte": "Sacré au Grand Prix de Mexico à 20 ans, plus jeune champion du monde de Formule 1 de l'histoire, quel pilote italien de Mercedes ?",
+  "reponse": "Kimi Antonelli",
+  "variantes": [
+   "Andrea Kimi Antonelli",
+   "Antonelli"
+  ],
+  "contexte": "Premier Italien champion du monde depuis Alberto Ascari en 1953 ; Mercedes remporte aussi le titre constructeurs.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-028",
+  "theme": "Actu monde",
+  "texte": "En battant Alexander Zverev en finale, quel Espagnol a enfin remporté le Masters de fin de saison, les ATP Finals ?",
+  "reponse": "Carlos Alcaraz",
+  "variantes": [
+   "Alcaraz"
+  ],
+  "contexte": "Victoire 6-2, 7-6 le 22 novembre 2026, son premier titre aux ATP Finals.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-029",
+  "theme": "Actu monde",
+  "texte": "Avec un huitième titre mondial en MotoGP, quel pilote espagnol de Ducati a égalé le record historique de Giacomo Agostini ?",
+  "reponse": "Marc Márquez",
+  "variantes": [
+   "Marquez",
+   "Márquez"
+  ],
+  "contexte": "Le titre est assuré au Grand Prix du Portugal le 22 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-030",
+  "theme": "Actu monde",
+  "texte": "En Ligue des nations, l'Espagne restait sur 43 matches sans défaite, record mondial ; quelle équipe a mis fin à la série en gagnant 3-2 ?",
+  "reponse": "L'Angleterre",
+  "variantes": [
+   "Angleterre",
+   "England"
+  ],
+  "contexte": "Le match a eu lieu le 15 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-031",
+  "theme": "Actu monde",
+  "texte": "Arrivé dans son train blindé, quel dirigeant a effectué début décembre à Pékin sa première visite d'État en Chine ?",
+  "reponse": "Kim Jong-un",
+  "variantes": [
+   "Kim Jong Un",
+   "Kim Jong-Un"
+  ],
+  "contexte": "Le dirigeant nord-coréen arrive à Pékin le 1er décembre 2026 pour parler commerce et économie.",
+  "niveau": 1,
+  "date_actu": "2026-12",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/December_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-032",
+  "theme": "Actu monde",
+  "texte": "Les législatives espagnoles du 29 novembre, gagnées par la droite d'Alberto Núñez Feijóo, annoncent la fin du mandat de quel Premier ministre socialiste ?",
+  "reponse": "Pedro Sánchez",
+  "variantes": [
+   "Sanchez",
+   "Sánchez"
+  ],
+  "contexte": "Le Parti populaire arrive en tête mais devrait avoir besoin de Vox pour gouverner.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-033",
+  "theme": "Actu monde",
+  "texte": "Première condamnation d'un État pour génocide : la Cour internationale de justice a jugé que la Birmanie avait commis ce crime contre quelle minorité musulmane ?",
+  "reponse": "Les Rohingyas",
+  "variantes": [
+   "Rohingyas",
+   "Rohingya"
+  ],
+  "contexte": "Décision du 19 novembre 2026, sur la répression de 2017.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/Novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-034",
+  "theme": "Actu monde",
+  "texte": "Frappé trois fois en quatre jours par des drones ukrainiens mi-novembre, quel ouvrage relie la Russie à la péninsule annexée en 2014 ?",
+  "reponse": "Le pont de Crimée",
+  "variantes": [
+   "Pont de Crimée",
+   "Pont de Kertch"
+  ],
+  "contexte": "Les attaques des 16, 17 et 18 novembre 2026 ont forcé la Russie à fermer le pont à la circulation.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-035",
+  "theme": "Actu monde",
+  "texte": "Plus longue de l'histoire et terminée sans accord sur les énergies fossiles, la COP31 sur le climat s'est tenue à Antalya, dans quel pays ?",
+  "reponse": "La Turquie",
+  "variantes": [
+   "Turquie"
+  ],
+  "contexte": "La conférence s'est déroulée du 9 au 22 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-036",
+  "theme": "Actu monde",
+  "texte": "Allié à Naftali Bennett et Yaïr Lapid, l'ancien général Gadi Eisenkot s'apprête à devenir Premier ministre de quel pays ?",
+  "reponse": "Israël",
+  "variantes": [
+   "Israel"
+  ],
+  "contexte": "Le 6 décembre 2026, Eisenkot annonce au président Herzog qu'il peut former un gouvernement.",
+  "niveau": 2,
+  "date_actu": "2026-12",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/December_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-037",
+  "theme": "Actu monde",
+  "texte": "Premier ancien dirigeant asiatique jugé par la Cour pénale internationale, pour sa « guerre contre la drogue », quel ex-président des Philippines ?",
+  "reponse": "Rodrigo Duterte",
+  "variantes": [
+   "Duterte"
+  ],
+  "contexte": "Son procès pour crimes contre l'humanité s'ouvre à La Haye le 30 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-038",
+  "theme": "Actu monde",
+  "texte": "Sorti le 5 novembre sur Switch 2, le remake d'« Ocarina of Time », chef-d'œuvre de 1998 sur Nintendo 64, appartient à quelle saga ?",
+  "reponse": "The Legend of Zelda",
+  "variantes": [
+   "Zelda",
+   "La légende de Zelda"
+  ],
+  "contexte": "Le jeu original était sorti en 1998 sur Nintendo 64.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/Novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-039",
+  "theme": "Actu France",
+  "texte": "Le 30 novembre, la cour d'appel de Paris a confirmé cinq ans de prison ferme dans l'affaire du financement libyen pour quel ancien président ?",
+  "reponse": "Nicolas Sarkozy",
+  "variantes": [
+   "Sarkozy"
+  ],
+  "contexte": "Il est aussi condamné à 100 000 euros d'amende et cinq ans d'inéligibilité.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/Novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-040",
+  "theme": "Actu France",
+  "texte": "Pour « L'Inconnue du quai de Javel », quel romancier a reçu le prix Goncourt 2026 ?",
+  "reponse": "Philippe Jaenada",
+  "variantes": [
+   "Jaenada"
+  ],
+  "contexte": "Prix décerné le 3 novembre 2026 ; le Renaudot va à François-Henri Désérable pour « Le Palais ».",
+  "niveau": 3,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/Novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 3
+ },
+ {
+  "id": "actu-2026-11-041",
+  "theme": "Actu France",
+  "texte": "Parti de Saint-Malo, le Français Tom Laperche a pulvérisé le record de quelle course transatlantique en solitaire, en six jours et demi ?",
+  "reponse": "La Route du Rhum",
+  "variantes": [
+   "Route du Rhum"
+  ],
+  "contexte": "Arrivé le 7 novembre 2026, il bat de plus de six heures le temps de Charles Caudrelier (2022).",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-042",
+  "theme": "Actu France",
+  "texte": "Le XV de France a remporté le premier Championnat des nations de rugby à Twickenham, en battant en finale quel champion du monde ?",
+  "reponse": "L'Afrique du Sud",
+  "variantes": [
+   "Afrique du Sud",
+   "Springboks"
+  ],
+  "contexte": "Finale disputée le 29 novembre 2026 à Londres.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/Novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-043",
+  "theme": "Actu France",
+  "texte": "Après deux trimestres de suite de recul du PIB, l'Insee a confirmé fin novembre que la France était entrée dans quelle situation économique ?",
+  "reponse": "La récession",
+  "variantes": [
+   "Récession",
+   "En récession"
+  ],
+  "contexte": "Chiffres révisés publiés le 27 novembre 2026.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/2026_en_France",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-044",
+  "theme": "Actu France",
+  "texte": "Le CNRS, Urgo et l'université Lyon 1 ont créé en laboratoire un organe vivant qui pourrait soigner les grands brûlés sans greffe : lequel ?",
+  "reponse": "La peau",
+  "variantes": [
+   "Peau",
+   "Peau artificielle"
+  ],
+  "contexte": "Annonce du 20 novembre 2026, avec l'EFS et Dassault Systèmes.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/Novembre_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-045",
+  "theme": "Actu France",
+  "texte": "Victime d'une cyberattaque qui lui aurait coûté près de 100 millions d'euros, Arkéa appartient à quelle grande banque mutualiste ?",
+  "reponse": "Le Crédit Mutuel",
+  "variantes": [
+   "Crédit Mutuel",
+   "Crédit Mutuel Arkéa"
+  ],
+  "contexte": "Le Crédit Mutuel Arkéa a révélé l'attaque le 4 novembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-11",
+  "source": "https://fr.wikipedia.org/wiki/2026_en_France",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-046",
+  "theme": "Actu France",
+  "texte": "Lycéens, étudiants et syndicats manifestent chaque week-end contre la vie chère, rejoints par un mouvement né sur les ronds-points en 2018 : lequel ?",
+  "reponse": "Les gilets jaunes",
+  "variantes": [
+   "Gilets jaunes"
+  ],
+  "contexte": "La grève générale du 5 novembre 2026 a réuni 575 000 manifestants selon le ministère, 1,6 million selon la CGT.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-047",
+  "theme": "Actu France",
+  "texte": "L'Espagnol Pablo Hernández de Cos a été élu président de la Banque centrale européenne pour succéder à quelle Française, démissionnaire ?",
+  "reponse": "Christine Lagarde",
+  "variantes": [
+   "Lagarde"
+  ],
+  "contexte": "Élection annoncée le 26 novembre 2026.",
+  "niveau": 1,
+  "date_actu": "2026-11",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/November_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 1
+ },
+ {
+  "id": "actu-2026-11-048",
+  "theme": "Actu France",
+  "texte": "Début décembre, quel pays scandinave a signé un accord pour rejoindre la force de dissuasion nucléaire française ?",
+  "reponse": "Le Danemark",
+  "variantes": [
+   "Danemark"
+  ],
+  "contexte": "Accord du 3 décembre 2026 ; la France garde seule le contrôle de ses forces nucléaires.",
+  "niveau": 2,
+  "date_actu": "2026-12",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/December_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-049",
+  "theme": "Actu France",
+  "texte": "Quatorze coureurs français ont été condamnés au Chili pour avoir abîmé un géoglyphe géant protégé, dans quel désert ?",
+  "reponse": "Le désert d'Atacama",
+  "variantes": [
+   "Atacama",
+   "Désert d'Atacama"
+  ],
+  "contexte": "Le 2 décembre 2026, ils écopent de 50 millions de pesos d'amende et de trois ans d'interdiction de territoire.",
+  "niveau": 2,
+  "date_actu": "2026-12",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/December_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
+ },
+ {
+  "id": "actu-2026-11-050",
+  "theme": "Actu France",
+  "texte": "Exhibés en 1892 dans un « zoo humain » à Paris, six Amérindiens kali'na et lokono ont enfin été inhumés chez eux, dans quel territoire d'outre-mer ?",
+  "reponse": "La Guyane",
+  "variantes": [
+   "Guyane",
+   "Guyane française"
+  ],
+  "contexte": "Leurs restes, conservés au musée de l'Homme, ont été inhumés à Iracoubo le 5 décembre 2026.",
+  "niveau": 2,
+  "date_actu": "2026-12",
+  "source": "https://en.wikipedia.org/wiki/Portal:Current_events/December_2026",
+  "bloc": "actu",
+  "statut": "brut",
+  "points": 2
  }
 ]
