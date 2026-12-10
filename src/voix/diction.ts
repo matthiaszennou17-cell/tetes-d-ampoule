@@ -1,9 +1,10 @@
 // Diction de Jean-Pierre : rythme, respirations et suspense pendant la lecture des questions.
 //
-// Principe : la voix (navigateur aujourd'hui, ElevenLabs demain) lit le texte d'une traite, avec sa ponctuation, et
-// c'est le lecteur qui « tient » la voix quelques centaines de millisecondes à des endroits précis. Les pauses ne
-// sont donc jamais cuites dans l'audio : on les règle sans rien régénérer, elles marchent avec tous les modèles, et
-// un buzz pendant une pause arrête la lecture exactement comme un buzz sur un mot.
+// Principe (après écoute de la v3 par j, 2026-12-10) : à l'intérieur d'une question, c'est la VOIX qui fait ses
+// respirations et son suspense. Mettre l'audio en pause au milieu d'une phrase s'entendait comme une coupure, même
+// sur une virgule. Le suspense passe donc par le texte envoyé à la voix (« … » à la place de la virgule, sans changer
+// l'affichage). Le lecteur ne tient de vraies pauses qu'entre deux phrases (indices du face-à-face), là où la voix
+// marque déjà un long blanc, et entre l'annonce et la question (clips séparés).
 //
 // Balisage dans le texte d'une question (banque) :
 //   « , ; : »  respiration courte (automatique)
@@ -19,7 +20,7 @@ export type Profil = {
   respiration: number;        // ms ajoutées après , ; :
   suspense: number;           // ms ajoutées au « | »
   entreIndices: number;       // ms ajoutées entre deux phrases d'une même question
-  reprise: 'segment' | 'indice' | 'mot'; // où reprendre après une mauvaise réponse
+  reprise: 'segment' | 'indice' | 'mot' | 'motAvant'; // où reprendre après une mauvaise réponse
   reculMax: number;           // nombre de mots qu'on accepte de relire au maximum
 };
 
@@ -27,11 +28,12 @@ export type Profil = {
 // pause de plus de ~0,8 s à l'intérieur d'une question s'entend comme un trou, pas comme du suspense.
 export const PROFILS: Record<Manche, Profil> = {
   // Le suspense vient surtout de l'annonce (valeur + thème) et de la construction de la question.
-  neufPoints: { vitesse: 1, pauseApresAnnonce: 450, respiration: 80, suspense: 350, entreIndices: 250, reprise: 'segment', reculMax: 6 },
+  // Reprise un mot avant l'arrêt : le texte déjà dit reste affiché, inutile de relire toute la phrase (choix de j).
+  neufPoints: { vitesse: 0.98, pauseApresAnnonce: 350, respiration: 0, suspense: 0, entreIndices: 0, reprise: 'motAvant', reculMax: 1 },
   // Enchaînement « Top ! » puis rafale : aucune pause dans les questions, débit un peu plus vif.
-  quatreALaSuite: { vitesse: 1.08, pauseApresAnnonce: 250, respiration: 0, suspense: 0, entreIndices: 0, reprise: 'mot', reculMax: 0 },
+  quatreALaSuite: { vitesse: 1.04, pauseApresAnnonce: 250, respiration: 0, suspense: 0, entreIndices: 0, reprise: 'mot', reculMax: 0 },
   // Indices « Je suis… » détachés les uns des autres ; après une erreur on repart au début de l'indice en cours.
-  faceAFace: { vitesse: 0.97, pauseApresAnnonce: 350, respiration: 60, suspense: 300, entreIndices: 650, reprise: 'indice', reculMax: 14 },
+  faceAFace: { vitesse: 0.96, pauseApresAnnonce: 350, respiration: 0, suspense: 0, entreIndices: 600, reprise: 'indice', reculMax: 14 },
 };
 
 export type Decoupage = {
@@ -47,6 +49,26 @@ const RESPIRATION = /[,;:]["»”)]*$/;
 // Texte envoyé au moteur de voix : balises retirées, ponctuation gardée (c'est elle qui donne l'intonation).
 export function texteVoix(texte: string): string {
   return texte.replace(/\s+\|\s+/g, ' ').replace(/^\|\s+|\s+\|$/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// Mot après lequel placer le suspense : « | » explicite, sinon la dernière virgule (suspenseAuto). -1 = aucun.
+export function motSuspense(texte: string): number {
+  const mots: string[] = [];
+  let k = -1;
+  for (const m of texte.split(/\s+/).filter(Boolean)) {
+    if (m === '|') { if (mots.length) k = mots.length - 1; continue; }
+    mots.push(m);
+  }
+  return k >= 0 ? k : suspenseAuto(mots);
+}
+
+// Texte envoyé à la voix avec le suspense écrit dedans : la virgule (ou rien) devient « … » au mot de suspense.
+// Même nombre de mots que l'affichage, donc le minutage mot à mot reste aligné.
+export function texteVoixSuspense(texte: string): string {
+  const k = motSuspense(texte);
+  const mots = texteVoix(texte).split(' ');
+  if (k >= 0 && k < mots.length - 1) mots[k] = mots[k].replace(/[,;:]?$/, '…');
+  return mots.join(' ');
 }
 
 export function decouper(texte: string, profil: Profil): Decoupage {
@@ -94,6 +116,7 @@ export function suspenseAuto(mots: string[]): number {
 // relire plus de reculMax mots ; au-delà on repart exactement où l'on s'était arrêté.
 export function pointDeReprise(d: Decoupage, arret: number, profil: Profil): number {
   if (arret <= 0 || arret >= d.mots.length || profil.reprise === 'mot') return arret;
+  if (profil.reprise === 'motAvant') return arret - 1;
   const bornes = profil.reprise === 'indice' ? d.indices : d.segments;
   let debut = 0;
   for (const b of bornes) if (b <= arret) debut = b;

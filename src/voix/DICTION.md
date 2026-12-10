@@ -1,5 +1,11 @@
 # Diction de Jean-Pierre : rythme, pauses, suspense
 
+## Mise à jour après écoute (j, 2026-12-10)
+- Modèle retenu : **eleven_v3 « expressif »** (stabilité 0 = Creative), vitesse de lecture **0,98**.
+- Les pauses tenues par le lecteur au milieu d'une phrase s'entendaient comme des coupures (virgules) : **supprimées**. La voix respire seule ; le suspense est écrit dans le texte envoyé à la voix (« … » à la place de la virgule de suspense, affichage inchangé). Pauses tenues seulement entre l'annonce et la question (clips séparés) et entre deux indices du face-à-face.
+- Reprise après mauvaise réponse : **un mot avant** l'arrêt (le texte déjà dit reste affiché).
+- Annonces et réactions variées et légères, sans répéter la précédente : `src/voix/repliques.ts` (≈ 1 annonce sur 3 avec une touche d'humeur, tags v3 jamais affichés).
+
 ## Ce que font les vrais présentateurs (replay du 11/10/2025 + guides de lecteurs de quiz)
 - **Le suspense est avant la question, pas dedans.** Chaque question est précédée d'une annonce courte : valeur + thème (« Pour deux points. Littérature. »), puis un léger temps. Dans la question elle-même, le présentateur lit d'une traite, vite (~3 à 3,5 mots/s).
 - **La question se construit du flou vers le précis** : l'information qui départage arrive à la fin. C'est l'écriture qui crée la tension, la voix l'accompagne par une petite respiration juste avant.

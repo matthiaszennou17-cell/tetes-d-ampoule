@@ -7,9 +7,9 @@ import { motsDepuisAlignement } from '../lib/alignement.js';
 const MODELES = {
   eleven_multilingual_v2: { stability: 0.5, similarity_boost: 0.8, style: 0.15, use_speaker_boost: true, speed: 1 },
   eleven_flash_v2_5: { stability: 0.5, similarity_boost: 0.8, speed: 1 },
-  eleven_v3: { stability: 0.5, similarity_boost: 0.8 },
+  eleven_v3: { stability: 0, similarity_boost: 0.8 }, // 0 = « Creative » : le réglage expressif retenu par j
 };
-const PAR_DEFAUT = 'eleven_multilingual_v2';
+const PAR_DEFAUT = 'eleven_v3';
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST attendu' }, 405);
