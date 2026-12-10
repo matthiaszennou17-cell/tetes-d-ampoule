@@ -37,5 +37,5 @@ npm run dev
 
 ```
 npm test                         # règles et correction des réponses
-npm run dev & npm run e2e        # partie complète simulée (python3 tests/e2e_manche1.py 12 pour 12 joueurs)
+npm run dev & npm run e2e        # partie complète simulée (python3 tests/e2e_partie.py 12 pour 12 joueurs)
 ```
