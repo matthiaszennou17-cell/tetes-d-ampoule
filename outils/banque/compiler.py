@@ -188,11 +188,35 @@ if os.path.exists(_titres):
     for t in themes:
         t['theme'] = corr.get(t['id'], t['theme'])
 themes.sort(key=lambda x: x['niveau'])
+
+# Versions relues (data/sources/relu) : remplacent les brutes de même id, passent en tête ;
+# les entrées écartées à la relecture sortent de la banque.
+RELU = os.path.join(SRC, 'relu')
+def relu(nom):
+    f = os.path.join(RELU, nom + '.json')
+    return json.load(open(f)) if os.path.exists(f) else []
+_ec = json.load(open(os.path.join(RELU, 'ecartes.json'))) if os.path.exists(os.path.join(RELU, 'ecartes.json')) else {}
+def appliquer_relu(nom, lst):
+    rel = relu(nom)
+    orig = {q['id']: q for q in lst}
+    retirer = set(_ec.get(nom, [])) | {q['id'] for q in rel}
+    tete = []
+    for r in rel:
+        o = orig.get(r['id'], {})
+        q = {**{k: v for k, v in o.items() if k in ('source', 'bloc')}, **r, 'statut': 'relu'}
+        tete.append(q)
+    return tete + [q for q in lst if q['id'] not in retirer]
+_rel = relu('quatre-a-la-suite-themes')
+for t in _rel:
+    t['statut'] = 'relu'
+    t['niveau'] = round(sum(q.get('niveau', 2) for q in t['questions']) / len(t['questions']), 1)
+_out = {t['id'] for t in _rel} | set(_ec.get('quatre-a-la-suite-themes', []))
+themes = _rel + [t for t in themes if t['id'] not in _out]
 json.dump(themes, open(os.path.join(OUT, 'quatre-a-la-suite-themes.json'), 'w'), ensure_ascii=False, indent=1)
 print('quatre-a-la-suite (thèmes)', len(themes), 'thèmes,', sum(len(t['questions']) for t in themes), 'questions')
 
 for nom, lst in (('neuf-points', neuf), ('quatre-a-la-suite', quatre), ('face-a-face', faf), ('jeu-decisif', jd)):
-    lst = dedoublonner(lst)
+    lst = appliquer_relu(nom, dedoublonner(lst))
     for q in lst:
         for k in [k for k, v in q.items() if v in (None, '', [])]:
             del q[k]
