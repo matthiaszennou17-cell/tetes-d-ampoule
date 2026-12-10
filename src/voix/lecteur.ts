@@ -4,6 +4,9 @@
 export type Minutage = { debut_ms: number; fin_ms: number }[];
 export type Lecture = { fini: boolean; arret: number };
 
+// En dessous de ce silence naturel entre deux mots, on n'insère pas de pause (la coupure serait audible).
+export const BLANC_MIN_MS = 70;
+
 export class LecteurAudio {
   private arreter: (() => void) | null = null;
   constructor(private audio: HTMLAudioElement) {}
@@ -37,10 +40,13 @@ export class LecteurAudio {
         if (fini) return;
         const t = a.currentTime * 1000;
         while (dit < n - 1 && minutage[dit + 1].debut_ms <= t + 30) onMot(++dit);
-        // Pause de diction : on coupe juste après la fin du mot, avant le suivant
+        // Pause de diction : on ne coupe que dans un silence que la voix a déjà marqué (virgule, point), au milieu de
+        // ce silence. Couper entre deux mots enchaînés s'entend comme un hachage : dans ce cas on ne tient pas.
         if (dit > tenu && pauses[dit] > 0 && dit < n - 1) {
-          const coupe = Math.min(minutage[dit].fin_ms + 40, minutage[dit + 1].debut_ms);
-          if (t >= coupe) {
+          const blanc = minutage[dit + 1].debut_ms - minutage[dit].fin_ms;
+          if (blanc < BLANC_MIN_MS) tenu = dit;
+          const coupe = minutage[dit].fin_ms + blanc / 2;
+          if (tenu < dit && t >= coupe) {
             tenu = dit;
             a.pause();
             attente = setTimeout(() => { attente = null; if (!fini) { a.play().catch(() => terminer(true)); raf = requestAnimationFrame(boucle); } }, pauses[dit]);

@@ -4,29 +4,42 @@ import { decouper, pointDeReprise, texteVoix, PROFILS, type Decoupage } from './
 import { LecteurAudio, type Minutage } from './lecteur';
 
 const P = PROFILS.neufPoints;
-const MODELES = ['eleven_multilingual_v2', 'eleven_v3', 'eleven_flash_v2_5'];
-const CHOIX: [string, string][] = [['q007', 'Pour deux points. Musique.'], ['q011', 'Pour un point. Arts.'], ['q016', 'Question à trois points, plus difficile. Histoire.'], ['q026', 'Pour deux points. Gastronomie.'], ['q040', 'Pour trois points. Gastronomie.']];
+// Deux réglages de la v3 : « Naturel » (stabilité 0,5) et « Expressif » (0 = Creative, plus de variations)
+const VARIANTES = [{ modele: 'eleven_v3', stabilite: 0.5 }, { modele: 'eleven_v3', stabilite: 0 }];
+// L'annonce est un clip à part, jouée avec des tags d'émotion v3 : c'est là que Jean-Pierre met de la vie.
+// La question, elle, reste sans tag (affichage mot à mot) ; entre les deux, un vrai silence, jamais une coupure.
+const CHOIX: [string, string][] = [
+  ['q007', '[happily] Pour deux points… Musique !'],
+  ['q011', '[cheeky] Allez, pour un point. On parle peinture.'],
+  ['q016', '[cautiously] Attention, question à trois points… elle est plus difficile. [slowly] Histoire.'],
+  ['q026', '[excited] Question à deux points ! Gastronomie.'],
+  ['q040', '[chuckles] Pour trois points, et ça va vous donner faim. Gastronomie.'],
+];
+const PAUSE_APRES_ANNONCE = 350;
 
 const $ = (s: string) => document.querySelector(s) as HTMLElement;
 const audio = $('#audio') as HTMLAudioElement;
 const lecteur = new LecteurAudio(audio);
 const cache = new Map<string, Promise<{ url: string; mots: Minutage; ms: number }>>();
 
-type Courant = { d: Decoupage; mots: Minutage; url: string; arret: number; dits: number };
+type Courant = { d: Decoupage; mots: Minutage; url: string; arret: number; dits: number; modele: string; stabilite: number };
+const vitesse = () => Number(($('#vitesse') as HTMLInputElement).value);
+const silence = (ms: number) => new Promise((r) => setTimeout(r, ms));
+function jouerClip(url: string) {
+  return new Promise<void>((resolve) => {
+    audio.src = url;
+    audio.playbackRate = vitesse(); audio.preservesPitch = true;
+    audio.onended = () => { audio.onended = null; resolve(); };
+    audio.play().catch(() => resolve());
+  });
+}
 let courant: Courant | null = null;
 
-function preparer(annonce: string, texte: string) {
-  const nAnnonce = annonce.split(/\s+/).length;
-  const d = decouper(`${annonce} ${texte}`, P);
-  d.pauses[nAnnonce - 1] = P.pauseApresAnnonce;
-  return d;
-}
-
-function generer(texte: string, modele: string) {
-  const cle = modele + '|' + texte;
+function generer(texte: string, modele: string, stabilite: number) {
+  const cle = `${modele}|${stabilite}|${texte}`;
   if (!cache.has(cle)) {
     const t0 = performance.now();
-    cache.set(cle, fetch('/api/voix', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ texte, modele }) })
+    cache.set(cle, fetch('/api/voix', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ texte, modele, stabilite }) })
       .then(async (r) => { const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j; })
       .then((j) => {
         const bin = Uint8Array.from(atob(j.audio), (c) => c.charCodeAt(0));
@@ -46,6 +59,7 @@ async function jouer(depuis: number) {
   if (!courant) return;
   const c = courant;
   if (audio.src !== c.url) audio.src = c.url;
+  audio.playbackRate = vitesse(); audio.preservesPitch = true;
   $('#etat').textContent = 'Jean-Pierre lit…';
   const l = await lecteur.lire(c.mots, depuis, (i) => { c.dits = Math.max(c.dits, i + 1); afficher(); }, c.d.pauses);
   c.arret = l.arret;
@@ -55,8 +69,8 @@ async function jouer(depuis: number) {
 for (const [id, annonce] of CHOIX) {
   const q = QUESTIONS_MANCHE1.find((x) => x.id === id)!;
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td>${annonce}<br><small>${q.texte}</small></td>`;
-  for (const modele of MODELES) {
+  tr.innerHTML = `<td>${annonce.replace(/\[[^\]]+\]\s*/g, '')}<br><small>${q.texte}</small></td>`;
+  for (const { modele, stabilite } of VARIANTES) {
     const td = document.createElement('td');
     const b = document.createElement('button');
     b.textContent = '▶';
@@ -65,13 +79,15 @@ for (const [id, annonce] of CHOIX) {
       document.querySelectorAll('button.joue').forEach((x) => x.classList.remove('joue'));
       b.disabled = true;
       $('#etat').textContent = 'Génération…';
-      const d = preparer(annonce, q.texte);
+      const d = decouper(q.texte, P);
       try {
-        const g = await generer(texteVoix(d.mots.join(' ')), modele);
+        const [ga, gq] = await Promise.all([generer(annonce, modele, stabilite), generer(texteVoix(q.texte), modele, stabilite)]);
         b.disabled = false; b.classList.add('joue');
-        b.title = `généré en ${g.ms} ms`;
-        courant = { d, mots: g.mots, url: g.url, arret: 0, dits: 0 };
+        courant = { d, mots: gq.mots, url: gq.url, arret: 0, dits: 0, modele, stabilite };
         afficher();
+        $('#etat').textContent = 'Annonce…';
+        await jouerClip(ga.url);
+        await silence(PAUSE_APRES_ANNONCE);
         await jouer(0);
       } catch (e) {
         b.disabled = false;
@@ -87,7 +103,10 @@ for (const [id, annonce] of CHOIX) {
 $('#buzz').onclick = () => lecteur.stop();
 $('#erreur').onclick = async () => {
   if (!courant || courant.arret >= courant.d.mots.length) return;
+  const c = courant;
   lecteur.stop();
-  await new Promise((r) => setTimeout(r, 900)); // le temps de « Non, réponse fausse »
-  await jouer(pointDeReprise(courant.d, courant.arret, P));
+  $('#etat').textContent = 'Réponse fausse…';
+  try { await jouerClip((await generer('[sighs] Ah non… réponse fausse.', c.modele, c.stabilite)).url); } catch { /* */ }
+  await silence(300);
+  await jouer(pointDeReprise(c.d, c.arret, P));
 };

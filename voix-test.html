@@ -25,7 +25,8 @@
 <body>
   <h1>Voix de Jean-Pierre : essai</h1>
   <p class="aide">Clique ▶ pour écouter une question avec un modèle. « Buzz » coupe net, « Mauvaise réponse » reprend comme en jeu. La 1ʳᵉ écoute de chaque case prend 2 à 5 secondes (génération).</p>
-  <table><thead><tr><th>Question</th><th>Multilingual v2</th><th>v3</th><th>Flash v2.5</th></tr></thead><tbody id="grille"></tbody></table>
+  <p><label>Vitesse de lecture : <input id="vitesse" type="range" min="0.8" max="1.1" step="0.02" value="0.92" oninput="this.nextElementSibling.textContent=this.value"> <span>0.92</span></label></p>
+  <table><thead><tr><th>Question</th><th>v3 naturel</th><th>v3 expressif</th></tr></thead><tbody id="grille"></tbody></table>
   <div id="scene">
     <div id="question"></div>
     <div class="commandes"><button id="buzz">Buzz !</button><button id="erreur">Mauvaise réponse → reprise</button></div>

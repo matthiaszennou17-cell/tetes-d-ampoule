@@ -11,7 +11,7 @@ describe('minutage mot à mot', () => {
     const m = motsDepuisAlignement('Quel os, le fémur ?', aligner('Quel os, le fémur ?'));
     expect(m).toHaveLength(5);
     expect(m[0]).toEqual({ debut_ms: 0, fin_ms: 400 });
-    expect(m[1]).toEqual({ debut_ms: 500, fin_ms: 800 });
+    expect(m[1]).toEqual({ debut_ms: 500, fin_ms: 700 }); // la virgule n'est pas comptée
     expect(m[4]).toEqual({ debut_ms: 1800, fin_ms: 1900 });
   });
   it('supporte des espaces multiples et un alignement plus court que le texte', () => {
