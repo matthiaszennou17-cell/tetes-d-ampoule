@@ -44,8 +44,32 @@ export class Volt {
     return r.fini;
   }
 
-  // Lecture de mots[depuis…] ; onMot(i) est appelé quand le mot i est prononcé.
-  lire(mots: string[], depuis: number, onMot: (i: number) => void): Promise<Lecture> {
+  // Lecture de mots[depuis…] ; onMot(i) est appelé quand le mot i est prononcé. pauses[i] (ms) : Volt tient la voix
+  // après le mot i (respiration, suspense, entre deux indices, voir src/voix/diction.ts). Un stop() pendant une pause
+  // interrompt la lecture comme sur un mot.
+  async lire(mots: string[], depuis: number, onMot: (i: number) => void, pauses: number[] = []): Promise<Lecture> {
+    let pos = depuis;
+    for (;;) {
+      let fin = pos;
+      while (fin < mots.length - 1 && !(pauses[fin] > 0)) fin++;
+      const bout = Math.min(mots.length, fin + 1);
+      const r = await this.lireBloc(mots.slice(0, bout), pos, onMot);
+      if (!r.fini) return r;
+      if (bout >= mots.length) return { fini: true, arret: mots.length };
+      if (!(await this.tenir(pauses[fin] / this.vitesse))) return { fini: false, arret: bout };
+      pos = bout;
+    }
+  }
+
+  // Silence interruptible ; résout false si stop() est appelé pendant la pause.
+  private tenir(ms: number): Promise<boolean> {
+    return new Promise((resolve) => {
+      const t = setTimeout(() => { this.arreter = null; resolve(true); }, ms);
+      this.arreter = () => { clearTimeout(t); this.arreter = null; resolve(false); };
+    });
+  }
+
+  private lireBloc(mots: string[], depuis: number, onMot: (i: number) => void): Promise<Lecture> {
     this.stop();
     return new Promise((resolve) => {
       let i = depuis - 1;         // dernier mot prononcé
