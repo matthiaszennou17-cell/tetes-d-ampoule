@@ -84,7 +84,7 @@ def bonne_question(q):
     t, r = q.get('question', ''), q.get('reponse', '')
     return len(t) > 15 and 0 < len(r) <= 60 and not re.search(r'\?\s*\S+\s*\?', t)
 
-neuf, quatre, faf = [], [], []
+neuf, quatre, faf, jd = [], [], [], []
 
 # Club de Paris (niveau émission, voire plus dur) : rang 1 -> 2, rang 2/3 -> 3
 for q in json.load(open(os.path.join(SRC, 'club-paris.json'))):
@@ -94,11 +94,13 @@ for q in json.load(open(os.path.join(SRC, 'club-paris.json'))):
     base = {'texte': q['question'], 'reponse': rep, 'variantes': var, 'source': 'club-paris:' + q['source'], 'statut': 'brut'}
     if q['manche'] == '9pg':
         niv = 2 if q.get('rang') == 1 else 3
-        neuf.append({'id': ident('p', q['question']), 'theme': '', 'niveau': niv, **base})
+        neuf.append({'id': ident('p', q['question']), 'theme': '', 'niveau': niv, 'points': q.get('rang') if q.get('rang') in (1, 2, 3) else None, **base})
     elif q['manche'] == '4als':
         quatre.append({'id': ident('p', q['question']), 'theme': casse(q.get('theme') or ''), 'rang': q.get('rang'), 'niveau': 2 if (q.get('rang') or 1) <= 2 else 3, 'serie': q['source'] + '|' + (q.get('theme') or ''), **base})
+    elif q['manche'] == 'jd':
+        jd.append({'id': ident('p', q['question']), 'niveau': 3, **base})
     else:
-        faf.append({'id': ident('p', q['question']), 'theme': (q.get('theme') or '').strip(), 'indices': indices_faf(q['question']), 'niveau': 3, **{k: v for k, v in base.items() if k != 'texte'}})
+        faf.append({'id': ident('p', q['question']), 'theme': (q.get('theme') or '').strip(), 'niveau': 3, **base})
 
 # Autres clubs (jeux faciles, familles, ados) : plus proches du niveau visé
 NIV_PUBLIC = {'enfants': 1, 'familles': 1, 'ados': 1, 'adultes': 2}
@@ -112,8 +114,10 @@ for q in json.load(open(os.path.join(SRC, 'clubs-divers.json'))):
         neuf.append({'id': ident('c', q['question']), 'theme': '', **base})
     elif q['manche'] == '4als':
         quatre.append({'id': ident('c', q['question']), 'theme': casse(q.get('theme') or ''), 'serie': q['source'] + '|' + (q.get('theme') or ''), **base})
+    elif q['manche'] == 'jd':
+        jd.append({'id': ident('c', q['question']), **base})
     else:
-        faf.append({'id': ident('c', q['question']), 'theme': q.get('theme') or '', 'indices': indices_faf(q['question']), **{k: v for k, v in base.items() if k != 'texte'}})
+        faf.append({'id': ident('c', q['question']), 'theme': q.get('theme') or '', **base})
 
 # OpenQuizzDB (QCM) : seulement les questions qui tiennent sans les propositions
 EXCLUS = re.compile(r'\b(parmi|intrus|ces|cette liste|lequel|laquelle|lesquel|suivant|ci-dessous|propos)', re.I)
@@ -150,7 +154,44 @@ def dedoublonner(lst):
     return out
 
 os.makedirs(OUT, exist_ok=True)
-for nom, lst in (('neuf-points', neuf), ('quatre-a-la-suite', quatre), ('face-a-face', faf)):
+# Neuf points : points 1/2/3 déduits du niveau quand la source ne les donne pas
+for q in neuf:
+    if not q.get('points'):
+        q['points'] = q.get('niveau', 2)
+
+# Quatre à la suite : regroupement par thème, questions de la plus facile à la plus dure
+def titre_theme(t):
+    t = re.sub(r'\(th[èe]me propos[ée].*$', '', t, flags=re.I)
+    t = re.sub(r'\([^)]*$', '', t)          # parenthèse coupée
+    t = re.sub(r'\([^)]*\)', '', t)
+    t = re.sub(r'\s+', ' ', t).strip(' .…-!')
+    if sum(c.isupper() for c in t) > sum(c.islower() for c in t):
+        t = t.lower()
+    return t[:1].upper() + t[1:]
+groupes = defaultdict(list)
+for q in dedoublonner(quatre):
+    t = titre_theme(q.get('theme') or '')
+    if t:
+        groupes[(q['source'], t)].append(q)
+themes = []
+for (src, t), qs in groupes.items():
+    if len(qs) < 8:
+        continue
+    qs.sort(key=lambda q: (q.get('niveau', 2), q.get('rang') or 0))
+    for q in qs:
+        for k in ('theme', 'serie'):
+            q.pop(k, None)
+    themes.append({'id': ident('t', src, t), 'theme': t, 'source': src, 'niveau': round(sum(q.get('niveau', 2) for q in qs) / len(qs), 1), 'questions': qs})
+_titres = os.path.join(SRC, 'titres-themes.json')
+if os.path.exists(_titres):
+    corr = json.load(open(_titres))
+    for t in themes:
+        t['theme'] = corr.get(t['id'], t['theme'])
+themes.sort(key=lambda x: x['niveau'])
+json.dump(themes, open(os.path.join(OUT, 'quatre-a-la-suite-themes.json'), 'w'), ensure_ascii=False, indent=1)
+print('quatre-a-la-suite (thèmes)', len(themes), 'thèmes,', sum(len(t['questions']) for t in themes), 'questions')
+
+for nom, lst in (('neuf-points', neuf), ('quatre-a-la-suite', quatre), ('face-a-face', faf), ('jeu-decisif', jd)):
     lst = dedoublonner(lst)
     for q in lst:
         for k in [k for k, v in q.items() if v in (None, '', [])]:
