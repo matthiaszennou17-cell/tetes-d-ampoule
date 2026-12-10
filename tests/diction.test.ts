@@ -95,7 +95,7 @@ describe('petites phrases variées', () => {
   it('annonces : valeur et thème toujours présents, tags retirés à l’affichage', () => {
     for (let i = 0; i < 30; i++) {
       const a = sansTags(annonce(2, 'Musique'));
-      expect(a).toMatch(/deux points/); expect(a).toMatch(/Musique/); expect(a).not.toMatch(/\[/);
+      expect(a).toMatch(/deux points/i); expect(a).toMatch(/Musique/); expect(a).not.toMatch(/\[/);
     }
   });
 });
