@@ -8,7 +8,7 @@ body { display: flex; flex-direction: column; padding: 14px 16px calc(14px + env
 .info { color: var(--discret); text-align: center; min-height: 1.2em; margin: 6px 0; }
 .ecran { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
 body[data-ecran="rejoindre"] .rejoindre, body[data-ecran="buzzer"] .buzzer-ecran, body[data-ecran="micro"] .micro,
-body[data-ecran="clavier"] .clavier, body[data-ecran="message"] .message, body[data-ecran="attente"] .attente, body[data-ecran="refus"] .message { display: flex; }
+body[data-ecran="clavier"] .clavier, body[data-ecran="choix"] .choix, body[data-ecran="message"] .message, body[data-ecran="attente"] .attente, body[data-ecran="refus"] .message { display: flex; }
 body[data-ecran="rejoindre"] .haut, body[data-ecran="rejoindre"] .info { visibility: hidden; }
 form { display: grid; gap: 12px; width: min(340px, 90vw); }
 .buzzer {
@@ -29,3 +29,7 @@ form { display: grid; gap: 12px; width: min(340px, 90vw); }
 .alerte { color: var(--rouge); text-align: center; min-height: 1em; font-size: .9rem; }
 .passer { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; background: #0d1030cc; }
 .passer[hidden] { display: none; }
+.choix-liste { display: grid; gap: 12px; width: 88%; }
+.choix-liste button { font-size: 1.3rem; padding: 18px; }
+.choix-liste button:disabled { opacity: .4; text-decoration: line-through; }
+.badge-main { background: var(--ampoule); color: #1b1600; font-weight: 900; border-radius: 999px; padding: 2px 10px; font-size: .8rem; }

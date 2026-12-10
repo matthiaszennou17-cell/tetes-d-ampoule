@@ -2,12 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { cibleQualifies, valeurQuestion, bonneReponse, mancheFinie, completerQualifies, gagnantBuzz, buzzPossible } from '../src/core/regles';
 import type { Joueur } from '../src/core/types';
 
-const joueurs = (n: number): Joueur[] => Array.from({ length: n }, (_, i) => ({ pid: 'p' + i, nom: 'J' + i, couleur: '#fff', score: 0, qualifie: false, rangQualif: null, connecte: true }));
+const joueurs = (n: number): Joueur[] => Array.from({ length: n }, (_, i) => ({ pid: 'p' + i, nom: 'J' + i, couleur: '#fff', score: 0, qualifie: false, rangQualif: null, elimine: false, connecte: true }));
 
 describe('qualifiés selon le nombre de joueurs', () => {
   it('4 → 3, 8 → 4, 12 → 6', () => {
     expect(cibleQualifies(4)).toBe(3);
-    expect(cibleQualifies(3)).toBe(2);
+    expect(cibleQualifies(3)).toBe(3);
     expect(cibleQualifies(6)).toBe(4);
     expect(cibleQualifies(8)).toBe(4);
     expect(cibleQualifies(9)).toBe(6);

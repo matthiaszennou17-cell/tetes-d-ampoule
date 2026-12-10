@@ -17,6 +17,7 @@ const msParMot = (mot: string, vitesse: number) => (140 + 48 * mot.replace(/[^\p
 export class Volt {
   muet: boolean;
   vitesse: number;
+  debit = 1;                 // débit de lecture du moment (profil de diction de la manche : plus vif au Quatre à la suite)
   private voix: SpeechSynthesisVoice | null = null;
   private arreter: (() => void) | null = null;
   private onParle: (p: boolean) => void;
@@ -104,7 +105,7 @@ export class Volt {
           if (!parleNavigateur) timer = setTimeout(() => terminer(true), 250 / this.vitesse);
           return; // avec la voix : on attend la fin réelle (onend)
         }
-        timer = setTimeout(pas, msParMot(mots[i + 1] || '', this.vitesse));
+        timer = setTimeout(pas, msParMot(mots[i + 1] || '', this.vitesse * this.debit));
       };
       timer = setTimeout(pas, 60);
 
@@ -118,7 +119,7 @@ export class Volt {
           const u = new SpeechSynthesisUtterance(texte);
           u.lang = 'fr-FR';
           if (this.voix) u.voice = this.voix;
-          u.rate = 1.08;
+          u.rate = 1.08 * this.debit;
           u.pitch = 0.85; // un peu plus grave : le timbre de Volt
           u.onboundary = (e) => {
             if (fini || e.name !== 'word') return;

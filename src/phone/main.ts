@@ -63,7 +63,7 @@ async function rejoindre() {
 // ---------- Buzzer ----------
 const peutBuzzer = () => {
   const j = moi();
-  return !!(E && j && E.buzzOuvert && !j.qualifie && !E.bloques.includes(pid) && (E.phase === 'lecture' || E.phase === 'attente'));
+  return !!(E && j && E.buzzOuvert && E.eligibles.includes(pid) && !E.bloques.includes(pid) && (E.phase === 'lecture' || E.phase === 'attente'));
 };
 
 function buzzer(e: Event) {
@@ -140,6 +140,15 @@ function demarrerReponse() {
 }
 
 // ---------- Affichage ----------
+const nomDe = (p: string | null) => E?.joueurs.find((x) => x.pid === p)?.nom || '';
+function message(txt: string) { document.body.dataset.ecran = 'message'; $('#message').textContent = txt; }
+// Boutons de choix : on ne les recrée que s'ils changent (un nouvel état ne doit pas avaler un appui)
+function boutons(titre: string, html: string) {
+  document.body.dataset.ecran = 'choix';
+  $('#choix-titre').textContent = titre;
+  if ($('#choix').dataset.html !== html) { $('#choix').innerHTML = html; $('#choix').dataset.html = html; }
+}
+
 function rendre() {
   if (!E) return;
   // Bouton « Passer » : seulement sur le téléphone de l'hôte, pendant une annonce qu'on peut passer
@@ -148,29 +157,54 @@ function rendre() {
   if (!j) { document.body.dataset.ecran = 'attente'; return; }
   document.body.style.setProperty('--c', j.couleur);
   $('#mon-nom').textContent = j.nom;
-  $('#mon-score').textContent = E.phase === 'accueil' ? '' : `${j.score} pt${j.score > 1 ? 's' : ''}`;
-  $('#info').textContent = E.theme && E.phase !== 'accueil' && E.phase !== 'fin' ? `${E.theme} · ${E.valeur} pt${E.valeur > 1 ? 's' : ''}` : '';
+  $('#mon-score').textContent = E.phase === 'accueil' || j.elimine ? '' : E.manche === 2 ? `série ${j.score}` : `${j.score} pt${j.score > 1 ? 's' : ''}`;
+  $('#badge-main').hidden = !(E.manche === 3 && E.m3?.main === pid);
+  $('#info').textContent = E.manche === 1 && E.theme && !['accueil', 'fin'].includes(E.phase) ? `${E.theme} · ${E.valeur} pt${E.valeur > 1 ? 's' : ''}`
+    : E.manche === 2 && E.theme && E.m2?.joueur ? `${E.theme} · ${nomDe(E.m2.joueur)}` : '';
 
   if (E.phase === 'accueil') { document.body.dataset.ecran = 'attente'; $('#message').textContent = 'Tu es dans la partie. Ça commence bientôt !'; return; }
-  if (E.phase === 'fin') { document.body.dataset.ecran = 'message'; $('#message').textContent = j.qualifie ? 'Qualifié pour la manche suivante !' : 'Éliminé… merci d’avoir joué !'; return; }
-  if (j.qualifie) { document.body.dataset.ecran = 'message'; $('#message').textContent = 'Qualifié ! Attends la fin de la manche.'; return; }
+  if (j.elimine) return message('Éliminé… merci d’avoir joué !');
+  if (E.phase === 'vainqueur') return message(E.vainqueur === pid ? 'Tu as gagné La Confiture !' : `${nomDe(E.vainqueur)} a gagné. Bravo pour ta finale !`);
+  if (E.phase === 'fin') return message(j.qualifie ? 'Qualifié pour la manche suivante !' : 'Éliminé… merci d’avoir joué !');
+  if (E.manche === 1 && j.qualifie) return message('Qualifié ! Attends la fin de la manche.');
+
+  // Quatre à la suite : choix du thème, puis le joueur répond sans buzzer
+  if (E.phase === 'choix' && E.m2) {
+    if (E.m2.choisit !== pid) return message(`${nomDe(E.m2.choisit)} choisit son thème…`);
+    return boutons('Choisis ton thème', E.m2.themes.map((t, i) => `<button data-i="${i}" ${t.pris ? 'disabled' : ''}>${t.mystere ? 'Thème mystère' : esc(t.nom)}</button>`).join(''));
+  }
+  // Face-à-face : prendre ou laisser la main
+  if (E.phase === 'main' && E.m3) {
+    if (E.m3.propose !== pid) return message(`${nomDe(E.m3.propose)} choisit de prendre ou de laisser la main…`);
+    return boutons('Tu prends la main ?', `<button data-main="1" data-q="${E.q}">Je prends</button><button data-main="0" data-q="${E.q}" class="secondaire">Je laisse</button>`);
+  }
 
   if (E.phase === 'reponse' && E.repondant === pid) { demarrerReponse(); return; }
-  if (E.phase === 'verdict' && E.verdict?.pid === pid) {
-    document.body.dataset.ecran = 'message';
-    $('#message').textContent = E.verdict.ok ? 'Bonne réponse !' : 'Raté…';
-    return;
+  if (E.manche === 2 && E.m2?.joueur) {
+    if (E.m2.joueur !== pid) return message(`${nomDe(E.m2.joueur)} joue : ${E.m2.serie} à la suite`);
+    if (E.phase === 'verdict') return message(E.m2.dernier === 'bon' ? `✓  ${E.m2.serie} à la suite` : `✗  série à 0${E.m2.solution ? ` · ${E.m2.solution}` : ''}`);
+    return message('Écoute la question…');
   }
+  if (E.phase === 'verdict' && E.verdict?.pid === pid) return message(E.verdict.ok ? 'Bonne réponse !' : 'Raté…');
+  if (E.departage && !E.departage.joueurs.includes(pid)) return message('Jeu décisif en cours…');
   document.body.dataset.ecran = 'buzzer';
   const b = $('#buzzer');
   const actif = peutBuzzer();
   b.classList.toggle('actif', actif);
   b.toggleAttribute('disabled', !actif);
   $('#sous-buzzer').innerHTML = E.bloques.includes(pid) ? 'Bloqué pour cette question'
-    : E.phase === 'reponse' ? `${esc(E.joueurs.find((x) => x.pid === E!.repondant)?.nom || '')} a la main`
+    : E.phase === 'reponse' ? `${esc(nomDe(E.repondant))} a la main`
       : actif ? 'Buzze dès que tu sais !' : 'Patiente…';
 }
 
+$('#choix').addEventListener('click', (e) => {
+  const b = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+  if (!b || b.disabled || !E) return;
+  if (b.dataset.i !== undefined) transport.publish('choix', { type: 'theme', pid, i: Number(b.dataset.i) });
+  if (b.dataset.main !== undefined) transport.publish('choix', { type: 'main', pid, prendre: b.dataset.main === '1' });
+  $('#choix').querySelectorAll('button').forEach((x) => ((x as HTMLButtonElement).disabled = true));
+  navigator.vibrate?.(30);
+});
 $('#buzzer').addEventListener('pointerdown', buzzer);
 $('#passer').addEventListener('click', () => { transport?.publish('passer', { pid }); $('#passer').hidden = true; });
 if (nom && code && params.has('auto')) rejoindre(); else ecranRejoindre();
