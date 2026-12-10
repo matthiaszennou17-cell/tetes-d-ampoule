@@ -27,3 +27,5 @@ form { display: grid; gap: 12px; width: min(340px, 90vw); }
 .entendu { font-size: 1.4rem; font-style: italic; min-height: 2em; }
 .gros-message { font-size: 1.6rem; font-weight: 800; padding: 0 10px; }
 .alerte { color: var(--rouge); text-align: center; min-height: 1em; font-size: .9rem; }
+.passer { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; background: #0d1030cc; }
+.passer[hidden] { display: none; }

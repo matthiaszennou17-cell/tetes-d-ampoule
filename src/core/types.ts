@@ -38,4 +38,6 @@ export type EtatPublic = {
   vocab: string[];          // réponses de la manche, mélangées (aide à la transcription)
   voix: 'speechmatics' | 'texte';
   verdict: { pid: string; ok: boolean; texte: string } | null;
+  hote: string | null;      // premier joueur arrivé : son téléphone peut « Passer » les annonces
+  passable: boolean;        // annonce en cours qu'on peut passer (accueil, règles, qualifiés)
 };

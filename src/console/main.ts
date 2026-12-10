@@ -11,7 +11,7 @@ import {
 } from '../core/regles';
 import type { EtatPublic, Joueur, Question } from '../core/types';
 import { Volt } from './volt';
-import { AVATAR_VOLT } from './avatar';
+import { Presentateur } from './presentateur';
 import { sons } from './sons';
 
 const params = new URLSearchParams(location.search);
@@ -30,10 +30,11 @@ type Etat = EtatPublic & { qi: number; cycle: number };
 const S: Etat = {
   code: gameCode(), pass: null, manche: 1, phase: 'accueil', joueurs: [], cible: 3, q: 0, theme: '', valeur: 1,
   buzzOuvert: false, bloques: [], repondant: null, finReponse: null, vocab: [], voix: isLocalMode() ? 'texte' : 'speechmatics',
-  verdict: null, qi: 0, cycle: 0,
+  verdict: null, hote: null, passable: false, qi: 0, cycle: 0,
 };
 let transport: Transport;
-const volt = new Volt({ muet: MUET, vitesse: RAPIDE ? 6 : 1, onParle: (p) => $('#volt').classList.toggle('parle', p) });
+let jp: Presentateur | null = null; // Jean-Pierre, le présentateur (boucles vidéo)
+const volt = new Volt({ muet: MUET, vitesse: RAPIDE ? 6 : 1, onParle: (p) => jp?.mettre(p ? 'parle' : S.phase === 'reponse' ? 'ecoute' : 'attend') });
 let questions: Question[] = shuffle(QUESTIONS_MANCHE1);
 
 // ---------- Diffusion de l'état ----------
@@ -111,13 +112,29 @@ function annonce(v: number, theme: string): string {
   return `Pour ${points(v)}. ${theme}.`;
 }
 
+// ---------- « Passer », comme une cinématique ----------
+// Accueil, règles de manche et annonce des qualifiés : la console (touche Espace) ou le téléphone de l'hôte peuvent
+// les passer. La lecture des questions, elle, ne se passe jamais.
+let passe = false;
+async function passable(...phrases: string[]) {
+  passe = false;
+  S.passable = true; publier();
+  for (const p of phrases) { if (passe) break; await volt.dire(p); }
+  S.passable = false; publier();
+}
+function passer() {
+  if (!S.passable) return;
+  passe = true;
+  volt.stop();
+}
+
 async function manche1(reprise = false) {
   sons.deverrouiller();
   S.cible = cibleQualifies(S.joueurs.length);
   S.vocab = shuffle(questions.flatMap((q) => [q.reponse, ...(q.variantes || [])])).slice(0, 400);
   if (!reprise) {
     S.phase = 'annonce'; publier();
-    await volt.dire(`Bienvenue ! Première manche : neuf points gagnants. Les ${S.cible} premiers à neuf points passent à la manche suivante.`);
+    await passable('Bonsoir et bienvenue !', `Première manche : neuf points gagnants. Les ${S.cible} premiers à neuf points passent à la manche suivante.`);
   }
   while (!mancheFinie(S.joueurs, S.cible) && S.qi < questions.length) {
     const q = questions[S.qi++];
@@ -137,7 +154,7 @@ async function manche1(reprise = false) {
   S.phase = 'fin'; S.repondant = null; publier();
   store.del(SAUVEGARDE);
   const qualifies = S.joueurs.filter((j) => j.qualifie).sort((a, b) => (a.rangQualif || 0) - (b.rangQualif || 0));
-  await volt.dire(`Fin de la première manche. Sont qualifiés : ${qualifies.map((j) => j.nom).join(', ')}. Bravo !`);
+  await passable(`Fin de la première manche. Sont qualifiés : ${qualifies.map((j) => j.nom).join(', ')}. Bravo !`);
 }
 
 async function jouerQuestion(q: Question) {
@@ -166,6 +183,7 @@ async function jouerQuestion(q: Question) {
     S.repondant = pid;
     S.finReponse = Math.round(performance.now() + T(DUREE_REPONSE_MS));
     S.phase = 'reponse'; publier();
+    jp?.mettre('ecoute');
     rendreMots();
     const texte = await attendreReponse();
     const v = juger(texte, acceptees);
@@ -176,6 +194,7 @@ async function jouerQuestion(q: Question) {
       const qualifie = bonneReponse(S.joueurs, pid, S.valeur);
       publier(); rendreQuestion(q, true);
       sons.bon();
+      jp?.reagir('bonne'); // en superposition, sans attendre
       await volt.dire(`Oui ! ${q.reponse}.`);
       if (q.contexte) await volt.dire(q.contexte);
       if (qualifie) { sons.qualif(); await volt.dire(`${nom(pid)} est qualifié pour la manche suivante !`); }
@@ -185,6 +204,7 @@ async function jouerQuestion(q: Question) {
     S.bloques.push(pid);
     publier();
     sons.faux();
+    jp?.reagir('mauvaise');
     await volt.dire(texte.trim() ? 'Non, réponse fausse.' : 'Temps écoulé.');
     S.repondant = null; S.verdict = null;
     if (!buzzPossible(S.joueurs, S.bloques)) { await solution(q); return; }
@@ -216,6 +236,7 @@ function rendre() {
   rendreRepondant();
   $('#btn-lancer').toggleAttribute('disabled', S.joueurs.length < 2);
   $('#nb-joueurs').textContent = `${S.joueurs.length} / ${MAX_JOUEURS} joueurs`;
+  $('#passer').hidden = !S.passable;
 }
 
 function rendreJoueurs() {
@@ -225,7 +246,7 @@ function rendreJoueurs() {
       <span class="pastille"></span>
       <span class="nom">${esc(j.nom)}</span>
       ${S.phase === 'accueil' ? '' : `<span class="jauge"><span style="width:${Math.min(100, (j.score / 9) * 100)}%"></span></span><span class="score">${j.score}</span>`}
-      ${j.qualifie ? '<span class="tag">Qualifié</span>' : ''}
+      ${j.qualifie ? '<span class="tag">Qualifié</span>' : S.phase === 'accueil' && j.pid === S.hote ? '<span class="tag">Hôte</span>' : ''}
     </li>`).join('');
 }
 
@@ -282,7 +303,8 @@ function onHello(d: { pid: string; nom: string }) {
     const libre = COULEURS.find((c) => !S.joueurs.some((x) => x.couleur === c)) || COULEURS[0];
     j = { pid: d.pid, nom: nomPropre, couleur: libre, score: 0, qualifie: false, rangQualif: null, connecte: true };
     S.joueurs.push(j);
-    journal(`${j.nom} rejoint la partie`);
+    S.hote ||= j.pid;
+    journal(`${j.nom} rejoint la partie${S.hote === j.pid ? ' (hôte)' : ''}`);
   } else {
     j.connecte = true;
     if (S.phase === 'accueil') j.nom = nomPropre;
@@ -292,7 +314,9 @@ function onHello(d: { pid: string; nom: string }) {
 
 // ---------- Démarrage ----------
 async function demarrer() {
-  $('#volt').innerHTML = AVATAR_VOLT;
+  jp = new Presentateur($('#volt'));
+  $('#passer').addEventListener('click', passer);
+  document.addEventListener('keydown', (e) => { if (e.code === 'Space' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)) { e.preventDefault(); passer(); } });
   const statut = (s: string, r?: string) => { $('#reseau').textContent = (STATUS_LABEL[s] || s) + (r ? ` (${r})` : ''); $('#reseau').dataset.s = s; };
   const sauve = store.get<{ t: number; S: Etat; ids: string[] } | null>(SAUVEGARDE, null);
   if (sauve && Date.now() - sauve.t < 6 * 3600e3) {
@@ -316,6 +340,7 @@ async function connecter(statut: (s: string, r?: string) => void) {
   transport.on('buzz', onBuzz);
   transport.on('voix', onVoix);
   transport.on('fin_voix', onFinVoix);
+  transport.on('passer', (d) => { if (d?.pid && d.pid === S.hote) passer(); });
   afficherInvitation();
   if (!isLocalMode()) {
     try { S.pass = (await (await fetch('/api/game-pass?code=' + S.code)).json()).pass || null; } catch { S.pass = null; }
@@ -349,5 +374,5 @@ async function reprendre(sauve: { S: Etat; ids: string[] }) {
 }
 
 // Accès pour les tests automatisés
-(window as any).__ta = { S, volt, get question() { return questions[S.qi - 1]; } };
+(window as any).__ta = { S, volt, passer, get question() { return questions[S.qi - 1]; } };
 demarrer();

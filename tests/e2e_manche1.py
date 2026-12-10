@@ -45,6 +45,13 @@ def main():
             tels[pid] = t
         console.wait_for_function(f'window.__ta.S.joueurs.length === {N}', timeout=15000)
         console.click('#btn-lancer')
+        # « Passer » : visible sur le téléphone de l'hôte (premier arrivé) seulement, pendant l'accueil
+        hote = tels['test0']
+        # (mode accéléré : l'accueil est très court, on clique dès que le bouton apparaît)
+        hote.wait_for_function("() => { const b = document.querySelector('#passer'); if (b.hidden) return false; b.click(); return true; }", polling=5, timeout=5000)
+        assert tels['test1'].is_hidden('#passer'), 'le bouton Passer ne doit apparaître que chez l’hôte'
+        console.wait_for_function("window.__ta.S.phase === 'lecture' || window.__ta.S.q >= 1", timeout=5000)
+        print('Accueil passé depuis le téléphone de l’hôte')
 
         debut = time.time()
         reponses = 0
@@ -54,6 +61,10 @@ def main():
         while time.time() - debut < 240:
             s = etat(console)
             if s['phase'] == 'fin':
+                console.wait_for_function('window.__ta.S.passable', polling=5, timeout=3000)
+                console.keyboard.press('Space')  # annonce des qualifiés passée depuis la console
+                console.wait_for_function('!window.__ta.S.passable', timeout=3000)
+                print('Annonce des qualifiés passée avec la touche Espace')
                 break
             cle = (s['q'], len(s['bloques']), s['phase'])
             if s['phase'] in ('lecture', 'attente') and s['buzzOuvert'] and cle != dernier:

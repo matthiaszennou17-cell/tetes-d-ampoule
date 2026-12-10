@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Têtes d'Ampoule · écran principal</title>
+  <title>La Confiture · écran principal</title>
   <script src="/vendor/ably.min.js"></script>
   <script src="/vendor/qrcode.js"></script>
 </head>
 <body data-phase="accueil">
   <header class="bandeau">
-    <div class="logo"><span class="ampoule-mini">💡</span> Têtes d'Ampoule</div>
+    <div class="logo">La Confiture</div>
     <div id="manche-info"></div>
     <div class="code-box">Code <strong id="code">····</strong></div>
     <div id="reseau" class="reseau"></div>
@@ -17,7 +17,10 @@
 
   <main>
     <section class="scene">
-      <div id="volt" class="volt-box"></div>
+      <div class="gauche">
+        <div id="volt" class="volt-box"></div>
+        <button id="passer" class="passer secondaire" hidden>Passer ⏭ <kbd>Espace</kbd></button>
+      </div>
 
       <div class="accueil">
         <h1>Rejoignez la partie</h1>

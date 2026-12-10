@@ -142,6 +142,8 @@ function demarrerReponse() {
 // ---------- Affichage ----------
 function rendre() {
   if (!E) return;
+  // Bouton « Passer » : seulement sur le téléphone de l'hôte, pendant une annonce qu'on peut passer
+  $('#passer').hidden = !(E.passable && E.hote === pid);
   const j = moi();
   if (!j) { document.body.dataset.ecran = 'attente'; return; }
   document.body.style.setProperty('--c', j.couleur);
@@ -170,5 +172,6 @@ function rendre() {
 }
 
 $('#buzzer').addEventListener('pointerdown', buzzer);
+$('#passer').addEventListener('click', () => { transport?.publish('passer', { pid }); $('#passer').hidden = true; });
 if (nom && code && params.has('auto')) rejoindre(); else ecranRejoindre();
 (window as any).__ta = { get E() { return E; }, pid };
