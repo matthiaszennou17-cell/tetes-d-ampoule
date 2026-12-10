@@ -43,6 +43,7 @@ const volt = new Volt({ muet: MUET, vitesse: RAPIDE ? 6 : 1, onParle: quandParle
 // muet, ou si ElevenLabs ne répond pas
 const voix: VoixJP | Volt = params.get('voix') === 'eleven' || !(MUET || isLocalMode()) ? new VoixJP(volt, quandParle) : volt;
 const precharger = (...t: (string | undefined)[]) => { if (voix instanceof VoixJP) voix.precharger(...t); };
+if (voix instanceof VoixJP) voix.vitesse = PROFILS.neufPoints.vitesse; // manche 1 ; à régler à chaque manche
 let questions: Question[] = shuffle(QUESTIONS_MANCHE1);
 
 // ---------- Diffusion de l'état ----------

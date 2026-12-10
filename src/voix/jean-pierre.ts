@@ -24,6 +24,7 @@ export class VoixJP {
   private lecteur = new LecteurAudio(this.audio);
   private clips = new Map<string, Promise<Clip | null>>();
   private parle = false;
+  vitesse = REGLAGES_VOIX.vitesse; // la console la règle selon la manche (PROFILS[manche].vitesse)
 
   constructor(private secours: Volt, private onParle: (p: boolean) => void = () => {}) {
     this.audio.preload = 'auto';
@@ -68,7 +69,7 @@ export class VoixJP {
 
   private async jouer(clip: Clip, depuis: number, onMot: (i: number) => void, pauses: number[]): Promise<Lecture> {
     if (this.audio.src !== clip.url) this.audio.src = clip.url;
-    this.audio.playbackRate = REGLAGES_VOIX.vitesse;
+    this.audio.playbackRate = this.vitesse;
     this.audio.preservesPitch = true;
     this.signal(true);
     try { return await this.lecteur.lire(clip.mots, depuis, onMot, pauses); } finally { this.signal(false); }
