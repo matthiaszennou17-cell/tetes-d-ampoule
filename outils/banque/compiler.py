@@ -127,6 +127,10 @@ for q in json.load(open(os.path.join(SRC, 'openquizzdb.json'))):
     ctx = q.get('anecdote') if q.get('anecdote') not in (None, '-', '') else None
     neuf.append({'id': ident('o', q['question']), 'theme': q.get('theme') or '', 'texte': q['question'], 'reponse': rep, 'variantes': var, 'contexte': ctx, 'niveau': 2, 'source': f"openquizzdb:{q['oq_id']}", 'statut': 'brut'})
 
+# International (Jeopardy, Open Trivia DB) : déjà traduit et adapté au format du jeu
+for q in json.load(open(os.path.join(SRC, 'international.json'))):
+    neuf.append({'id': 'i' + q['id'], 'theme': q.get('theme', ''), 'bloc': 'international', 'texte': q['texte'], 'reponse': q['reponse'], 'variantes': q.get('variantes', []), 'contexte': q.get('contexte'), 'niveau': q.get('niveau', 2), 'source': q['source'], 'statut': 'brut'})
+
 def dedoublonner(lst):
     vus, out = set(), []
     for q in lst:

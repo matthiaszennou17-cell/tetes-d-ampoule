@@ -9,6 +9,7 @@ Ligne éditoriale : https://claude.ai/artifact/BsQcxiDoHSGXLsoLfMBN2h
   - `club-paris.json` : 62 questionnaires de clubs QPUC (Paris), niveau émission ou plus dur.
   - `clubs-divers.json` : questionnaires de clubs (jeux faciles, familles, ados, enfants).
   - `openquizzdb.json` : OpenQuizzDB (QCM, 4 questions par quiz, licence CC BY-SA).
+  - `international.json` : 813 questions traduites et adaptées depuis Jeopardy (saisons 2024-2026) et Open Trivia DB, déjà au format du jeu (champ `bloc: international` dans la banque).
 - Les fichiers d'origine (PDF, Word) et les sources en anglais (Open Trivia DB, archives Jeopardy) sont dans le dossier partagé du projet, `sources/`.
 
 ## Niveaux
