@@ -11,7 +11,9 @@ import {
 } from '../core/regles';
 import type { EtatPublic, Joueur, Question } from '../core/types';
 import { Volt } from './volt';
-import { decouper, pointDeReprise, PROFILS, type Decoupage } from '../voix/diction';
+import { decouper, pointDeReprise, texteVoixSuspense, PROFILS, type Decoupage } from '../voix/diction';
+import { VoixJP } from '../voix/jean-pierre';
+import { annonce as annonceVariee, reponseFausse } from '../voix/repliques';
 import { Presentateur } from './presentateur';
 import { sons } from './sons';
 
@@ -35,7 +37,13 @@ const S: Etat = {
 };
 let transport: Transport;
 let jp: Presentateur | null = null; // Jean-Pierre, le présentateur (boucles vidéo)
-const volt = new Volt({ muet: MUET, vitesse: RAPIDE ? 6 : 1, onParle: (p) => jp?.mettre(p ? 'parle' : S.phase === 'reponse' ? 'ecoute' : 'attend') });
+const quandParle = (p: boolean) => jp?.mettre(p ? 'parle' : S.phase === 'reponse' ? 'ecoute' : 'attend');
+const volt = new Volt({ muet: MUET, vitesse: RAPIDE ? 6 : 1, onParle: quandParle });
+// Voix ElevenLabs de Jean-Pierre en ligne (ou forcée par ?voix=eleven) ; voix du navigateur en mode test local,
+// muet, ou si ElevenLabs ne répond pas
+const voix: VoixJP | Volt = params.get('voix') === 'eleven' || !(MUET || isLocalMode()) ? new VoixJP(volt, quandParle) : volt;
+const precharger = (...t: (string | undefined)[]) => { if (voix instanceof VoixJP) voix.precharger(...t); };
+if (voix instanceof VoixJP) voix.vitesse = PROFILS.neufPoints.vitesse; // manche 1 ; à régler à chaque manche
 let questions: Question[] = shuffle(QUESTIONS_MANCHE1);
 
 // ---------- Diffusion de l'état ----------
@@ -111,9 +119,20 @@ let decoupage: Decoupage = decouper('', DICTION);
 let motsDits = 0;    // mots déjà affichés (ne recule jamais)
 let posLecture = 0;  // prochain mot à prononcer (peut reculer pour reprendre une phrase après une erreur)
 
-function annonce(v: number, theme: string): string {
-  if (v === 3 && S.joueurs.every((j) => !j.qualifie)) return `Question à 3 points, plus difficile. ${theme}.`;
-  return `Pour ${points(v)}. ${theme}.`;
+// Annonce variée (formule + ton) ; tirée à l'avance pour les trois valeurs possibles, afin d'être déjà générée
+const annonces = new Map<string, string>();
+function annonce(q: Question, v: number): string {
+  const k = `${q.id}|${v}`;
+  if (!annonces.has(k)) annonces.set(k, annonceVariee(v, q.theme, v === 3 && S.joueurs.every((j) => !j.qualifie)));
+  return annonces.get(k)!;
+}
+let prochaineFausse = reponseFausse();
+const solutionTexte = (q: Question, intro = '') => `${intro} La réponse était : ${q.reponse}.`.trim();
+// Préchargement économe (chaque phrase générée est payée) : la question suivante avec l'annonce de sa valeur
+// probable, et « Oui ! … » + le contexte. La solution est préparée pendant les secondes d'attente après la lecture.
+function prechargerQuestion(q: Question | undefined) {
+  if (!q) return;
+  precharger(annonce(q, valeurQuestion(S.joueurs, S.cible, S.cycle)), texteVoixSuspense(q.texte), `Oui ! ${q.reponse}.`, q.contexte);
 }
 
 // ---------- « Passer », comme une cinématique ----------
@@ -123,22 +142,25 @@ let passe = false;
 async function passable(...phrases: string[]) {
   passe = false;
   S.passable = true; publier();
-  for (const p of phrases) { if (passe) break; await volt.dire(p); }
+  for (const p of phrases) { if (passe) break; await voix.dire(p); }
   S.passable = false; publier();
 }
 function passer() {
   if (!S.passable) return;
   passe = true;
-  volt.stop();
+  voix.stop();
 }
 
 async function manche1(reprise = false) {
   sons.deverrouiller();
   S.cible = cibleQualifies(S.joueurs.length);
   S.vocab = shuffle(questions.flatMap((q) => [q.reponse, ...(q.variantes || [])])).slice(0, 400);
+  const regles = `Première manche : neuf points gagnants. Les ${S.cible} premiers à neuf points passent à la manche suivante.`;
+  precharger('Bonsoir et bienvenue !', regles);
+  prechargerQuestion(questions[S.qi]);
   if (!reprise) {
     S.phase = 'annonce'; publier();
-    await passable('Bonsoir et bienvenue !', `Première manche : neuf points gagnants. Les ${S.cible} premiers à neuf points passent à la manche suivante.`);
+    await passable('Bonsoir et bienvenue !', regles);
   }
   while (!mancheFinie(S.joueurs, S.cible) && S.qi < questions.length) {
     const q = questions[S.qi++];
@@ -150,7 +172,8 @@ async function manche1(reprise = false) {
     mots = decoupage.mots;
     motsDits = 0; posLecture = 0;
     S.phase = 'annonce'; publier(); rendreQuestion(q);
-    await volt.dire(annonce(S.valeur, q.theme));
+    prechargerQuestion(questions[S.qi]); // la suivante, pendant que celle-ci se joue
+    await voix.dire(annonce(q, S.valeur));
     await sleep(T(DICTION.pauseApresAnnonce));
     await jouerQuestion(q);
     await sleep(T(900));
@@ -171,8 +194,8 @@ async function jouerQuestion(q: Question) {
     S.phase = 'lecture'; publier();
     let pid: string | null = null;
     if (posLecture < mots.length) {
-      premierBuzz = () => volt.stop();
-      const l = await volt.lire(mots, posLecture, (i) => { motsDits = Math.max(motsDits, i + 1); rendreMots(); }, decoupage.pauses);
+      premierBuzz = () => voix.stop();
+      const l = await voix.lire(mots, posLecture, (i) => { motsDits = Math.max(motsDits, i + 1); rendreMots(); }, decoupage.pauses, texteVoixSuspense(q.texte));
       posLecture = l.arret;
       motsDits = Math.max(motsDits, l.arret);
       // Lecture interrompue : un buzz est arrivé, on attend la fin de la fenêtre de départage
@@ -181,6 +204,7 @@ async function jouerQuestion(q: Question) {
     if (!pid) {
       // Question lue en entier : quelques secondes pour buzzer
       S.phase = 'attente'; publier();
+      precharger(solutionTexte(q, 'Personne ?'));
       premierBuzz = null;
       pid = await Promise.race([buzz, sleep(T(ATTENTE_APRES_LECTURE_MS)).then(() => null)]);
       if (!pid) { fermerBuzz(); await solution(q, 'Personne ?'); return; }
@@ -202,9 +226,9 @@ async function jouerQuestion(q: Question) {
       publier(); rendreQuestion(q, true);
       sons.bon();
       jp?.reagir('bonne'); // en superposition, sans attendre
-      await volt.dire(`Oui ! ${q.reponse}.`);
-      if (q.contexte) await volt.dire(q.contexte);
-      if (qualifie) { sons.qualif(); await volt.dire(`${nom(pid)} est qualifié pour la manche suivante !`); }
+      await voix.dire(`Oui ! ${q.reponse}.`);
+      if (q.contexte) await voix.dire(q.contexte);
+      if (qualifie) { sons.qualif(); await voix.dire(`${nom(pid)} est qualifié pour la manche suivante !`); }
       else await rappelScore(pid);
       return;
     }
@@ -212,7 +236,8 @@ async function jouerQuestion(q: Question) {
     publier();
     sons.faux();
     jp?.reagir('mauvaise');
-    await volt.dire(texte.trim() ? 'Non, réponse fausse.' : 'Temps écoulé.');
+    await voix.dire(texte.trim() ? prochaineFausse : 'Temps écoulé.');
+    if (texte.trim()) { prochaineFausse = reponseFausse(); precharger(prochaineFausse); }
     S.repondant = null; S.verdict = null;
     posLecture = pointDeReprise(decoupage, posLecture, DICTION); // Jean-Pierre reprend le début de sa phrase
     if (!buzzPossible(S.joueurs, S.bloques)) { await solution(q); return; }
@@ -221,14 +246,14 @@ async function jouerQuestion(q: Question) {
 
 async function rappelScore(pid: string) {
   const j = S.joueurs.find((x) => x.pid === pid);
-  if (j && j.score >= 6 && j.score < 9) await volt.dire(`Attention, ${j.nom} est à ${j.score}.`);
+  if (j && j.score >= 6 && j.score < 9) await voix.dire(`Attention, ${j.nom} est à ${j.score}.`);
 }
 
 async function solution(q: Question, intro = '') {
   S.phase = 'solution'; S.repondant = null; publier();
   rendreQuestion(q, true);
-  await volt.dire(`${intro} La réponse était : ${q.reponse}.`.trim());
-  if (q.contexte) await volt.dire(q.contexte);
+  await voix.dire(solutionTexte(q, intro));
+  if (q.contexte) await voix.dire(q.contexte);
 }
 
 // ---------- Affichage ----------
@@ -335,8 +360,9 @@ async function demarrer() {
   $('#voix-joueurs').addEventListener('change', (e) => { S.voix = (e.target as HTMLSelectElement).value as EtatPublic['voix']; publier(); });
   ($('#voix-joueurs') as HTMLSelectElement).value = S.voix;
   $('#btn-lancer').addEventListener('click', () => { $('#btn-lancer').setAttribute('disabled', ''); manche1(); });
-  $('#voix-volt').textContent = `Voix de Volt : ${volt.nomVoix}`;
-  setTimeout(() => { $('#voix-volt').textContent = `Voix de Volt : ${volt.nomVoix}`; }, 1500);
+  $('#voix-volt').textContent = `Voix : ${voix.nomVoix}`;
+  setTimeout(() => { $('#voix-volt').textContent = `Voix : ${voix.nomVoix}`; }, 1500);
+  precharger(prochaineFausse, 'Temps écoulé.');
   publier();
 }
 

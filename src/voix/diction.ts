@@ -15,7 +15,7 @@
 export type Manche = 'neufPoints' | 'quatreALaSuite' | 'faceAFace';
 
 export type Profil = {
-  vitesse: number;            // débit de la voix (1 = normal)
+  vitesse: number;            // vitesse de lecture de l'audio ElevenLabs (1 = tel que généré)
   pauseApresAnnonce: number;  // ms entre « Pour deux points. Cinéma. » (ou « Top ! ») et la question
   respiration: number;        // ms ajoutées après , ; :
   suspense: number;           // ms ajoutées au « | »
@@ -31,7 +31,9 @@ export const PROFILS: Record<Manche, Profil> = {
   // Reprise un mot avant l'arrêt : le texte déjà dit reste affiché, inutile de relire toute la phrase (choix de j).
   neufPoints: { vitesse: 0.98, pauseApresAnnonce: 350, respiration: 0, suspense: 0, entreIndices: 0, reprise: 'motAvant', reculMax: 1 },
   // Enchaînement « Top ! » puis rafale : aucune pause dans les questions, débit un peu plus vif.
-  quatreALaSuite: { vitesse: 1.04, pauseApresAnnonce: 250, respiration: 0, suspense: 0, entreIndices: 0, reprise: 'mot', reculMax: 0 },
+  // j (2026-12-10) : plus rapide, et pas de validation à voix haute : la bonne réponse s'affiche, Jean-Pierre
+  // enchaîne directement sur la question suivante. Seule une mauvaise réponse est dite (et remet la série à 0).
+  quatreALaSuite: { vitesse: 1.1, pauseApresAnnonce: 250, respiration: 0, suspense: 0, entreIndices: 0, reprise: 'mot', reculMax: 0 },
   // Indices « Je suis… » détachés les uns des autres ; après une erreur on repart au début de l'indice en cours.
   faceAFace: { vitesse: 0.96, pauseApresAnnonce: 350, respiration: 0, suspense: 0, entreIndices: 600, reprise: 'indice', reculMax: 14 },
 };
