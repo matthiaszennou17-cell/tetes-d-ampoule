@@ -39,6 +39,7 @@ export class Volt {
 
   // Phrase courte (annonces, verdicts). Résout quand elle est dite ou interrompue.
   async dire(texte: string): Promise<boolean> {
+    texte = texte.replace(/\[[^\]]+\]\s*/g, ''); // tags d'émotion ElevenLabs : sans objet ici
     const mots = texte.split(/\s+/).filter(Boolean);
     const r = await this.lire(mots, 0, () => {});
     return r.fini;
@@ -47,7 +48,8 @@ export class Volt {
   // Lecture de mots[depuis…] ; onMot(i) est appelé quand le mot i est prononcé. pauses[i] (ms) : Volt tient la voix
   // après le mot i (respiration, suspense, entre deux indices, voir src/voix/diction.ts). Un stop() pendant une pause
   // interrompt la lecture comme sur un mot.
-  async lire(mots: string[], depuis: number, onMot: (i: number) => void, pauses: number[] = []): Promise<Lecture> {
+  async lire(mots: string[], depuis: number, onMot: (i: number) => void, pauses: number[] = [], _texteVoix?: string): Promise<Lecture> {
+    void _texteVoix;
     let pos = depuis;
     for (;;) {
       let fin = pos;

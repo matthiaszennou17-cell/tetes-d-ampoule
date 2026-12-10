@@ -31,7 +31,20 @@ def main():
         erreurs = []
         console = ctx.new_page()
         console.on('pageerror', lambda e: erreurs.append(f'console: {e}'))
-        console.goto(f'{BASE}/?local=1&rapide')
+        # VOIX=eleven : la console utilise la voix ElevenLabs (réponses de /api/voix simulées par un mp3 silencieux)
+        if os.environ.get('VOIX') == 'eleven':
+            import base64, json as _json
+            muet = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'silence.mp3'), 'rb').read()).decode()
+            appels = []
+            def voix(route):
+                texte = _json.loads(route.request.post_data)['texte']
+                appels.append(texte)
+                n = len(texte.split())
+                route.fulfill(json={'audio': muet, 'mots': [{'debut_ms': i * 500 // n, 'fin_ms': (i + 1) * 500 // n} for i in range(n)], 'modele': 'test'})
+            console.route('**/api/voix', voix)
+            console.goto(f'{BASE}/?local=1&rapide&voix=eleven')
+        else:
+            console.goto(f'{BASE}/?local=1&rapide')
         console.wait_for_function("document.querySelector('#code').textContent.length === 4")
         code = console.inner_text('#code')
         print('Partie', code)
@@ -104,6 +117,11 @@ def main():
         os.makedirs('tests/captures', exist_ok=True)
         console.screenshot(path='tests/captures/console-fin.png')
         assert not erreurs, erreurs
+        if os.environ.get('VOIX') == 'eleven':
+            nom = console.evaluate('() => document.querySelector("#voix-volt").textContent')
+            assert 'ElevenLabs' in nom, nom
+            assert len(appels) > 10, appels
+            print(f"Voix ElevenLabs simulée : {len(appels)} phrases générées, {len(set(appels))} distinctes")
         print('OK')
         nav.close()
 
