@@ -11,6 +11,7 @@ import {
 } from '../core/regles';
 import type { EtatPublic, Joueur, Question } from '../core/types';
 import { Volt } from './volt';
+import { decouper, pointDeReprise, PROFILS, type Decoupage } from '../voix/diction';
 import { Presentateur } from './presentateur';
 import { sons } from './sons';
 
@@ -104,8 +105,11 @@ function attendreReponse(): Promise<string> {
 // ---------- Déroulé de la manche ----------
 const nom = (pid: string | null) => S.joueurs.find((j) => j.pid === pid)?.nom || '?';
 const points = (v: number) => (v > 1 ? `${v} points` : '1 point');
+const DICTION = PROFILS.neufPoints;
 let mots: string[] = [];
-let motsDits = 0;
+let decoupage: Decoupage = decouper('', DICTION);
+let motsDits = 0;    // mots déjà affichés (ne recule jamais)
+let posLecture = 0;  // prochain mot à prononcer (peut reculer pour reprendre une phrase après une erreur)
 
 function annonce(v: number, theme: string): string {
   if (v === 3 && S.joueurs.every((j) => !j.qualifie)) return `Question à 3 points, plus difficile. ${theme}.`;
@@ -142,10 +146,12 @@ async function manche1(reprise = false) {
     S.valeur = valeurQuestion(S.joueurs, S.cible, S.cycle);
     if (S.joueurs.every((j) => !j.qualifie)) S.cycle++;
     S.theme = q.theme; S.bloques = []; S.verdict = null; S.repondant = null; S.finReponse = null;
-    mots = q.texte.split(/\s+/).filter(Boolean);
-    motsDits = 0;
+    decoupage = decouper(q.texte, DICTION);
+    mots = decoupage.mots;
+    motsDits = 0; posLecture = 0;
     S.phase = 'annonce'; publier(); rendreQuestion(q);
     await volt.dire(annonce(S.valeur, q.theme));
+    await sleep(T(DICTION.pauseApresAnnonce));
     await jouerQuestion(q);
     await sleep(T(900));
   }
@@ -164,10 +170,11 @@ async function jouerQuestion(q: Question) {
     const buzz = ouvrirBuzz();
     S.phase = 'lecture'; publier();
     let pid: string | null = null;
-    if (motsDits < mots.length) {
+    if (posLecture < mots.length) {
       premierBuzz = () => volt.stop();
-      const l = await volt.lire(mots, motsDits, (i) => { motsDits = i + 1; rendreMots(); });
-      motsDits = l.arret;
+      const l = await volt.lire(mots, posLecture, (i) => { motsDits = Math.max(motsDits, i + 1); rendreMots(); }, decoupage.pauses);
+      posLecture = l.arret;
+      motsDits = Math.max(motsDits, l.arret);
       // Lecture interrompue : un buzz est arrivé, on attend la fin de la fenêtre de départage
       if (!l.fini) pid = await buzz;
     }
@@ -207,6 +214,7 @@ async function jouerQuestion(q: Question) {
     jp?.reagir('mauvaise');
     await volt.dire(texte.trim() ? 'Non, réponse fausse.' : 'Temps écoulé.');
     S.repondant = null; S.verdict = null;
+    posLecture = pointDeReprise(decoupage, posLecture, DICTION); // Jean-Pierre reprend le début de sa phrase
     if (!buzzPossible(S.joueurs, S.bloques)) { await solution(q); return; }
   }
 }
@@ -251,7 +259,7 @@ function rendreJoueurs() {
 }
 
 function rendreQuestion(q: Question, complete = false) {
-  if (complete) motsDits = mots.length;
+  if (complete) motsDits = posLecture = mots.length;
   rendreMots();
   $('#reponse').textContent = complete ? q.reponse : '';
   $('#reponse').classList.toggle('visible', complete);
