@@ -4,7 +4,10 @@ Ligne éditoriale : https://claude.ai/artifact/BsQcxiDoHSGXLsoLfMBN2h
 
 ## Fichiers
 
-- `questions/neuf-points.json`, `questions/quatre-a-la-suite.json`, `questions/face-a-face.json` : la banque au format du jeu (type `Question` de `src/core/types.ts`).
+- `questions/neuf-points.json` : questions pyramidales, avec `points` (1, 2 ou 3, comme dans l'émission : on enchaîne une question à 1 point, une à 2, une à 3, de plus en plus dures).
+- `questions/quatre-a-la-suite-themes.json` : **240 thèmes** façon émission (souvent décalés : « Variations autour de tables et de chaises », « Poissons dont le nom commence par poisson »…), 8 à 16 questions chacun, triées de la plus facile à la plus dure, pour tenir 40 s par joueur avec une difficulté qui monte. `quatre-a-la-suite.json` garde toutes les questions à plat.
+- `questions/face-a-face.json` : un long texte d'indices à la première personne (« … je suis … »), du plus abstrait au plus simple, lu d'une traite pendant que le sablier tourne et que les points baissent (4, 3, 2, 1). Champ `texte` = tout le fil d'indices, jamais affiché aux joueurs.
+- `questions/jeu-decisif.json` : « Qui suis-je ? / Que suis-je ? » plus courts (≈ 40 mots), pour départager les égalités.
 - `sources/` : extractions brutes, une entrée par question trouvée dans la source.
   - `club-paris.json` : 62 questionnaires de clubs QPUC (Paris), niveau émission ou plus dur.
   - `clubs-divers.json` : questionnaires de clubs (jeux faciles, familles, ados, enfants).
@@ -32,3 +35,7 @@ Correspondance automatique : club de Paris rang 1 → 2, rangs 2 et 3 → 3 ; cl
 python3 outils/banque/compiler.py
 ```
 Les scripts `outils/banque/extraire_*.py` produisent `data/sources/*.json` à partir des textes des questionnaires (pdftotext -layout ou LibreOffice).
+
+## Dosage en partie
+
+Les questions d'actu (`bloc: actu`) sont faciles : au plus 1 question sur 10 dans une partie, et jamais deux d'affilée. Le bloc international (`bloc: international`) reste autour de 10 % aussi.
