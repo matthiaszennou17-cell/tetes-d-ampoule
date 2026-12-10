@@ -1,26 +1,30 @@
 // Petites phrases de Jean-Pierre, tirées au hasard sans répéter la précédente. Règle de ton (j, 2026-12-10) : varier,
-// rester léger. La plupart des annonces sont sobres ; une sur trois environ a une touche d'humeur (tag v3).
+// rester léger, varier aussi le TON des annonces de thème : une formule parmi 9 × un ton v3 (neutre une fois sur deux).
 // Les tags [ ] ne servent qu'à ElevenLabs v3 et ne sont jamais affichés.
 
 const PTS = (v: number) => (v === 1 ? 'un point' : v === 2 ? 'deux points' : 'trois points');
 
-const ANNONCES_SOBRES: ((v: number, t: string) => string)[] = [
+// Formules d'annonce (sans ton) : on les combine avec un ton tiré au hasard, pour que deux annonces ne sonnent
+// jamais pareil, même avec la même formule.
+const FORMULES: ((v: number, t: string) => string)[] = [
   (v, t) => `Pour ${PTS(v)}. ${t}.`,
   (v, t) => `${t}, pour ${PTS(v)}.`,
   (v, t) => `Question à ${PTS(v)}. ${t}.`,
   (v, t) => `${t}. Pour ${PTS(v)}.`,
-  (v, t) => `On reste sur ${PTS(v)}. ${t}.`,
+  (v, t) => `On passe à ${t}, pour ${PTS(v)}.`,
+  (v, t) => `Allez, ${PTS(v)}. ${t}.`,
+  (v, t) => `${t} ! ${PTS(v)[0].toUpperCase() + PTS(v).slice(1)}.`,
+  (v, t) => `Pour ${PTS(v)}… ${t}.`,
+  (v, t) => `Et maintenant, ${t}. Pour ${PTS(v)}.`,
 ];
-const ANNONCES_HUMEUR: ((v: number, t: string) => string)[] = [
-  (v, t) => `[happily] Pour ${PTS(v)}… ${t} !`,
-  (v, t) => `[cheeky] Allez, ${PTS(v)}. ${t}.`,
-  (v, t) => `[excited] ${t}, et c'est pour ${PTS(v)} !`,
-  (v, t) => `[chuckles] ${t}, pour ${PTS(v)}.`,
-];
+// Tons v3 : la moitié du temps aucun (ton neutre de présentateur), sinon une couleur parmi celles-ci.
+const TONS = ['', '', '', '', '[happily]', '[excited]', '[cheeky]', '[softly]', '[curious]', '[playfully]', '[confidently]', '[warmly]'];
 const ANNONCES_TROIS: ((t: string) => string)[] = [
   (t) => `Attention, question à trois points. ${t}.`,
   (t) => `[cautiously] Trois points… et elle est coriace. ${t}.`,
   (t) => `Trois points, plus difficile. ${t}.`,
+  (t) => `[softly] Trois points, alors on se concentre. ${t}.`,
+  (t) => `[cheeky] Trois points, je vous préviens, ça pique. ${t}.`,
 ];
 
 const FAUX = [
@@ -48,8 +52,8 @@ function tirer<T>(cle: string, liste: T[], rendu: (x: T) => string, alea = Math.
 
 export function annonce(valeur: number, theme: string, difficile = false, alea = Math.random): string {
   if (difficile && valeur === 3) return tirer('annonce', ANNONCES_TROIS, (f) => f(theme), alea);
-  const liste = alea() < 0.35 ? ANNONCES_HUMEUR : ANNONCES_SOBRES;
-  return tirer('annonce', liste, (f) => f(valeur, theme), alea);
+  const ton = TONS[Math.floor(alea() * TONS.length)];
+  return tirer('annonce', FORMULES, (f) => `${ton} ${f(valeur, theme)}`.trim(), alea);
 }
 
 export const reponseFausse = (alea = Math.random) => tirer('faux', FAUX, (x) => x, alea);
