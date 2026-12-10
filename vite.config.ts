@@ -8,6 +8,7 @@ const EDGE: Record<string, string> = {
   '/api/game-pass': './netlify/edge-functions/game-pass.js',
   '/api/speechmatics-token': './netlify/edge-functions/speechmatics-token.js',
   '/api/voix': './netlify/edge-functions/voix.js',
+  '/api/bruitage': './netlify/edge-functions/bruitage.js',
 };
 
 function netlifyLocal(): Plugin {
