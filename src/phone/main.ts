@@ -82,7 +82,7 @@ function buzzer(e: Event) {
 // ---------- Répondre ----------
 function demarrerReponse() {
   if (!E) return;
-  const cle = `${E.q}:${E.bloques.length}`;
+  const cle = `${E.q}:${E.finReponse}`; // une clé par prise de parole (au face-à-face, on peut répondre deux fois à la même question)
   if (reponseEnCours === cle) return;
   reponseEnCours = cle;
   const q = E.q;

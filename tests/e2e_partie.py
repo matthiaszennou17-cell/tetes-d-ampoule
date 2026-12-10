@@ -48,7 +48,7 @@ def main():
         manches = set()
         stats = {'choix_theme': 0, 'main': 0, 'reponses': 0, 'departage': 0, 'series4': 0}
         debut = time.time()
-        while time.time() - debut < 900:
+        while time.time() - debut < int(os.environ.get('LIMITE', 900)):
             s = etat(console)
             if s['manche'] not in manches:
                 print(f"  … manche {s['manche']} ({int(time.time() - debut)} s)", flush=True)
@@ -59,6 +59,8 @@ def main():
                 print('  Jeu décisif entre', [j['nom'] for j in s['joueurs'] if j['pid'] in s['departage']['joueurs']])
             if s['phase'] == 'vainqueur':
                 break
+            if os.environ.get('DEBUG') and int(time.time() - debut) % 10 == 0:
+                print('   ', int(time.time() - debut), s['manche'], s['phase'], s['q'], s['eligibles'], s['buzzOuvert'], s['m3'] and s['m3']['ecoule'], flush=True)
             if s['passable'] and random.random() < 0.5:
                 console.keyboard.press('Space')  # on passe une annonce sur deux
             for m, ph in ((2, 'verdict'), (3, 'lecture')):  # captures d'écran de contrôle
@@ -68,7 +70,7 @@ def main():
                     console.screenshot(path=f'tests/captures/console-manche{m}.png')
                     if m == 3 and s['m3']['main']:
                         tels[s['m3']['main']].screenshot(path='tests/captures/telephone-main.png')
-            cle = (s['q'], len(s['bloques']), s['phase'], s['manche'])
+            cle = (s['q'], len(s['bloques']), s['phase'], s['manche'], s['finReponse'] if s['phase'] == 'reponse' else None)
             if cle in vu:
                 time.sleep(0.03)
                 continue
@@ -105,6 +107,9 @@ def main():
             time.sleep(0.03)
 
         s = etat(console)
+        if s['phase'] != 'vainqueur':
+            print('BLOQUÉ', {k: s[k] for k in ('manche', 'phase', 'q', 'eligibles', 'buzzOuvert', 'repondant', 'passable', 'm3')})
+            print(console.evaluate("() => [...document.querySelectorAll('#journal li')].slice(0, 8).map((l) => l.textContent)"))
         print(f"Phase finale : {s['phase']} · manches jouées {sorted(manches)} · {stats}")
         for j in s['joueurs']:
             print(f"  {j['nom']:8} {'éliminé' if j['elimine'] else 'finaliste'} · {j['score']} pts")
