@@ -32,3 +32,7 @@ Correspondance automatique : club de Paris rang 1 → 2, rangs 2 et 3 → 3 ; cl
 python3 outils/banque/compiler.py
 ```
 Les scripts `outils/banque/extraire_*.py` produisent `data/sources/*.json` à partir des textes des questionnaires (pdftotext -layout ou LibreOffice).
+
+## Dosage en partie
+
+Les questions d'actu (`bloc: actu`) sont faciles : au plus 1 question sur 10 dans une partie, et jamais deux d'affilée. Le bloc international (`bloc: international`) reste autour de 10 % aussi.
