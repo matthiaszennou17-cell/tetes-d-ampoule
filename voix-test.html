@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Confiture · essai de la voix</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #F3EEE3; color: #1a1a1a; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 4px; font-size: 26px; }
+    .aide { color: #555; margin: 0 0 18px; }
+    table { border-collapse: collapse; width: 100%; max-width: 980px; }
+    td, th { border-bottom: 1px solid #d6cfbf; padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { font-size: 13px; color: #555; }
+    button { font: inherit; border: 2px solid #1a1a1a; background: #fff; border-radius: 10px; padding: 6px 12px; cursor: pointer; box-shadow: 3px 3px 0 #1a1a1a; }
+    button.joue { background: #6A3CF0; color: #fff; }
+    button:disabled { opacity: .5; cursor: wait; }
+    #scene { max-width: 980px; margin: 22px 0; padding: 18px; background: #fff; border: 3px solid #1a1a1a; border-radius: 16px; box-shadow: 8px 8px 0 #1a1a1a; min-height: 90px; }
+    #question { font-size: 24px; line-height: 1.5; }
+    .a-dire { opacity: .15; }
+    #etat { color: #555; margin-top: 10px; font-size: 14px; }
+    .commandes { display: flex; gap: 10px; margin-top: 14px; }
+    #buzz { background: #FF6B57; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Voix de Jean-Pierre : essai</h1>
+  <p class="aide">Clique ▶ : chaque lecture tire une nouvelle annonce. « Buzz » coupe net, « Mauvaise réponse » dit une réplique au hasard et reprend un mot avant. La 1ʳᵉ écoute prend quelques secondes (génération).</p>
+  <p><label>Vitesse de lecture : <input id="vitesse" type="range" min="0.8" max="1.1" step="0.02" value="0.98" oninput="this.nextElementSibling.textContent=this.value"> <span>0.98</span></label></p>
+  <table><thead><tr><th>Question</th><th>v3 expressif</th></tr></thead><tbody id="grille"></tbody></table>
+  <div id="scene">
+    <div id="question"></div>
+    <div class="commandes"><button id="buzz">Buzz !</button><button id="erreur">Mauvaise réponse → reprise</button></div>
+    <div id="etat"></div>
+  </div>
+  <audio id="audio" preload="auto"></audio>
+  <script type="module" src="/src/voix/essai.ts"></script>
+</body>
+</html>

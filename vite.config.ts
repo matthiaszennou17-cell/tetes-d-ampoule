@@ -7,6 +7,7 @@ const EDGE: Record<string, string> = {
   '/api/ably-token': './netlify/edge-functions/ably-token.js',
   '/api/game-pass': './netlify/edge-functions/game-pass.js',
   '/api/speechmatics-token': './netlify/edge-functions/speechmatics-token.js',
+  '/api/voix': './netlify/edge-functions/voix.js',
 };
 
 function netlifyLocal(): Plugin {
@@ -43,7 +44,7 @@ export default defineConfig({
   server: { host: true, port: 8888 },
   build: {
     rollupOptions: {
-      input: { console: resolve(import.meta.dirname, 'index.html'), joueur: resolve(import.meta.dirname, 'play.html') },
+      input: { console: resolve(import.meta.dirname, 'index.html'), joueur: resolve(import.meta.dirname, 'play.html'), voix: resolve(import.meta.dirname, 'voix-test.html') },
     },
   },
 });
