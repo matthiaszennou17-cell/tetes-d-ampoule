@@ -1,4 +1,5 @@
-"""Partie complète simulée de la manche 1 : une console et plusieurs téléphones dans le même navigateur.
+"""Manche 1 simulée (4 joueurs ou plus) : une console et plusieurs téléphones dans le même navigateur. Le test
+s'arrête à la fin de la première manche (la partie complète : tests/e2e_partie.py). Sert aussi aux essais de voix.
 
 Mode test local (?local=1, temps réel entre onglets) et accéléré (?rapide), réponses au clavier.
 Lancer d'abord le serveur : npm run dev   (puis : python3 tests/e2e_manche1.py [nb_joueurs])
@@ -103,6 +104,8 @@ def main():
         console.wait_for_function("window.__ta.S.phase === 'lecture' || window.__ta.S.q >= 1", timeout=5000 * K)
         print('Accueil passé depuis le téléphone de l’hôte')
 
+        assert N >= 4, 'la manche 1 se joue à partir de 4 joueurs'
+        s_fin = None
         debut = time.time()
         reponses = 0
         bonnes = 0
@@ -111,7 +114,11 @@ def main():
         while time.time() - debut < 240 * (4 if K > 1 else 1):
             s = etat(console)
             if s['phase'] == 'fin':
+                # État et écrans des téléphones avant de passer l'annonce (ensuite la manche 2 commence)
+                for pid, t in tels.items():
+                    t.wait_for_function("document.body.dataset.ecran === 'message'", timeout=5000 * K)
                 console.wait_for_function('window.__ta.S.passable', polling=5, timeout=3000 * K)
+                s_fin = etat(console)
                 console.keyboard.press('Space')  # annonce des qualifiés passée depuis la console
                 console.wait_for_function('!window.__ta.S.passable', timeout=3000 * K)
                 print('Annonce des qualifiés passée avec la touche Espace')
@@ -140,17 +147,14 @@ def main():
                 bonnes += juste
             time.sleep(0.05)
 
-        s = etat(console)
+        s = s_fin
         qualifies = [j for j in s['joueurs'] if j['qualifie']]
         print(f"Phase finale : {s['phase']} · {s['q']} questions · {reponses} réponses ({bonnes} justes) · {double_buzz} doubles buzz")
         for j in sorted(s['joueurs'], key=lambda j: -j['score']):
             print(f"  {j['nom']:8} {j['score']:2} pts {'qualifié #' + str(j['rangQualif']) if j['qualifie'] else ''}")
-        attendu = {1: 1, 2: 1, 3: 2, 4: 3}.get(N, 4 if N <= 8 else 6)
+        attendu = 3 if N == 4 else 4 if N <= 8 else 6
         assert s['phase'] == 'fin', 'la manche ne s’est pas terminée'
         assert len(qualifies) == attendu, f'{len(qualifies)} qualifiés au lieu de {attendu}'
-        # Écran des téléphones à la fin
-        for pid, t in tels.items():
-            t.wait_for_function("document.body.dataset.ecran === 'message'", timeout=5000 * K)
         os.makedirs('tests/captures', exist_ok=True)
         console.screenshot(path='tests/captures/console-fin.png')
         assert not erreurs, erreurs

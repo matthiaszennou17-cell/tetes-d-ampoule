@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "e2e": "python3 tests/e2e_manche1.py"
+    "e2e": "python3 tests/e2e_partie.py"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

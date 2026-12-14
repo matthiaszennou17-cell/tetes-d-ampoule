@@ -75,3 +75,35 @@ body[data-phase="accueil"] .joueur { grid-template-columns: 14px 1fr; }
 .joueur.absent .nom::after { content: " (hors ligne)"; color: var(--discret); font-weight: 400; }
 .journal-box { margin-top: 20px; color: var(--discret); font-size: .85rem; }
 .journal { padding-left: 18px; max-height: 240px; overflow: auto; }
+
+/* Quatre à la suite (habillage provisoire, l'identité est faite à part) */
+.manche2 { display: grid; gap: 14px; margin-bottom: 12px; }
+.themes { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.themes li { background: var(--carte); padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 1.2rem; }
+.themes li.pris { opacity: .45; text-decoration: line-through; }
+.serie { display: flex; gap: 14px; }
+.serie span { width: 54px; height: 54px; border-radius: 50%; border: 4px solid var(--ampoule); transition: background .15s, transform .15s; }
+.serie span.allumee { background: var(--ampoule); transform: scale(1.08); }
+.serie[data-dernier="faux"] span { border-color: var(--rouge); animation: secouer .3s; }
+@keyframes secouer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.chrono-tour { height: 14px; position: relative; }
+.chrono-tour::after { content: attr(data-s) " s"; position: absolute; right: 0; top: 18px; font-weight: 900; }
+.solution2 { color: var(--rouge); font-weight: 800; font-size: 1.3rem; min-height: 1.3em; margin: 0; }
+.solution2:not(:empty)::before { content: "Réponse : "; color: var(--discret); font-weight: 400; }
+
+/* Face-à-face : sablier */
+.sablier { display: flex; gap: 28px; align-items: center; margin: 10px 0 20px; }
+.sablier .verre { width: 70px; height: 180px; border: 4px solid var(--ampoule); border-radius: 14px; position: relative; overflow: hidden; }
+.sablier .grains { position: absolute; bottom: 0; left: 0; right: 0; background: var(--ampoule); transition: height .1s linear; }
+.sablier-infos { display: grid; gap: 4px; }
+.sablier-infos strong { font-size: 4.5rem; line-height: 1; }
+.sablier-infos span { color: var(--discret); text-transform: uppercase; letter-spacing: .1em; }
+.sablier-infos em { font-style: normal; font-weight: 800; color: var(--ampoule); }
+.vainqueur { font-size: 2.6rem; font-weight: 900; color: var(--ampoule); }
+.vainqueur:empty { display: none; }
+.joueur.elimine { opacity: .35; }
+.logo-accueil { width: 280px; border-radius: var(--rayon); display: block; margin-bottom: 12px; }
+.fin-partie { display: none; }
+body[data-phase="vainqueur"] .fin-partie { display: grid; gap: 16px; justify-items: start; }
+.logo-fin { width: 320px; border-radius: var(--rayon); }
+body[data-phase="vainqueur"] :is(.entete-question, .question, .reponse, .solution2) { display: none; }

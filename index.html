@@ -23,6 +23,7 @@
       </div>
 
       <div class="accueil">
+        <img class="logo-accueil" src="/identite/logo.jpg" alt="La Confiture" />
         <h1>Rejoignez la partie</h1>
         <div id="qr" class="qr"></div>
         <p id="lien" class="lien"></p>
@@ -34,17 +35,34 @@
               <option value="texte">Au clavier (test)</option>
             </select>
           </label>
+          <label>Face-à-face en
+            <select id="cible-ff">
+              <option value="12">12 points</option>
+              <option value="21">21 points</option>
+            </select>
+          </label>
           <span id="voix-volt" class="discret"></span>
         </div>
         <div class="actions">
-          <button id="btn-lancer" class="gros" disabled>Lancer la manche 1</button>
+          <button id="btn-lancer" class="gros" disabled>Lancer la partie</button>
           <button id="reprendre" class="secondaire" hidden>Reprendre la partie interrompue</button>
         </div>
       </div>
 
       <div class="plateau">
         <div class="entete-question"><span id="valeur" class="valeur"></span><span id="theme" class="theme"></span></div>
+        <div id="manche2" class="manche2" hidden>
+          <ol id="themes" class="themes"></ol>
+          <div id="serie" class="serie"></div>
+          <div id="chrono-tour" class="chrono chrono-tour" hidden><span></span></div>
+        </div>
+        <div id="sablier" class="sablier" hidden>
+          <div class="verre"><div class="grains"></div></div>
+          <div class="sablier-infos"><strong id="sablier-points"></strong><span>points</span><em id="sablier-main"></em></div>
+        </div>
         <p id="question" class="question"></p>
+        <p id="solution2" class="solution2"></p>
+        <div class="fin-partie"><img class="logo-fin" src="/identite/logo.jpg" alt="" /><p id="vainqueur" class="vainqueur"></p></div>
         <p id="reponse" class="reponse"></p>
         <div id="repondant" class="repondant" hidden>
           <div class="qui"><span class="pastille"></span><span id="repondant-nom"></span></div>

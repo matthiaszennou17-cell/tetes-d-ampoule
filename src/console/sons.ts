@@ -1,21 +1,39 @@
-// Petits sons de plateau, synthétisés (pas de fichier audio)
-let ctx: AudioContext | null = null;
-const ac = () => (ctx ||= new (window.AudioContext || (window as any).webkitAudioContext)());
+// Bruitages du plateau : fichiers choisis par j (ElevenLabs Sound Effects), dans public/sons/.
+// Chaque son est préchargé ; un même son peut se chevaucher avec lui-même (on rejoue depuis le début).
+// Le sablier du face-à-face tourne en boucle discrète pendant la lecture des indices.
+export type Son =
+  | 'buzz' | 'bonne' | 'mauvaise' | 'temps' | 'point' | 'neuf' | 'quatre' | 'enchaine' | 'serie0'
+  | 'sablier' | 'palier' | 'manche' | 'vainqueur' | 'generique';
 
-function note(freq: number, debut: number, duree: number, type: OscillatorType = 'square', vol = 0.12) {
-  const c = ac();
-  const o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.value = freq;
-  g.gain.setValueAtTime(vol, c.currentTime + debut);
-  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + debut + duree);
-  o.connect(g).connect(c.destination);
-  o.start(c.currentTime + debut); o.stop(c.currentTime + debut + duree + 0.05);
+const VOLUMES: Partial<Record<Son, number>> = { sablier: 0.25, generique: 0.7, palier: 0.6 };
+const NOMS: Son[] = ['buzz', 'bonne', 'mauvaise', 'temps', 'point', 'neuf', 'quatre', 'enchaine', 'serie0', 'sablier', 'palier', 'manche', 'vainqueur', 'generique'];
+
+const muet = new URLSearchParams(location.search).has('muet') || new URLSearchParams(location.search).has('rapide');
+const audios = new Map<Son, HTMLAudioElement>();
+function audio(s: Son): HTMLAudioElement {
+  let a = audios.get(s);
+  if (!a) {
+    a = new Audio(`/sons/${s}.mp3`);
+    a.preload = 'auto';
+    a.volume = VOLUMES[s] ?? 1;
+    if (s === 'sablier') a.loop = true;
+    audios.set(s, a);
+  }
+  return a;
 }
 
 export const sons = {
-  deverrouiller() { try { ac().resume(); } catch { /* */ } },
-  buzz() { try { note(880, 0, 0.18); note(1320, 0.06, 0.2); } catch { /* */ } },
-  bon() { try { note(660, 0, 0.12, 'triangle', 0.2); note(990, 0.12, 0.25, 'triangle', 0.2); } catch { /* */ } },
-  faux() { try { note(220, 0, 0.35, 'sawtooth', 0.1); } catch { /* */ } },
-  qualif() { try { [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.1, 0.3, 'triangle', 0.18)); } catch { /* */ } },
+  // À appeler dans un geste (clic sur « Lancer ») : précharge tout et débloque la lecture audio du navigateur
+  deverrouiller() { if (!muet) for (const s of NOMS) audio(s).load(); },
+  jouer(s: Son) {
+    if (muet) return;
+    const a = audio(s);
+    try { a.currentTime = 0; void a.play().catch(() => {}); } catch { /* */ }
+  },
+  arreter(s: Son) { const a = audios.get(s); if (a) { a.pause(); a.currentTime = 0; } },
+  // Raccourcis des moments du jeu
+  buzz() { this.jouer('buzz'); },
+  bon() { this.jouer('bonne'); },
+  faux() { this.jouer('mauvaise'); },
+  qualif() { this.jouer('neuf'); },
 };
