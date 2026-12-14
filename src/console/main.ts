@@ -207,6 +207,7 @@ async function partie(depuis: 1 | 2 | 3 = 1, reprise = false) {
   sons.deverrouiller();
   if (!reprise) {
     S.phase = 'annonce'; publier();
+    sons.jouer('generique');
     await passable('Bonsoir et bienvenue dans La Confiture !');
   }
   // 4 joueurs ou plus : Neuf points gagnants. 3 : directement le Quatre à la suite. 2 : directement le Face-à-face.
@@ -247,8 +248,9 @@ async function manche1(reprise = false): Promise<string[]> {
     await jouerQuestion(q, annonce(q, S.valeur), PROFILS.neufPoints, () => enLice(S.joueurs).map((j) => j.pid), async (pid) => {
       const qualifie = bonneReponse(S.joueurs, pid, S.valeur);
       publier();
-      if (qualifie) { sons.qualif(); await voix.dire(`${nom(pid)} est qualifié pour la manche suivante !`); }
+      if (qualifie) { sons.jouer('neuf'); await voix.dire(`${nom(pid)} est qualifié pour la manche suivante !`); }
       else {
+        setTimeout(() => sons.jouer('point'), 600);
         const j = joueur(pid);
         if (j && j.score >= 6 && j.score < POINTS_QUALIF) await voix.dire(`Attention, ${j.nom} est à ${j.score}.`);
       }
@@ -321,6 +323,7 @@ async function jouerQuestion(q: Question, annonce: string, profil: Profil, eligi
 
 async function solution(q: Question, intro = '') {
   S.phase = 'solution'; S.repondant = null; publier();
+  sons.jouer('temps');
   rendreQuestion(q, true);
   debit(PROFILS.neufPoints.vitesse);
   await voix.dire(solutionTexte(q, intro));
@@ -330,6 +333,7 @@ async function solution(q: Question, intro = '') {
 // ---------- Manche 2 : Quatre à la suite ----------
 async function manche2(ordre: string[]): Promise<string[]> {
   S.manche = 2;
+  sons.jouer('manche');
   const noms = shuffle(THEMES_MANCHE2).slice(0, Math.min(THEMES_MANCHE2.length, nbThemes(ordre.length)));
   S.m2 = { themes: noms.map((n, i) => ({ nom: n, mystere: i === noms.length - 1, pris: null })), choisit: null, joueur: null, serie: 0, finTour: null, dernier: null, solution: null };
   S.vocab = shuffle(QUESTIONS_MANCHE2.flatMap((q) => [q.reponse, ...(q.variantes || [])])).slice(0, 400);
@@ -391,14 +395,15 @@ async function tourQuatre(pid: string, theme: string, mystere: boolean) {
     m2.solution = v.ok ? null : q.reponse;
     S.repondant = null;
     S.phase = 'verdict'; publier();
-    if (v.ok) sons.bon(); else sons.faux();
+    sons.jouer(v.ok ? (r.fini ? 'quatre' : 'enchaine') : 'serie0');
     if (r.fini) break;
     await sleep(T(250));
   }
   clearTimeout(minuteur);
   m2.finTour = null;
   S.phase = 'verdict'; publier();
-  if (m2.serie >= SERIE_MAX) { sons.qualif(); jp?.reagir('bonne'); }
+  if (m2.serie >= SERIE_MAX) jp?.reagir('bonne');
+  else sons.jouer('temps');
   debit(PROFILS.neufPoints.vitesse);
   await voix.dire(meilleur >= SERIE_MAX ? `Quatre à la suite ! Bravo ${j.nom} !` : `${j.nom}, ${meilleur} à la suite.`);
 }
@@ -439,6 +444,7 @@ async function departage(joueurs: string[], places: number): Promise<string[]> {
 // ---------- Manche 3 : Face-à-face ----------
 async function manche3(finalistes: string[]) {
   S.manche = 3;
+  sons.jouer('manche');
   S.m3 = { cible: cibleFaceAFace, finalistes, main: null, propose: null, ecoule: 0, total: DUREE_SABLIER_MS };
   S.vocab = shuffle(QUESTIONS_MANCHE3.flatMap((q) => [q.reponse, ...(q.variantes || [])]));
   S.theme = ''; mots = []; rendreMots();
@@ -469,7 +475,7 @@ async function manche3(finalistes: string[]) {
   S.vainqueur = v;
   S.phase = 'vainqueur'; publier();
   store.del(SAUVEGARDE);
-  sons.qualif();
+  sons.jouer('vainqueur');
   jp?.reagir('bonne');
   await passable(`${nom(v)} remporte La Confiture ! Bravo !`);
 }
@@ -489,6 +495,8 @@ async function jouerFil(q: Question) {
   for (;;) {
     // Sablier et lecture ; un seul joueur peut buzzer selon la zone (la main : 4 et 2 points, l'autre : 3 et 1)
     const base = m3.ecoule, t0 = performance.now();
+    let palier = zone(m3.ecoule)?.points;
+    sons.jouer('sablier');
     let fini = false, pid: string | null = null;
     const qui = () => quiPeutBuzzer(m3.finalistes, m3.main, m3.ecoule);
     S.eligibles = [qui()].filter(Boolean) as string[];
@@ -498,16 +506,19 @@ async function jouerFil(q: Question) {
       const tic = setInterval(() => {
         if (fini) { clearInterval(tic); return; }
         m3.ecoule = Math.min(DUREE_SABLIER_MS, base + (performance.now() - t0) * ACCEL);
+        const z = zone(m3.ecoule)?.points;
+        if (z !== palier) { if (palier !== undefined && z) sons.jouer('palier'); palier = z; }
         const e = [qui()].filter(Boolean) as string[];
         if (e.join() !== S.eligibles.join()) { S.eligibles = e; publier(); }
         rendreSablier();
         if (m3.ecoule >= DUREE_SABLIER_MS) { clearInterval(tic); fini = true; voix.stop(); resolve(null); }
       }, 50);
-      premierBuzz = () => { fini = true; clearInterval(tic); voix.stop(); };
+      premierBuzz = () => { fini = true; clearInterval(tic); voix.stop(); sons.arreter('sablier'); };
     });
     const lecture = posLecture < mots.length ? lire().then((l) => { posLecture = l.arret; motsDits = Math.max(motsDits, l.arret); if (l.fini && !fini) { S.phase = 'attente'; publier(); } }) : Promise.resolve();
     pid = await Promise.race([buzz, finSablier]);
     fini = true;
+    sons.arreter('sablier');
     await lecture;
     fermerBuzz();
     if (!pid) { await solution(q, 'Temps écoulé !'); return; }
@@ -520,6 +531,7 @@ async function jouerFil(q: Question) {
       j.score += valeur;
       publier(); rendreQuestion(q, true);
       sons.bon();
+      setTimeout(() => sons.jouer('point'), 600);
       jp?.reagir('bonne');
       debit(PROFILS.neufPoints.vitesse);
       await voix.dire(`Oui ! ${q.reponse}. ${points(valeur)} pour ${j.nom}.`);
@@ -758,5 +770,5 @@ async function reprendre(sauve: { S: Etat; ids: string[] }) {
 }
 
 // Accès pour les tests automatisés
-(window as any).__ta = { S, volt, passer, get question() { return qCourante; } };
+(window as any).__ta = { S, volt, sons, passer, get question() { return qCourante; } };
 demarrer();
