@@ -4,9 +4,7 @@
 import '../styles/console.css';
 import { createTransport, isLocalMode, gameCode, uid, store, shuffle, sleep, STATUS_LABEL, type Transport } from '../shared/reseau';
 import { esc } from '../shared/texte';
-import { QUESTIONS_MANCHE1 } from '../core/questions';
-import { QUESTIONS_MANCHE2, THEMES_MANCHE2 } from '../core/questions2';
-import { QUESTIONS_MANCHE3 } from '../core/questions3';
+import { chargerBanque, Pioche, marquerVue, tirerThemes, type Banque, type Theme } from '../core/banque';
 import { juger } from '../core/judge';
 import {
   cibleQualifies, valeurQuestion, bonneReponse, mancheFinie, completerQualifies, enLice, enJeu, nouvelleManche,
@@ -55,7 +53,17 @@ const precharger = (...t: (string | undefined)[]) => { if (voix instanceof VoixJ
 // Débit de lecture : celui du profil de la manche pour les questions, normal pour les annonces
 function debit(v: number) { volt.debit = v; if (voix instanceof VoixJP) voix.vitesse = v; }
 let prochaineFausse = reponseFausse();
-let questions: Question[] = shuffle(QUESTIONS_MANCHE1);
+// Banque de questions (data/questions/) ; ?demo : petite banque de démonstration
+let banque: Banque;
+let pioche1: Pioche, piocheDecisif: Pioche, piocheFils: Pioche;
+function nouvellesPioches() {
+  pioche1 = new Pioche(banque.neufPoints);
+  piocheDecisif = new Pioche(banque.decisif);
+  piocheFils = new Pioche(banque.faceAFace);
+}
+// Manche 1 : une question de la valeur annoncée (1, 2 ou 3 points), sinon n'importe laquelle
+const deValeur = (v: number) => (q: { points?: number }) => !q.points || q.points === v;
+const tirer1 = (v: number) => pioche1.tirer(deValeur(v)) || pioche1.tirer();
 let cibleFaceAFace = Number(params.get('cible')) || CIBLE_PAR_DEFAUT;
 
 // ---------- Diffusion de l'état ----------
@@ -66,7 +74,7 @@ const publique = (): EtatPublic => {
 };
 function publier() {
   transport?.publish('state', publique());
-  if (S.phase !== 'accueil' && S.phase !== 'vainqueur') store.set(SAUVEGARDE, { t: Date.now(), S, ids: questions.map((q) => q.id) });
+  if (S.phase !== 'accueil' && S.phase !== 'vainqueur') store.set(SAUVEGARDE, { t: Date.now(), S });
   rendre();
 }
 
@@ -232,19 +240,20 @@ async function finDeManche(texte: string): Promise<string[]> {
 async function manche1(reprise = false): Promise<string[]> {
   S.manche = 1;
   S.cible = cibleQualifies(enJeu(S.joueurs).length);
-  S.vocab = shuffle(questions.flatMap((q) => [q.reponse, ...(q.variantes || [])])).slice(0, 400);
+  S.vocab = pioche1.reponses();
   const regles = `Première manche : neuf points gagnants. Les ${S.cible} premiers à neuf points passent à la manche suivante.`;
   precharger(regles);
-  prechargerQuestion(questions[S.qi]);
+  prechargerQuestion(pioche1.voir(deValeur(valeurQuestion(S.joueurs, S.cible, S.cycle))));
   if (!reprise) {
     S.phase = 'annonce'; publier();
     await passable(regles);
   }
-  while (!mancheFinie(S.joueurs, S.cible) && S.qi < questions.length) {
-    const q = questions[S.qi++];
+  while (!mancheFinie(S.joueurs, S.cible) && pioche1.taille) {
     S.valeur = valeurQuestion(S.joueurs, S.cible, S.cycle);
+    const q = tirer1(S.valeur)!;
+    S.qi++;
     if (S.joueurs.every((j) => !j.qualifie)) S.cycle++;
-    prechargerQuestion(questions[S.qi]); // la suivante, pendant que celle-ci se joue
+    prechargerQuestion(pioche1.voir(deValeur(valeurQuestion(S.joueurs, S.cible, S.cycle)))); // la suivante probable
     await jouerQuestion(q, annonce(q, S.valeur), PROFILS.neufPoints, () => enLice(S.joueurs).map((j) => j.pid), async (pid) => {
       const qualifie = bonneReponse(S.joueurs, pid, S.valeur);
       publier();
@@ -266,6 +275,7 @@ async function manche1(reprise = false): Promise<string[]> {
 async function jouerQuestion(q: Question, annonce: string, profil: Profil, eligibles: () => string[], surBonne: (pid: string) => Promise<void>,
   surFausse?: (pid: string) => Promise<boolean>) {
   S.q++;
+  marquerVue(q.id);
   S.theme = q.theme; S.bloques = []; S.verdict = null; S.repondant = null; S.finReponse = null;
   preparer(q.texte, profil);
   S.phase = 'annonce'; publier(); rendreQuestion(q);
@@ -334,9 +344,9 @@ async function solution(q: Question, intro = '') {
 async function manche2(ordre: string[]): Promise<string[]> {
   S.manche = 2;
   sons.jouer('manche');
-  const noms = shuffle(THEMES_MANCHE2).slice(0, Math.min(THEMES_MANCHE2.length, nbThemes(ordre.length)));
-  S.m2 = { themes: noms.map((n, i) => ({ nom: n, mystere: i === noms.length - 1, pris: null })), choisit: null, joueur: null, serie: 0, finTour: null, dernier: null, solution: null };
-  S.vocab = shuffle(QUESTIONS_MANCHE2.flatMap((q) => [q.reponse, ...(q.variantes || [])])).slice(0, 400);
+  const themes = tirerThemes(banque.themes, nbThemes(ordre.length));
+  S.m2 = { themes: themes.map((t, i) => ({ nom: t.nom, mystere: i === themes.length - 1, pris: null })), choisit: null, joueur: null, serie: 0, finTour: null, dernier: null, solution: null };
+  S.vocab = shuffle(themes.flatMap((t) => t.questions.flatMap((q) => [q.reponse, ...(q.variantes || [])]))).slice(0, 400);
   S.theme = ''; mots = []; rendreMots();
   S.phase = 'annonce'; publier();
   await passable('Deuxième manche : quatre à la suite.', 'Chacun choisit son thème et a quarante secondes pour enchaîner quatre bonnes réponses. Une erreur, et la série repart de zéro.');
@@ -354,7 +364,8 @@ async function manche2(ordre: string[]): Promise<string[]> {
     await dire;
     m2.themes[i].pris = pid; m2.choisit = null;
     journal(`${nom(pid)} choisit ${m2.themes[i].nom}${m2.themes[i].mystere ? ' (thème mystère)' : ''}`);
-    await tourQuatre(pid, m2.themes[i].nom, m2.themes[i].mystere);
+    marquerVue(themes[i].id);
+    await tourQuatre(pid, themes[i], m2.themes[i].mystere);
   }
   S.m2!.joueur = null;
   // Les deux meilleures séries vont au face-à-face ; égalité pour une place : jeu décisif
@@ -365,10 +376,11 @@ async function manche2(ordre: string[]): Promise<string[]> {
   return finDeManche('Fin du quatre à la suite. En face-à-face :');
 }
 
-async function tourQuatre(pid: string, theme: string, mystere: boolean) {
+async function tourQuatre(pid: string, t: Theme, mystere: boolean) {
   const m2 = S.m2!;
   const j = joueur(pid)!;
-  const dispo = shuffle(QUESTIONS_MANCHE2.filter((q) => q.theme === theme));
+  const theme = t.nom;
+  const dispo = [...t.questions]; // triées de la plus facile à la plus dure
   m2.joueur = pid; m2.serie = 0; m2.dernier = null; m2.solution = null; m2.finTour = null;
   S.theme = theme; mots = []; rendreMots();
   S.phase = 'annonce'; publier();
@@ -380,6 +392,7 @@ async function tourQuatre(pid: string, theme: string, mystere: boolean) {
   while (!finie && dispo.length) {
     const q = prochaineQuestion(dispo, m2.serie)!;
     dispo.splice(dispo.indexOf(q), 1);
+    marquerVue(q.id);
     // Les deux suites possibles (bonne réponse : plus dure ; erreur : on repart du niveau 1)
     for (const s of [m2.serie + 1, 0]) { const n = prochaineQuestion(dispo, s); if (n) precharger(texteVoixSuspense(n.texte)); }
     S.q++; S.repondant = null; S.verdict = null;
@@ -425,8 +438,9 @@ async function departage(joueurs: string[], places: number): Promise<string[]> {
     await voix.dire(`${nom(pid)} va au face-à-face !`);
   };
   while (places > 0 && restants.length > places) {
-    if (S.qi >= questions.length) questions = [...questions, ...shuffle(QUESTIONS_MANCHE1)];
-    const q = questions[S.qi++];
+    if (!piocheDecisif.taille) piocheDecisif = new Pioche(banque.decisif);
+    const q = piocheDecisif.tirer()!;
+    marquerVue(q.id);
     S.valeur = 1;
     await jouerQuestion(q, `Jeu décisif. ${q.theme}.`, PROFILS.neufPoints, () => restants, prendPlace, async (pid) => {
       restants.splice(restants.indexOf(pid), 1);
@@ -446,13 +460,12 @@ async function manche3(finalistes: string[]) {
   S.manche = 3;
   sons.jouer('manche');
   S.m3 = { cible: cibleFaceAFace, finalistes, main: null, propose: null, ecoule: 0, total: DUREE_SABLIER_MS };
-  S.vocab = shuffle(QUESTIONS_MANCHE3.flatMap((q) => [q.reponse, ...(q.variantes || [])]));
+  S.vocab = piocheFils.reponses();
   S.theme = ''; mots = []; rendreMots();
   S.phase = 'annonce'; publier();
   await passable(`Face-à-face entre ${finalistes.map(nom).join(' et ')} !`, `J'égrène les indices, du plus difficile au plus simple. Plus vous répondez tôt, plus ça rapporte. Le premier à ${cibleFaceAFace} points l'emporte.`);
-  const fils = shuffle(QUESTIONS_MANCHE3);
   const gagnant = () => finalistes.find((p) => joueur(p)!.score >= cibleFaceAFace);
-  for (let n = 0; !gagnant() && fils.length; n++) {
+  for (let n = 0; !gagnant() && piocheFils.taille; n++) {
     const m3 = S.m3!;
     // Prendre ou laisser la main
     const prop = aQuiProposer(finalistes, n);
@@ -465,8 +478,10 @@ async function manche3(finalistes: string[]) {
     m3.main = prendre ? prop : adversaire(finalistes, prop);
     m3.propose = null;
     journal(`${nom(prop)} ${prendre ? 'prend' : 'laisse'} la main`);
-    const q = fils.shift()!;
-    if (fils[0]) precharger(texteVoixSuspense(fils[0].indices!.join(' ')), `Oui ! ${fils[0].reponse}.`);
+    const q = piocheFils.tirer()!;
+    marquerVue(q.id);
+    const suivant = piocheFils.voir();
+    if (suivant) precharger(texteVoixSuspense(suivant.texte), `Oui ! ${suivant.reponse}.`);
     await jouerFil(q);
     await sleep(T(900));
   }
@@ -705,11 +720,16 @@ async function demarrer() {
   $('#passer').addEventListener('click', passer);
   document.addEventListener('keydown', (e) => { if (e.code === 'Space' && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement)) { e.preventDefault(); passer(); } });
   const statut = (s: string, r?: string) => { $('#reseau').textContent = (STATUS_LABEL[s] || s) + (r ? ` (${r})` : ''); $('#reseau').dataset.s = s; };
-  const sauve = store.get<{ t: number; S: Etat; ids: string[] } | null>(SAUVEGARDE, null);
+  const sauve = store.get<{ t: number; S: Etat } | null>(SAUVEGARDE, null);
   if (sauve && Date.now() - sauve.t < 6 * 3600e3) {
     $('#reprendre').hidden = false;
     $('#reprendre').addEventListener('click', () => reprendre(sauve));
   }
+  banque = await chargerBanque(params.has('demo'));
+  nouvellesPioches();
+  journal(banque.source === 'banque'
+    ? `Banque : ${banque.neufPoints.length} questions, ${banque.themes.length} thèmes, ${banque.faceAFace.length} face-à-face`
+    : 'Questions de démonstration');
   await connecter(statut);
   $('#voix-joueurs').addEventListener('change', (e) => { S.voix = (e.target as HTMLSelectElement).value as EtatPublic['voix']; publier(); });
   ($('#voix-joueurs') as HTMLSelectElement).value = S.voix;
@@ -754,10 +774,8 @@ function afficherInvitation() {
 
 // Reprise après un rechargement : la manche 1 reprend à la question suivante ; les manches 2 et 3 recommencent
 // (avec les mêmes joueurs en lice).
-async function reprendre(sauve: { S: Etat; ids: string[] }) {
+async function reprendre(sauve: { S: Etat }) {
   Object.assign(S, sauve.S, { buzzOuvert: false, eligibles: [], repondant: null, verdict: null, finReponse: null, bloques: [], passable: false, departage: null });
-  const parId = new Map(QUESTIONS_MANCHE1.map((q) => [q.id, q]));
-  questions = sauve.ids.map((id) => parId.get(id)).filter(Boolean) as Question[];
   S.joueurs.forEach((j: Joueur) => { j.connecte = false; j.elimine ||= false; });
   if (S.manche > 1) S.joueurs.forEach((j) => { j.score = 0; j.qualifie = false; j.rangQualif = null; });
   if (S.m3) cibleFaceAFace = S.m3.cible;
