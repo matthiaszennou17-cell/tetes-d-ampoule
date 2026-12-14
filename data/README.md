@@ -39,3 +39,12 @@ Les scripts `outils/banque/extraire_*.py` produisent `data/sources/*.json` à pa
 ## Dosage en partie
 
 Les questions d'actu (`bloc: actu`) sont faciles : au plus 1 question sur 10 dans une partie, et jamais deux d'affilée. Le bloc international (`bloc: international`) reste autour de 10 % aussi.
+
+## Relecture (décembre 2026)
+
+Les versions relues sont dans `data/sources/relu/` et remplacent les brutes au moment de la compilation (statut `relu`, placées en tête de chaque fichier). Les entrées jugées trop dures, périmées ou douteuses sont listées dans `relu/ecartes.json` et sortent de la banque.
+
+- Neuf points gagnants : 1 224 questions relues (596 à 1 point, 556 à 2 points, 72 à 3 points), 15 à 30 mots, à tiroirs.
+- Quatre à la suite : 172 thèmes de 12 questions (112 thèmes du club adoucis, 60 thèmes neufs), difficulté croissante 4/5/3.
+- Face-à-face : 187 fils d'indices à la première personne, 50 à 70 mots, dernier indice très facile.
+- Jeu décisif : 115 « Qui suis-je ? » de 30 à 45 mots.

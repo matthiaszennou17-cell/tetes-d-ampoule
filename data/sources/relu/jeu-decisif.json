@@ -1,0 +1,1178 @@
+[
+ {
+  "id": "c2bb2758a",
+  "theme": "Histoire et enseignement",
+  "texte": "Je suis fondée en 1794 et installée à Palaiseau, sur le plateau de Saclay. Ma devise est « Pour la patrie, les sciences et la gloire ». Mes élèves, coiffés d’un bicorne, participent chaque 14 juillet au défilé sur les Champs-Élysées.",
+  "reponse": "L’École polytechnique",
+  "variantes": [
+   "Polytechnique",
+   "L’X"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c502f7d74",
+  "theme": "Littérature",
+  "texte": "Né à Paris en 1622, je suis comédien et chef de troupe. Mon vrai nom est Jean-Baptiste Poquelin. Je meurs en 1673, peu après une représentation du Malade imaginaire. Auteur de Tartuffe, de L’Avare et du Misanthrope, je suis le plus célèbre dramaturge français.",
+  "reponse": "Molière",
+  "variantes": [
+   "Jean-Baptiste Poquelin"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "ca1cbdba6",
+  "theme": "Bande dessinée",
+  "texte": "Né sous le crayon de Zep, je suis un petit garçon dont la mèche blonde se dresse sur la tête. Ma petite sœur s’appelle Zizie et je suis amoureux de Nadia. Je termine souvent mes phrases par « Tu vois ce que je veux dire ? »",
+  "reponse": "Titeuf",
+  "variantes": [],
+  "niveau": 1
+ },
+ {
+  "id": "c618054e2",
+  "theme": "Géographie",
+  "texte": "Je suis une chaîne de montagnes longue de plus de deux mille kilomètres, orientée du nord au sud, qui part de la mer de Kara. Au cœur de la Russie, je marque traditionnellement la frontière entre l’Europe et l’Asie.",
+  "reponse": "L’Oural",
+  "variantes": [
+   "Les monts Oural",
+   "Oural"
+  ],
+  "niveau": 3
+ },
+ {
+  "id": "cb1b4e292",
+  "theme": "Nature",
+  "texte": "Je pousse dans les sous-bois frais de l’hémisphère Nord et je suis toxique. Depuis le roi Charles IX, on me considère comme un porte-bonheur. Le 1er mai, en France, on s’offre mes petites clochettes blanches très parfumées.",
+  "reponse": "Le muguet",
+  "variantes": [
+   "Muguet"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cf23ea5b2",
+  "theme": "Musique",
+  "texte": "Né dans le Mississippi en 1935, je mêle blues, gospel et country pour devenir un pionnier du rock and roll. Ma maison de Memphis, Graceland, attire des fans du monde entier. Surnommé « The King », je chante Jailhouse Rock et Heartbreak Hotel.",
+  "reponse": "Elvis Presley",
+  "variantes": [
+   "Elvis",
+   "Presley"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c6e7df3a6",
+  "theme": "Objets et transports",
+  "texte": "Dans un magasin, je suis un meuble à plateaux superposés qui sert de présentoir. Mais je suis surtout une longue barque plate, aux extrémités relevées, menée par un seul homme avec un aviron. Je glisse sur les canaux de Venise.",
+  "reponse": "La gondole",
+  "variantes": [
+   "Gondole"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c1b20bc0b",
+  "theme": "Contes et cinéma",
+  "texte": "Héroïne d’un conte des frères Grimm, je suis aussi le premier long métrage d’animation de Walt Disney, sorti en 1937. Ma belle-mère jalouse me tend une pomme empoisonnée. Je suis recueillie dans la forêt par sept nains.",
+  "reponse": "Blanche-Neige",
+  "variantes": [
+   "Blanche-Neige et les sept nains"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "ca1cb6763",
+  "theme": "Musique",
+  "texte": "Instrument à soufflet, je possède des touches d’un côté et des boutons de l’autre. Yvette Horner et André Verchuren m’ont rendu célèbre dans les bals populaires. On me porte en bandoulière et on me surnomme parfois « le piano du pauvre ».",
+  "reponse": "L’accordéon",
+  "variantes": [
+   "Accordéon"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c3f6ed058",
+  "theme": "Littérature",
+  "texte": "Né à Besançon en 1802, je suis poète, dramaturge et romancier. Opposé à Napoléon III, je vis en exil à Jersey puis à Guernesey. J’ai écrit Les Contemplations, Notre-Dame de Paris et Les Misérables, où l’on rencontre Gavroche.",
+  "reponse": "Victor Hugo",
+  "variantes": [
+   "Hugo"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c14539f4c",
+  "theme": "Musique",
+  "texte": "Dans une cuisine, je suis l’ensemble des casseroles et des poêles. En musique, je regroupe plusieurs percussions jouées par un seul musicien : grosse caisse, caisse claire et cymbales. Le jazz m’a rendue célèbre. Assis derrière moi, le musicien frappe avec des baguettes.",
+  "reponse": "La batterie",
+  "variantes": [
+   "Batterie"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c6273e485",
+  "theme": "Histoire",
+  "texte": "Roi de la dynastie des Bourbons, je monte sur le trône à moins de cinq ans, sous la régence de ma mère Anne d’Autriche. Mon règne dure soixante-douze ans et c’est mon arrière-petit-fils qui me succède. J’ai fait construire Versailles et on me surnomme « le Roi-Soleil ».",
+  "reponse": "Louis XIV",
+  "variantes": [
+   "Le Roi-Soleil",
+   "Louis 14"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "ca7cf6f6b",
+  "theme": "Animaux",
+  "texte": "Je suis un primate végétarien d’Afrique équatoriale. Adulte, je peux mesurer près de deux mètres et peser 200 kilos. Le mâle dominant de mon groupe est appelé « dos argenté ». Mon nom désigne aussi, familièrement, un garde du corps.",
+  "reponse": "Le gorille",
+  "variantes": [
+   "Gorille"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c11e27108",
+  "theme": "Sciences",
+  "texte": "Née à Varsovie, je viens étudier à Paris. Avec mon mari Pierre, je découvre le polonium et le radium. Première femme titulaire d’une chaire à la Sorbonne, je reçois deux prix Nobel, l’un de physique, l’autre de chimie.",
+  "reponse": "Marie Curie",
+  "variantes": [
+   "Curie",
+   "Marie Sklodowska-Curie"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cae7bf543",
+  "theme": "Nature et cuisine",
+  "texte": "Je suis une plante dont les gousses contiennent des graines plates en forme de petit disque bombé. Je peux être verte, blonde ou corail, et celle du Puy est réputée. Mon nom désigne aussi un verre de lunettes ou d’appareil photo.",
+  "reponse": "La lentille",
+  "variantes": [
+   "Lentille",
+   "Les lentilles"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c66357066",
+  "theme": "Bande dessinée",
+  "texte": "Je suis né sous le crayon de Jean de Brunhoff. Je règne sur la ville de Célesteville avec mon épouse Céleste. Une vieille dame qui connaît beaucoup d’histoires est mon amie. Éléphant au costume vert, je suis roi.",
+  "reponse": "Babar",
+  "variantes": [
+   "Le roi Babar"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c1c96251c",
+  "theme": "Sciences",
+  "texte": "Je suis un agent infectieux minuscule, qui ne peut se reproduire qu’à l’intérieur d’une cellule. Au figuré, on m’attrape quand on se passionne pour quelque chose. En informatique, un antivirus protège votre ordinateur contre moi. Je suis aussi responsable de la grippe.",
+  "reponse": "Un virus",
+  "variantes": [
+   "Virus"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cae633efe",
+  "theme": "Langue française",
+  "texte": "Mot composé de deux noms qui s’opposent, je désigne familièrement une bonne paire de gifles. Au guichet d’une gare, on me demande quand on veut non seulement se rendre quelque part, mais aussi en revenir.",
+  "reponse": "Un aller-retour",
+  "variantes": [
+   "Aller-retour",
+   "Aller retour"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cc4bcab45",
+  "theme": "Humour et spectacle",
+  "texte": "Fille de commerçants de Saint-Étienne, je monte à Paris où je rencontre Pierre Palmade, avec qui j’écris mes premiers sketches. Je forme aussi un duo avec Guy Bedos. Mon spectacle de 1998 s’intitule « Toute seule comme une grande ».",
+  "reponse": "Muriel Robin",
+  "variantes": [
+   "Robin"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c7279c552",
+  "theme": "Animaux et langue",
+  "texte": "Dans une comptine, je viens après tintamarre et je précède bout d’ficelle. Je suis une tente ronde à toit conique. Mais je suis surtout une grande cigogne africaine à la tête et au cou dénudés, qui se nourrit de charognes.",
+  "reponse": "Le marabout",
+  "variantes": [
+   "Marabout"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c3c3832ba",
+  "theme": "Musique",
+  "texte": "Rappeur blanc né en 1972 et révélé à Détroit, mes textes provocants m’ont valu des polémiques mais aussi un énorme succès. J’ai joué dans le film 8 Mile. Mon pseudonyme vient de mes initiales.",
+  "reponse": "Eminem",
+  "variantes": [
+   "Marshall Mathers",
+   "Slim Shady"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c99298756",
+  "theme": "Langue française",
+  "texte": "Je suis une petite bobine renflée au milieu, qui sert à filer la laine à la quenouille. Je suis aussi un pantalon de sport aux jambes étroites, terminé par un sous-pied. Sur la Terre, on me découpe en vingt-quatre « horaires ».",
+  "reponse": "Le fuseau",
+  "variantes": [
+   "Fuseau",
+   "Fuseau horaire"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c42b39d32",
+  "theme": "Musique",
+  "texte": "Repéré par Dominique Besnehard pour jouer un chanteur d’opéra au cinéma, je sors un premier 45 tours avec « N’importe quoi ». J’ai eu des ennuis avec le fisc et j’ai quitté la France pour la Patagonie. Je chante « Ma liberté de penser ».",
+  "reponse": "Florent Pagny",
+  "variantes": [
+   "Pagny"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cb368ca14",
+  "theme": "Objets et langue",
+  "texte": "Chez les oiseaux de proie, je désigne la queue. Dans un avion, on me rencontre dans l’expression « manche à moi ». Sur un pare-brise, je suis mécanique ou d’essuie-glace. Les sorcières voyagent à cheval sur moi, mais je sers surtout à nettoyer le sol.",
+  "reponse": "Le balai",
+  "variantes": [
+   "Balai"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c093979f4",
+  "theme": "Cinéma",
+  "texte": "Acteur français, je suis révélé par la Nouvelle Vague dans « À bout de souffle » et « Pierrot le fou » de Jean-Luc Godard. Je tourne « L’Homme de Rio » et « Itinéraire d’un enfant gâté ». Je fais mes cascades moi-même. Je joue aussi aux côtés d’Alain Delon dans Borsalino.",
+  "reponse": "Jean-Paul Belmondo",
+  "variantes": [
+   "Belmondo",
+   "Bébel"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c8fa6445c",
+  "theme": "Animaux",
+  "texte": "Grand reptile aux fortes mâchoires, je vis dans les fleuves et les lacs des régions tropicales. Mon cri s’appelle le vagissement. Ma peau sert à fabriquer des sacs et des chaussures. Je suis le symbole de la marque Lacoste.",
+  "reponse": "Le crocodile",
+  "variantes": [
+   "Crocodile"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c730446aa",
+  "theme": "Littérature",
+  "texte": "Né à Lyon en 1900, je suis aviateur et écrivain. Je disparais en 1944, en mission au-dessus de la Méditerranée. J’ai écrit « Vol de nuit » et « Terre des hommes ». Mon récit le plus célèbre met en scène un petit prince blond.",
+  "reponse": "Antoine de Saint-Exupéry",
+  "variantes": [
+   "Saint-Exupéry",
+   "Saint-Ex"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c833acc02",
+  "theme": "Sport",
+  "texte": "Je suis une compétition cycliste dont la première édition a lieu en 1903. Chaque été, la télévision me retransmet et fait découvrir les beaux paysages de France. Eddy Merckx, Bernard Hinault et Miguel Indurain m’ont remportée plusieurs fois. Le leader porte le maillot jaune.",
+  "reponse": "Le Tour de France",
+  "variantes": [
+   "Tour de France"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cd0178012",
+  "theme": "Cinéma",
+  "texte": "Actrice, je joue dans « Voyous voyelles » puis je suis révélée par « Vénus beauté (institut) », qui me vaut le César du meilleur espoir féminin en 2000. Jean-Pierre Jeunet me confie ensuite le rôle d’Amélie Poulain.",
+  "reponse": "Audrey Tautou",
+  "variantes": [
+   "Tautou"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c1b153ac6",
+  "theme": "Sciences et exploration",
+  "texte": "Né en 1910 en Gironde, je suis officier de marine et explorateur des mers. Avec Émile Gagnan, je mets au point le scaphandre autonome. Mon film « Le Monde du silence » reçoit la Palme d’or. Mon navire s’appelle la Calypso et je porte un bonnet rouge.",
+  "reponse": "Jacques-Yves Cousteau",
+  "variantes": [
+   "Cousteau",
+   "Commandant Cousteau"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c804ea6c2",
+  "theme": "Télévision",
+  "texte": "Je suis une émission de télé-réalité diffusée sur TF1 à partir de 2001. Des élèves vivent dans un château où ils suivent des cours de chant, de danse et d’expression scénique. Nikos Aliagas me présente et Nolwenn Leroy m’a remportée en 2002.",
+  "reponse": "La Star Academy",
+  "variantes": [
+   "Star Academy",
+   "Star Ac"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c47e7bea7",
+  "theme": "Animaux et cinéma",
+  "texte": "Dans un film avec Fernandel, je m’appelle Marguerite. En Inde, je suis un animal sacré. Je suis l’emblème d’un fromage en portions, sur lequel on me voit rire. Ruminant femelle, j’ai des pis et je donne du lait.",
+  "reponse": "La vache",
+  "variantes": [
+   "Vache",
+   "La vache qui rit"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c6b42aae5",
+  "theme": "Animaux",
+  "texte": "J’ai quatre pattes et une crinière. Mon cri est le hennissement. Je galope dans les prés et sur les hippodromes, où l’on organise des courses sur lesquelles les gens parient. Un cavalier s’assoit sur moi et mon petit s’appelle le poulain.",
+  "reponse": "Le cheval",
+  "variantes": [
+   "Cheval"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c068e4ead",
+  "theme": "Politique",
+  "texte": "Mon nom est aussi un prénom porté par deux rois de France, surnommés le Bel et Auguste. Maire du Havre, j’ai été Premier ministre d’Emmanuel Macron de 2017 à 2020. Mon prénom est celui d’un ancien Premier ministre de Giscard? ",
+  "reponse": "Édouard Philippe",
+  "variantes": [
+   "Philippe"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cde63731c",
+  "theme": "Langue française",
+  "texte": "Je suis le nom d’une ville du Vaucluse, d’un fournisseur d’accès à Internet et d’un fruit rond et juteux. On m’obtient en mélangeant du rouge et du jaune. Sur un feu tricolore, je brille entre le vert et le rouge.",
+  "reponse": "Orange",
+  "variantes": [
+   "L’orange"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c932163b0",
+  "theme": "Technologie",
+  "texte": "Autrefois, nos grands-parents s’en passaient. Aujourd’hui, je tiens dans une poche et je permets de prendre des photos, surtout des selfies, ou de stocker des informations. Surtout, je sers à appeler quelqu’un qui peut être très loin.",
+  "reponse": "Le téléphone portable",
+  "variantes": [
+   "Le portable",
+   "Le smartphone",
+   "Le téléphone"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c034a7fc7",
+  "theme": "Langue française",
+  "texte": "Mon origine viendrait de l’abréviation du mot latin « quaestio ». Je suis le motif des habits de Mr Mystère dans Batman et je figure sur les blocs de Super Mario. Signe de ponctuation, je conclus une phrase interrogative.",
+  "reponse": "Le point d’interrogation",
+  "variantes": [
+   "Point d’interrogation"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cc8bfb14e",
+  "theme": "Musique",
+  "texte": "Ensemble vocal au nom féminin, je me divise en pupitres selon la tessiture des voix. Je permets de travailler des canons et des œuvres polyphoniques. Je réunis des chanteurs amateurs ou professionnels, dont les membres sont appelés choristes.",
+  "reponse": "La chorale",
+  "variantes": [
+   "Chorale",
+   "Le chœur"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c8ac3a0b2",
+  "theme": "Internet",
+  "texte": "Youtubeur français né en 1996, mon vrai prénom est Lucas. Je débute en 2011 avec des tests de jeux vidéo et des vidéos comiques, puis je réalise des clips et des caméras cachées. Je suis le complice de Cyprien sur la chaîne Bigorneaux et Coquillages.",
+  "reponse": "Squeezie",
+  "variantes": [
+   "Lucas Hauchard"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cda797726",
+  "theme": "Langue et usages",
+  "texte": "Mon nom vient du latin « basium » et c’est aussi celui d’un vent froid et sec. On me donne pour dire bonjour, au revoir ou merci, une, deux, trois ou quatre fois selon les régions. Je consiste à poser les lèvres sur la joue.",
+  "reponse": "La bise",
+  "variantes": [
+   "Une bise",
+   "Faire la bise"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c0cf23db1",
+  "theme": "Sciences",
+  "texte": "Troisième planète du Système solaire, je mets environ 365 jours à tourner autour du Soleil. Les deux tiers de ma surface sont couverts d’océans. Je suis située entre Vénus et Mars et on me surnomme « la planète bleue ».",
+  "reponse": "La Terre",
+  "variantes": [
+   "Terre"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c266fa95a",
+  "theme": "Télévision",
+  "texte": "Animateur de télévision né en 1974, j’ai débuté sur Comédie ! puis à M6, avant de rejoindre la chaîne D8, devenue C8. J’y ai présenté Nouvelle Star mais je suis surtout connu pour mon émission « Touche pas à mon poste ! ».",
+  "reponse": "Cyril Hanouna",
+  "variantes": [
+   "Hanouna"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cc1d3be26",
+  "theme": "Jeux et loisirs",
+  "texte": "Au Québec, on m’appelle « glissoire ». On me trouve dans les aires de jeux pour enfants et dans les piscines publiques. Je suis une pente droite ou en spirale, plus ou moins haute, que l’on descend assis en glissant.",
+  "reponse": "Le toboggan",
+  "variantes": [
+   "Toboggan"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "ce5451811",
+  "theme": "Gastronomie",
+  "texte": "Fromage au lait cru de vache, je suis une pâte pressée non cuite originaire de Haute-Savoie. J’ai une AOC depuis 1958. Mon nom vient du verbe savoyard « reblocher », qui désigne la seconde traite. Je suis l’ingrédient indispensable de la tartiflette.",
+  "reponse": "Le reblochon",
+  "variantes": [
+   "Reblochon"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c58469e23",
+  "theme": "Personnalités",
+  "texte": "Né en 1984, je suis le second fils de Diana et du futur roi Charles III. J’ai servi dans l’armée britannique et fait des séjours en Afghanistan. Marié à Meghan Markle depuis 2018, j’ai quitté mes fonctions royales. Mon frère aîné est William.",
+  "reponse": "Le prince Harry",
+  "variantes": [
+   "Harry",
+   "Duc de Sussex"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c821dd21e",
+  "theme": "Géographie",
+  "texte": "Je suis indépendante depuis 1991 et je borde la mer Adriatique, avec des villes comme Split, Pula et Dubrovnik. Je fais partie de l’Union européenne depuis 2013 et mon drapeau porte un blason à damier rouge et blanc. Ma capitale est Zagreb.",
+  "reponse": "La Croatie",
+  "variantes": [
+   "Croatie"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c4ccbb308",
+  "theme": "Sport et armes",
+  "texte": "Arme blanche, je suis composée d’un pommeau, d’une poignée, d’une garde et d’une lame droite à double tranchant. Je suis l’une des trois armes de l’escrime, avec le fleuret et le sabre. Excalibur, celle du roi Arthur, est ma plus célèbre légende.",
+  "reponse": "L’épée",
+  "variantes": [
+   "Épée"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c85ba9690",
+  "theme": "Histoire et musique",
+  "texte": "Écrit en 1792 par Rouget de Lisle sous le titre « Chant de guerre pour l’armée du Rhin », j’ai été repris par Serge Gainsbourg en reggae. Je commence par « Allons enfants de la patrie » et je suis l’hymne national de la France.",
+  "reponse": "La Marseillaise",
+  "variantes": [
+   "Marseillaise"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c8c7b9db2",
+  "theme": "Jeux",
+  "texte": "Jeu de logique apparu en France à la fin du XIXe siècle, je dois mon nom actuel au Japon. Je consiste à remplir une grille de 81 cases avec les chiffres de 1 à 9, sans jamais répéter un chiffre par ligne, colonne ou bloc.",
+  "reponse": "Le sudoku",
+  "variantes": [
+   "Sudoku"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c84e438fc",
+  "theme": "Sport",
+  "texte": "Né à Gap en 1983, je pilote en rallye avec Julien Ingrassia comme copilote. Champion du monde junior en 2008, je remporte ma première victoire en WRC en 2010. Après l’Alsacien Loeb, je suis le pilote français le plus titré de ma discipline.",
+  "reponse": "Sébastien Ogier",
+  "variantes": [
+   "Ogier"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c054c02a3",
+  "theme": "Cinéma",
+  "texte": "Film de 1985 réalisé par Robert Zemeckis, j’ai deux suites, dont une se passe au Far West. Je raconte l’histoire de Marty McFly, projeté en 1955 au volant d’une DeLorean. Pour voyager dans le temps, il doit atteindre 88 miles à l’heure avec le Doc.",
+  "reponse": "Retour vers le futur",
+  "variantes": [
+   "Back to the Future"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c10bea9e1",
+  "theme": "Informatique",
+  "texte": "Je suis un périphérique d’ordinateur, parfois appelé moniteur. Autrefois à tube cathodique, je suis aujourd’hui LCD ou LED et ma taille se mesure en pouces. Je reçois les images de l’unité centrale par la carte graphique et je les affiche devant vos yeux.",
+  "reponse": "L’écran",
+  "variantes": [
+   "Écran",
+   "Le moniteur"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c9104e85e",
+  "theme": "Sciences",
+  "texte": "Né dans le Jura en 1822, je m’intéresse d’abord aux cristaux avant de me tourner vers la chimie. J’étudie les maladies du vin et la fermentation, et mon nom désigne le chauffage des aliments pour les conserver. Je mets au point le vaccin contre la rage.",
+  "reponse": "Louis Pasteur",
+  "variantes": [
+   "Pasteur"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c238a675a",
+  "theme": "Animaux",
+  "texte": "Volaille de basse-cour originaire d’Amérique, j’ai été domestiquée par les Aztèques. Mon mâle s’appelle le dindon, mon petit est le dindonneau et je glougloute. Familièrement, on me dit d’une jeune fille sotte. Farcie aux marrons, je suis souvent servie à Noël.",
+  "reponse": "La dinde",
+  "variantes": [
+   "Dinde"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c740f3587",
+  "theme": "Personnalités",
+  "texte": "Née en 1910 à Skopje, d’origine albanaise, je meurs en 1997 à Calcutta, en Inde, dont j’ai pris la nationalité. Religieuse catholique, je fonde les Missionnaires de la Charité pour soigner pauvres et mourants. Je reçois le prix Nobel de la paix en 1979.",
+  "reponse": "Mère Teresa",
+  "variantes": [
+   "Teresa",
+   "Mère Térésa"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c5f39d47a",
+  "theme": "Nature et cuisine",
+  "texte": "Fruit des régions tempérées, je suis surtout un fruit d’automne. Mes variétés les plus connues sont la granny-smith, la golden, la reinette et la boskoop. On me mange crue, cuite en compote ou en tarte. Je suis le fruit du pommier.",
+  "reponse": "La pomme",
+  "variantes": [
+   "Pomme"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cbda9db3c",
+  "theme": "Sport",
+  "texte": "Footballeur français né à Boulogne-sur-Mer, je débute à Metz, puis je passe par Marseille avant de rejoindre le Bayern Munich en 2007. J’y gagne la Ligue des champions en 2013. Une cicatrice sur mon visage me rend facilement reconnaissable.",
+  "reponse": "Franck Ribéry",
+  "variantes": [
+   "Ribéry"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cbb129b1a",
+  "theme": "Animaux",
+  "texte": "Je suis un amphibien qui saute et nage très bien grâce à mes pattes postérieures puissantes et palmées. Je peux être verte, rousse, agile ou rieuse. Je vis au bord des mares et des étangs et mes cuisses se mangent.",
+  "reponse": "La grenouille",
+  "variantes": [
+   "Grenouille"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cc3a5749b",
+  "theme": "Langue française",
+  "texte": "Je suis un mot courant aux sens multiples. Je désigne l’ensemble des dirigeants d’une association, une pièce où l’on travaille, et sur un ordinateur l’écran principal. Meuble à tiroirs avec plan de travail, l’écolier y fait ses devoirs.",
+  "reponse": "Le bureau",
+  "variantes": [
+   "Bureau"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c39626be0",
+  "theme": "Géographie",
+  "texte": "Je peux être de la taille d’un continent ou d’un simple îlot. Je peux naître d’une éruption volcanique ou de dépôts d’alluvions. Un pont, une chaussée ou un tunnel peut me relier à la côte. La Corse en est un exemple : je suis entourée d’eau.",
+  "reponse": "Une île",
+  "variantes": [
+   "Île"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c365ca82e",
+  "theme": "Cinéma",
+  "texte": "Artiste français, je débute comme chanteur de music-hall avant de devenir l’un des acteurs les plus populaires des années 1950. Je suis le prisonnier de « La Vache et le Prisonnier ». Je joue le curé Don Camillo, face à Peppone. Mon visage chevalin est inoubliable.",
+  "reponse": "Fernandel",
+  "variantes": [],
+  "niveau": 2
+ },
+ {
+  "id": "cb2f2b71e",
+  "theme": "Vie quotidienne",
+  "texte": "Je suis un espace public où l’on circule, où l’on se rencontre et parfois où l’on manifeste. Je relie les quartiers d’une ville et je porte un nom. Des habitations et des commerces me bordent. On m’appelle ruelle quand je suis étroite.",
+  "reponse": "La rue",
+  "variantes": [
+   "Rue"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c65f6526a",
+  "theme": "Personnalités",
+  "texte": "Né en 2013, je suis le fils aîné de William et de Kate Middleton, et le petit-fils du roi Charles III. Mon prénom est celui de mon arrière-grand-père, George VI. Je suis deuxième dans l’ordre de succession au trône du Royaume-Uni.",
+  "reponse": "Le prince George",
+  "variantes": [
+   "George",
+   "George de Galles"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c540ebc51",
+  "theme": "Histoire",
+  "texte": "Vieille comme l’humanité, j’oppose deux ou plusieurs groupes, souvent des pays. Je peux être civile, mondiale ou froide. Le XXe siècle m’a connue en 1914 puis en 1939. L’une de mes plus longues, entre la France et l’Angleterre, a duré cent ans.",
+  "reponse": "La guerre",
+  "variantes": [
+   "Guerre"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c5fd11f7f",
+  "theme": "Sport",
+  "texte": "Instrument sportif, je descends du jeu de paume pratiqué par les nobles dès le Moyen Âge. Je suis formée d’un manche, que l’on tient en main, et d’un tamis cordé qui sert à frapper. On me retrouve au badminton, au squash et surtout au tennis.",
+  "reponse": "La raquette",
+  "variantes": [
+   "Raquette"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cd44740f3",
+  "theme": "Histoire",
+  "texte": "Au Ve siècle, je règne sur un vaste empire en Europe centrale. Le général romain Aétius me bat aux champs Catalauniques, en 451. Chef des Huns, craint de tous les Européens, on me surnomme « le fléau de Dieu ».",
+  "reponse": "Attila",
+  "variantes": [],
+  "niveau": 1
+ },
+ {
+  "id": "cc551ae52",
+  "theme": "Outils",
+  "texte": "Outil d’artisan, je suis fait de deux mâchoires, en métal ou en bois, que l’on rapproche à l’aide d’une vis. Je serre solidement les pièces que l’on veut scier, limer ou percer. Fixé à l’établi, je tiens fermement les objets du bricoleur.",
+  "reponse": "L’étau",
+  "variantes": [
+   "Un étau",
+   "Étau"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c55d45dcc",
+  "theme": "Musique",
+  "texte": "Née au Québec, je suis une chanteuse très discrète sur ma vie privée et je fuis les médias. J’écris la plupart de mes chansons et mes clips sont de véritables courts métrages. Rousse, j’interprète « Libertine », « Sans contrefaçon » et « Désenchantée ».",
+  "reponse": "Mylène Farmer",
+  "variantes": [
+   "Farmer"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "ce79e1b6e",
+  "theme": "Animaux",
+  "texte": "Mammifère massif à la peau épaisse, je vis en Afrique ou en Asie, mais je suis menacé par le braconnage. Mon nom, d’origine grecque, signifie « nez-corne ». Je porte une ou deux cornes sur le museau.",
+  "reponse": "Le rhinocéros",
+  "variantes": [
+   "Rhinocéros",
+   "Rhino"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c24107b1c",
+  "theme": "Politique",
+  "texte": "Né à Rouen en 1954, j’entre au Parti socialiste en 1979 et je deviens chargé de mission auprès de Mitterrand. Premier secrétaire du PS de 1997 à 2008, je préside le conseil général de la Corrèze. Je suis élu président de la République en 2012.",
+  "reponse": "François Hollande",
+  "variantes": [
+   "Hollande"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c6215ecf5",
+  "theme": "Monuments",
+  "texte": "Je suis une cathédrale gothique de l’île de la Cité, à Paris, dont la construction commence en 1163. Un incendie a ravagé ma charpente et ma flèche en avril 2019. Victor Hugo m’a rendue célèbre avec Quasimodo et Esmeralda.",
+  "reponse": "Notre-Dame de Paris",
+  "variantes": [
+   "Notre-Dame",
+   "La cathédrale Notre-Dame"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c1fa0db5d",
+  "theme": "Musique",
+  "texte": "Chanteuse française née à Montpellier en 1927, je suis surnommée « la muse de Saint-Germain-des-Prés ». J’interprète Jacques Brel et Léo Ferré, et je joue dans le feuilleton télévisé Belphégor. Je chante « Je hais les dimanches ».",
+  "reponse": "Juliette Gréco",
+  "variantes": [
+   "Gréco"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c5f2734d1",
+  "theme": "Sciences et matières",
+  "texte": "Je suis un métal léger, extrait de la bauxite, produit à l’origine dans des usines installées dans des vallées montagneuses. On me trouve dans les avions et les canettes de boissons gazeuses. On m’utilise aussi sous forme de papier brillant pour envelopper les chocolats.",
+  "reponse": "L’aluminium",
+  "variantes": [
+   "Aluminium"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cc4a2b233",
+  "theme": "Animaux",
+  "texte": "Mammifère de la famille des léporidés, je ne creuse pas de terrier, à la différence du lapin. Mes petits, les levrauts, naissent les yeux ouverts, prêts à s’enfuir. Ma femelle est la hase. Dans une fable de La Fontaine, je perds une course contre la tortue.",
+  "reponse": "Le lièvre",
+  "variantes": [
+   "Lièvre"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c2a6a8553",
+  "theme": "Musique",
+  "texte": "Fils d’un boulanger, je suis né à Modène en 1935. Je débute dans le rôle de Rodolphe dans La Bohème. Ténor italien célèbre dans le monde entier, je forme avec Plácido Domingo et José Carreras le trio des Trois Ténors.",
+  "reponse": "Luciano Pavarotti",
+  "variantes": [
+   "Pavarotti"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c5acbbf69",
+  "theme": "Cuisine",
+  "texte": "Je contiens des protéines, des vitamines A, D et E, et du fer. Je suis entouré d’une coquille et pondu par la poule. On me mange à la coque, dur, sur le plat ou brouillé. À Pâques, on m’offre en chocolat.",
+  "reponse": "L’œuf",
+  "variantes": [
+   "Œuf",
+   "Un œuf"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c566abf4f",
+  "theme": "Animaux",
+  "texte": "Je suis le plus petit carnivore du monde, mais je peux manger des centaines de campagnols par an. Mon corps allongé et souple me permet de me glisser dans les terriers. Je suis l’héroïne d’une fable de La Fontaine avec un chat et un petit lapin.",
+  "reponse": "La belette",
+  "variantes": [
+   "Belette"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cf2c819bd",
+  "theme": "Cinéma",
+  "texte": "Acteur français, j’ai joué dans « Vidocq » et « La Chambre des officiers » en 2001. Je suis le père de Tanguy dans le film d’Étienne Chatiliez. Ma voix est aussi celle du narrateur du « Fabuleux Destin d’Amélie Poulain ».",
+  "reponse": "André Dussollier",
+  "variantes": [
+   "Dussollier"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c5eaa99b5",
+  "theme": "Monuments",
+  "texte": "Édifié à partir du XIIe siècle, je suis un campanile qui abrite sept cloches. Fermé en 1990 pour des travaux de sauvetage, je suis redressé de quarante centimètres et rouvert au public en 2001. Je me tiens près de la cathédrale, sur la piazza dei Miracoli, célèbre pour mon inclinaison.",
+  "reponse": "La tour de Pise",
+  "variantes": [
+   "Tour de Pise"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c81073d1c",
+  "theme": "Langue française",
+  "texte": "Je désigne un itinéraire touristique qui revient à son point de départ. Je suis aussi un parcours fermé sur lequel tournent des jouets miniatures, trains ou voitures, avec des rails emboîtables. Les voitures de Formule 1 tournent sur moi pendant un Grand Prix.",
+  "reponse": "Un circuit",
+  "variantes": [
+   "Circuit"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c8c56376d",
+  "theme": "Littérature",
+  "texte": "Inspecteur des monuments historiques au XIXe siècle, je traduis les écrivains russes, dont Pouchkine. Auteur de supercheries littéraires, je suis célèbre pour mes nouvelles « Colomba » et « Carmen », que Bizet a mise en opéra.",
+  "reponse": "Prosper Mérimée",
+  "variantes": [
+   "Mérimée"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cfb82f94a",
+  "theme": "Corps humain",
+  "texte": "Organe annexé au tube digestif, je stocke le glucose sous forme de glycogène et je le libère selon les besoins. Je transforme des substances toxiques et je sécrète la bile. Après un repas trop copieux, on parle de « crise de moi ».",
+  "reponse": "Le foie",
+  "variantes": [
+   "Foie"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c1605d830",
+  "theme": "Histoire",
+  "texte": "Paralysé par la polio à 39 ans, je deviens gouverneur de l’État de New York. Face à la Grande Dépression, je lance le New Deal. Élu quatre fois, je suis le président qui engage les États-Unis dans la Seconde Guerre mondiale après Pearl Harbor.",
+  "reponse": "Franklin Roosevelt",
+  "variantes": [
+   "Roosevelt",
+   "Franklin D. Roosevelt",
+   "FDR"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "cf6c1bb3f",
+  "theme": "Langue française",
+  "texte": "Dans l’industrie textile, je suis un voile de fibres étalé en couche régulière à la sortie d’une machine. Je suis aussi une vaste étendue de liquide ou de gaz, comme les « phréatiques ». Linge dont on couvre la table avant de dresser le couvert.",
+  "reponse": "La nappe",
+  "variantes": [
+   "Nappe"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c1e6edc52",
+  "theme": "Musique",
+  "texte": "Né à Bonn en 1770, je suis admirateur des idées de la Révolution française. J’ai dédié ma troisième symphonie à Bonaparte, avant de retirer cette dédicace. Frappé de surdité, je compose encore neuf symphonies, dont la dernière contient l’Ode à la joie.",
+  "reponse": "Ludwig van Beethoven",
+  "variantes": [
+   "Beethoven"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cb8dd4bf3",
+  "theme": "Arts et architecture",
+  "texte": "Architecte, urbaniste et peintre d’origine suisse, je suis né sous le nom de Charles-Édouard Jeanneret et j’ai été l’élève d’Auguste Perret. À Marseille, j’ai conçu la Cité radieuse, que les habitants surnomment « la maison du fada ».",
+  "reponse": "Le Corbusier",
+  "variantes": [
+   "Corbusier"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c54061230",
+  "theme": "Langue française",
+  "texte": "Au figuré, je suis une position stratégique qui commande l’accès à un lieu. En musique, je suis placée en tête de portée pour identifier les notes. Pour ouvrir une porte, il faut me tourner dans la serrure.",
+  "reponse": "La clé",
+  "variantes": [
+   "La clef",
+   "Clé",
+   "Clef"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c78c97f08",
+  "theme": "Personnalités",
+  "texte": "Née à Saint-Mandé, je fus chanteuse d’opéra, puis directrice du casino de Tunis. Exploratrice, j’ai fait connaître le bouddhisme en Occident. En 1924, déguisée en Tibétaine, je suis la première Européenne à entrer à Lhassa. Je meurs à Digne, à cent ans.",
+  "reponse": "Alexandra David-Néel",
+  "variantes": [
+   "David-Néel"
+  ],
+  "niveau": 3
+ },
+ {
+  "id": "c11561252",
+  "theme": "Littérature",
+  "texte": "Écrivain russe né en 1860 et médecin de profession, je suis auteur de nouvelles et de pièces de théâtre. Mes personnages s’enlisent dans l’ennui de la vie de province. J’ai écrit « Oncle Vania », « La Mouette » et « La Cerisaie ».",
+  "reponse": "Anton Tchekhov",
+  "variantes": [
+   "Tchekhov",
+   "Tchekov",
+   "Chekhov"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c9da64547",
+  "theme": "Cuisine",
+  "texte": "Je suis un légume que l’on cultive surtout dans le nord de la France. Mes feuilles sont blanchies dans l’obscurité et je suis une variété de chicorée. On me mange froide en salade, ou chaude, roulée dans du jambon et gratinée.",
+  "reponse": "L’endive",
+  "variantes": [
+   "Endive",
+   "Le chicon"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c033dafbe",
+  "theme": "Histoire",
+  "texte": "Roi des Francs et fils de Clotaire II, je suis de la dynastie mérovingienne. Mon ministre est saint Éloi, un orfèvre. Dans une célèbre chanson enfantine, je mets ma culotte à l’envers, et saint Éloi me le fait remarquer.",
+  "reponse": "Dagobert",
+  "variantes": [
+   "Le roi Dagobert",
+   "Dagobert Ier"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c382232e8",
+  "theme": "Animaux",
+  "texte": "Poisson cartilagineux au corps allongé, je peux être bleu, blanc, marteau, tigre ou baleine. On m’appelle aussi parfois « squale ». Dans un film de Steven Spielberg de 1975, je terrorise les baigneurs. Les « Dents de la mer », c’est moi.",
+  "reponse": "Le requin",
+  "variantes": [
+   "Requin",
+   "Un squale"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c3f816c91",
+  "theme": "Culture populaire",
+  "texte": "Marionnette née à Lyon au début du XIXe siècle, je suis un personnage populaire et frondeur, en lutte contre les gendarmes et les autorités. Mon ami s’appelle Gnafron et il aime boire. Je suis la célèbre marionnette à gaine lyonnaise.",
+  "reponse": "Guignol",
+  "variantes": [],
+  "niveau": 1
+ },
+ {
+  "id": "c99f32b80",
+  "theme": "Langue et métiers",
+  "texte": "En mathématiques, je suis chacun des nombres d’un produit. Je désigne aussi l’artisan qui fabrique des instruments de musique, comme les orgues ou les pianos. Employé de La Poste, je distribue le courrier dans vos boîtes aux lettres.",
+  "reponse": "Le facteur",
+  "variantes": [
+   "Facteur"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c81116f12",
+  "theme": "Politique",
+  "texte": "Né à Mont-de-Marsan en 1945, je suis président du RPR. Ministre du Budget de 1986 à 1988, puis des Affaires étrangères, je deviens Premier ministre en 1995. Maire de Bordeaux, je suis le Premier ministre de Jacques Chirac.",
+  "reponse": "Alain Juppé",
+  "variantes": [
+   "Juppé"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c3819cbe9",
+  "theme": "Mythologie",
+  "texte": "Personnage de la mythologie grecque, fils de Laïos et de Jocaste, je suis abandonné bébé pour échapper à un oracle. Sans le savoir, je tue mon père et j’épouse ma mère. Je résous l’énigme du Sphinx. Freud a donné mon nom à un complexe.",
+  "reponse": "Œdipe",
+  "variantes": [
+   "Oedipe"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "c15822e98",
+  "theme": "Jeux",
+  "texte": "Mon ancêtre a été inventé aux États-Unis dans les années 1930 et je suis lancé en 1948. On me joue sur une grille de 225 cases avec 102 jetons : 100 lettres et 2 jokers. Il faut former des mots croisés qui rapportent des points.",
+  "reponse": "Le Scrabble",
+  "variantes": [
+   "Scrabble"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "cbd0460ae",
+  "theme": "Musique",
+  "texte": "Né à Paris en 1918, je suis parolier. J’écris « Les Lacs du Connemara » pour Michel Sardou et « L’Été indien » pour Joe Dassin. Je suis le collaborateur attitré de Gilbert Bécaud, pour qui j’écris « Et maintenant ». Je meurs en 2006.",
+  "reponse": "Pierre Delanoë",
+  "variantes": [
+   "Delanoë"
+  ],
+  "niveau": 3
+ },
+ {
+  "id": "c0db65808",
+  "theme": "Jeux",
+  "texte": "On me dit d’origine persane, et les Français m’ont apporté en Louisiane au XIXe siècle. Ma combinaison la plus forte est la quinte flush royale. Je me joue avec des jetons, et l’on y annonce « tapis » ou l’on y bluffe.",
+  "reponse": "Le poker",
+  "variantes": [
+   "Poker"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "c091635e8",
+  "theme": "Objets",
+  "texte": "Jouet pour bébé, je produis du son lorsqu’on me secoue. Je suis conçu pour qu’il me porte à la bouche et me presse entre ses gencives. Mon nom vient d’un verbe synonyme de secouer. Les bébés me tiennent dans leur petite main.",
+  "reponse": "Le hochet",
+  "variantes": [
+   "Hochet"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "pbe4a0afa",
+  "theme": "Mythologie",
+  "texte": "Dans la mythologie grecque, Hésiode me cite d’abord dans « Les Travaux et les Jours ». Je suis la première femme, façonnée sur ordre de Zeus. Je soulève le couvercle d’une jarre, souvent appelée « boîte », et tous les maux s’en échappent.",
+  "reponse": "Pandore",
+  "variantes": [],
+  "niveau": 2
+ },
+ {
+  "id": "pb7c34fc6",
+  "theme": "Géographie",
+  "texte": "Pays balte dont le drapeau est composé de trois bandes horizontales bleue, noire et blanche, je possède le musée d’art Kumu et le château de Kadriorg. Je borde le golfe de Finlande. Ma capitale est Tallinn.",
+  "reponse": "L’Estonie",
+  "variantes": [
+   "Estonie"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "p41d0ed9e",
+  "theme": "Cinéma et télévision",
+  "texte": "Je vis au XXIIIe siècle, fils d’Amanda Grayson et de l’ambassadeur Sarek. Né sur Vulcain, je suis le premier officier de l’Enterprise. Créé par Gene Roddenberry et incarné par Leonard Nimoy, je suis reconnaissable à mes oreilles pointues.",
+  "reponse": "Spock",
+  "variantes": [
+   "Monsieur Spock",
+   "Mr Spock"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "p61700bc5",
+  "theme": "Technologie",
+  "texte": "Mon logo mélange deux runes, les initiales de Harald Blåtand, roi du Danemark. Mon nom signifie « dent bleue » en anglais. Je permets à des appareils, comme un casque ou une enceinte, de communiquer sans fil à courte distance.",
+  "reponse": "Le Bluetooth",
+  "variantes": [
+   "Bluetooth"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "p01178e40",
+  "theme": "Animaux",
+  "texte": "En 2022, j’étais l’animal de l’année chinoise. Sous le nom de Hodori, j’ai été la mascotte des Jeux olympiques de Séoul en 1988. J’ai un pelage roux rayé de noir, et mon espèce la plus connue vient du Bengale.",
+  "reponse": "Le tigre",
+  "variantes": [
+   "Tigre"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "p1db17a8b",
+  "theme": "Musique",
+  "texte": "Opéra en cinq actes de Charles Gounod, créé en 1859, je compte Siébel, Wagner et Marthe parmi mes personnages secondaires. Marguerite chante mon célèbre « air des bijoux ». Un vieux savant y vend son âme au diable, Méphistophélès.",
+  "reponse": "Faust",
+  "variantes": [],
+  "niveau": 3
+ },
+ {
+  "id": "p99760829",
+  "theme": "Langue française",
+  "texte": "Signe de ponctuation composé de deux éléments, un point au-dessus d’une virgule, je suis aussi le nom d’un théâtre parisien. Je sépare deux phrases indépendantes qui ont un lien logique. Je suis plus fort qu’une virgule mais plus faible qu’un point.",
+  "reponse": "Le point-virgule",
+  "variantes": [
+   "Point-virgule"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "p91a9b95b",
+  "theme": "Personnalités",
+  "texte": "Né à Genève en 1828, de confession protestante, je finis ma vie pauvre et endetté. J’écris « Un souvenir de Solférino » après avoir vu les blessés de la bataille. Je fonde la Croix-Rouge et je partage le premier prix Nobel de la paix en 1901.",
+  "reponse": "Henry Dunant",
+  "variantes": [
+   "Henri Dunant",
+   "Dunant"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "p1d938eee",
+  "theme": "Nature",
+  "texte": "Dans un tableau d’Arcimboldo, mon visage est composé de raisins et de fruits. Je commence par un équinoxe et je fais suite à l’été. Les jours raccourcissent, les feuilles tombent et on ramasse les châtaignes.",
+  "reponse": "L’automne",
+  "variantes": [
+   "Automne"
+  ],
+  "niveau": 1
+ },
+ {
+  "id": "p65eaa959",
+  "theme": "Histoire",
+  "texte": "Dans l’Ancien Régime, je suis le troisième ordre de la société, après le clergé et la noblesse. Sieyès écrit en 1789 que je suis tout, mais que je n’ai été jusqu’ici rien en politique. Je regroupe paysans, artisans et bourgeois.",
+  "reponse": "Le tiers état",
+  "variantes": [
+   "Tiers état",
+   "Le Tiers-État"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "p60f8ea12",
+  "theme": "Mythologie et Internet",
+  "texte": "Créature de la mythologie scandinave, je suis un géant ou un monstre qui vit dans les montagnes. Tolkien me fait apparaître dans « Le Seigneur des anneaux ». Sur Internet, je suis celui qui provoque exprès des polémiques dans les forums.",
+  "reponse": "Le troll",
+  "variantes": [
+   "Troll"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "pc32775c5",
+  "theme": "Langue française",
+  "texte": "Signe diacritique issu de l’écriture wisigothique, je suis aussi présente en turc et en portugais. En français, je ne me place plus que sous le C, dans « garçon », « glaçon » et « leçon ». Je ressemble à un petit crochet.",
+  "reponse": "La cédille",
+  "variantes": [
+   "Cédille"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "p11c673cd",
+  "theme": "Littérature",
+  "texte": "Héroïne d’un roman paru en 1678 et attribué à Madame de Lafayette, je suis mariée au prince de Clèves et amoureuse du duc de Nemours. Marina Vlady m’a incarnée au cinéma dans un film de Jean Delannoy. Mademoiselle de Chartres, c’est moi.",
+  "reponse": "La Princesse de Clèves",
+  "variantes": [
+   "Madame de Clèves"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "pd81391d9",
+  "theme": "Paris",
+  "texte": "On me retrouve dans le Monopoly, où je suis, avec les Champs-Élysées, la case la plus chère. Je relie la place Vendôme à l’Opéra. Zazie a chanté une chanson sous mon nom. Les grands joailliers me bordent.",
+  "reponse": "La rue de la Paix",
+  "variantes": [
+   "Rue de la Paix"
+  ],
+  "niveau": 2
+ },
+ {
+  "id": "pf8af2aeb",
+  "theme": "Langue française",
+  "texte": "Je suis la monnaie d’Haïti. Je désigne aussi un récipient portatif pour transporter de l’eau, que les randonneurs emportent. Familièrement, je désigne une personne un peu niaise ou maladroite, synonyme de godiche.",
+  "reponse": "La gourde",
+  "variantes": [
+   "Gourde"
+  ],
+  "niveau": 2
+ }
+]
