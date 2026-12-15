@@ -10,32 +10,32 @@
 <body data-phase="accueil">
   <header class="bandeau">
     <div class="logo">La Confiture</div>
-    <div id="manche-info"></div>
-    <div class="code-box">Code <strong id="code">····</strong></div>
-    <div id="reseau" class="reseau"></div>
+    <div class="bandeau-droite">
+      <span id="reseau" class="reseau"></span>
+      <span id="manche-info" class="pill-manche"></span>
+      <span class="code-box">Code <strong id="code">····</strong></span>
+    </div>
   </header>
 
-  <main>
-    <section class="scene">
-      <div class="gauche">
-        <div id="volt" class="volt-box"></div>
-        <button id="passer" class="passer secondaire" hidden>Passer ⏭ <kbd>Espace</kbd></button>
-      </div>
+  <main class="scene">
+    <div id="volt" class="volt-box"></div>
 
-      <div class="accueil">
-        <img class="logo-accueil" src="/identite/logo.jpg" alt="La Confiture" />
-        <h1>Rejoignez la partie</h1>
-        <div id="qr" class="qr"></div>
-        <p id="lien" class="lien"></p>
-        <p id="nb-joueurs" class="nb"></p>
+    <div class="accueil">
+      <img class="logo-accueil" src="/identite/logo.jpg" alt="La Confiture" />
+      <div class="rejoindre">
+        <div class="carte-qr">
+          <div id="qr" class="qr"></div>
+          <p id="lien" class="lien"></p>
+        </div>
+        <span id="nb-joueurs" class="nb"></span>
         <div class="reglages">
-          <label>Réponses des joueurs
+          <label>Réponses
             <select id="voix-joueurs">
-              <option value="speechmatics">À la voix (Speechmatics)</option>
-              <option value="texte">Au clavier (test)</option>
+              <option value="speechmatics">À la voix</option>
+              <option value="texte">Au clavier</option>
             </select>
           </label>
-          <label>Face-à-face en
+          <label>Face-à-face
             <select id="cible-ff">
               <option value="12">12 points</option>
               <option value="21">21 points</option>
@@ -45,38 +45,52 @@
         </div>
         <div class="actions">
           <button id="btn-lancer" class="gros" disabled>Lancer la partie</button>
-          <button id="reprendre" class="secondaire" hidden>Reprendre la partie interrompue</button>
+          <button id="reprendre" class="secondaire" hidden>Reprendre</button>
         </div>
       </div>
+    </div>
 
-      <div class="plateau">
-        <div class="entete-question"><span id="valeur" class="valeur"></span><span id="theme" class="theme"></span></div>
-        <div id="manche2" class="manche2" hidden>
-          <ol id="themes" class="themes"></ol>
-          <div id="serie" class="serie"></div>
-          <div id="chrono-tour" class="chrono chrono-tour" hidden><span></span></div>
-        </div>
-        <div id="sablier" class="sablier" hidden>
-          <div class="verre"><div class="grains"></div></div>
-          <div class="sablier-infos"><strong id="sablier-points"></strong><span>points</span><em id="sablier-main"></em></div>
-        </div>
-        <p id="question" class="question"></p>
-        <p id="solution2" class="solution2"></p>
-        <div class="fin-partie"><img class="logo-fin" src="/identite/logo.jpg" alt="" /><p id="vainqueur" class="vainqueur"></p></div>
-        <p id="reponse" class="reponse"></p>
-        <div id="repondant" class="repondant" hidden>
-          <div class="qui"><span class="pastille"></span><span id="repondant-nom"></span></div>
-          <div class="chrono"><span id="chrono"></span></div>
-          <p id="transcription" class="transcription"></p>
-        </div>
+    <div class="plateau">
+      <div class="entete-question"><span id="valeur" class="valeur"></span><span id="theme" class="theme"></span></div>
+      <div id="manche2" class="manche2" hidden>
+        <ol id="themes" class="themes"></ol>
+        <div id="serie" class="serie"></div>
+        <div id="chrono-tour" class="chrono-tour" hidden><span></span></div>
       </div>
-    </section>
+      <div id="sablier" class="sablier" hidden>
+        <svg class="verre" viewBox="0 0 120 180" aria-hidden="true">
+          <defs>
+            <clipPath id="haut-verre"><path d="M22 18 C22 62 54 74 58 90 L62 90 C66 74 98 62 98 18 Z" /></clipPath>
+            <clipPath id="bas-verre"><path d="M58 90 C54 106 22 118 22 162 L98 162 C98 118 66 106 62 90 Z" /></clipPath>
+          </defs>
+          <path class="vitre" d="M22 18 C22 62 54 74 58 90 C54 106 22 118 22 162 L98 162 C98 118 66 106 62 90 C66 74 98 62 98 18 Z" />
+          <g clip-path="url(#haut-verre)"><rect class="sable-haut" x="0" y="30" width="120" height="60" /></g>
+          <g clip-path="url(#bas-verre)"><rect class="sable-bas" x="0" y="100" width="120" height="62" /></g>
+          <rect class="filet" x="58.5" y="88" width="3" height="72" />
+          <path class="contour" d="M22 18 C22 62 54 74 58 90 C54 106 22 118 22 162 M98 18 C98 62 66 74 62 90 C66 106 98 118 98 162" />
+          <rect class="socle" x="8" y="4" width="104" height="14" rx="5" />
+          <rect class="socle" x="8" y="162" width="104" height="14" rx="5" />
+          <rect class="montant" x="12" y="18" width="7" height="144" />
+          <rect class="montant" x="101" y="18" width="7" height="144" />
+        </svg>
+        <div class="sablier-infos"><strong id="sablier-points"></strong><span>pts</span><em id="sablier-main" hidden></em></div>
+      </div>
+      <p id="question" class="question"></p>
+      <p id="reponse" class="reponse"></p>
+      <p id="solution2" class="solution2"></p>
+      <div class="fin-partie"><img class="logo-fin" src="/identite/logo.jpg" alt="" /><p id="vainqueur" class="vainqueur"></p></div>
+      <div id="repondant" class="repondant" hidden>
+        <span id="repondant-av" class="av"></span>
+        <span id="repondant-nom" class="nom"></span>
+        <p id="transcription" class="transcription"></p>
+        <span class="micro" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span>
+        <div class="chrono"><span id="chrono"></span></div>
+      </div>
+    </div>
 
-    <aside class="cote">
-      <h2>Joueurs</h2>
-      <ol id="joueurs" class="joueurs"></ol>
-      <details class="journal-box"><summary>Journal</summary><ol id="journal" class="journal"></ol></details>
-    </aside>
+    <ol id="joueurs" class="joueurs"></ol>
+    <button id="passer" class="passer secondaire" hidden>Passer <kbd>Espace</kbd></button>
+    <details class="journal-box"><summary>Journal</summary><ol id="journal" class="journal"></ol></details>
   </main>
   <script type="module" src="/src/console/main.ts"></script>
 </body>

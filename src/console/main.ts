@@ -29,7 +29,9 @@ const DUREE_REPONSE_MS = 8000;                        // micro ouvert au plus 8 
 const MARGE_TRANSCRIPTION_MS = 6000;                  // temps de transcription et de réseau, non décompté au joueur
 const ATTENTE_APRES_LECTURE_MS = 5000;                // temps laissé pour buzzer une fois la question lue
 const ATTENTE_CHOIX_MS = 15000;                       // choix du thème ou de la main sur le téléphone
-const COULEURS = ['#ffd23f', '#3bceac', '#ee4266', '#7b6cf6', '#ff8c42', '#4cc9f0', '#a7e05f', '#f78fb3', '#f5f5f5', '#c08552', '#00b894', '#e17055'];
+// Teintes pastel des avatars, accordées au papier crème de l'identité
+const COULEURS = ['#E6DEFF', '#FFE7A3', '#FFD3CB', '#CFE6FF', '#D9F2C7', '#FFD9F0', '#FFDDB8', '#C9EFE6', '#EADCC4', '#D6D0FF', '#F4F1A8', '#F7C9D9'];
+const initiales = (n: string) => n.trim().slice(0, 2).toUpperCase();
 const SAUVEGARDE = 'ta-partie';
 const NOMS_MANCHES = { 1: 'Neuf points gagnants', 2: 'Quatre à la suite', 3: 'Face-à-face' } as const;
 
@@ -570,13 +572,16 @@ function rendre() {
   document.body.dataset.phase = S.phase;
   document.body.dataset.manche = String(S.manche);
   $('#code').textContent = S.code;
-  $('#manche-info').textContent = S.phase === 'accueil' ? ''
-    : S.manche === 1 ? `Manche 1 · Neuf points gagnants · ${S.cible} qualifiés`
+  const titre = S.phase === 'accueil' ? ''
+    : S.manche === 1 ? 'Manche 1 · Neuf points gagnants'
       : S.manche === 2 ? 'Manche 2 · Quatre à la suite'
         : `Face-à-face · ${S.m3?.cible ?? cibleFaceAFace} points`;
+  $('#manche-info').textContent = titre;
+  $('#question').dataset.titre = S.phase === 'annonce' ? titre.replace(/^Manche \d · /, '') : '';
   const badge = $('#valeur');
-  badge.textContent = S.departage ? 'Jeu décisif' : S.manche === 1 && S.q ? points(S.valeur) : '';
-  badge.dataset.v = String(S.valeur);
+  const joueurM2 = S.manche === 2 ? S.m2?.joueur || S.m2?.choisit : null;
+  badge.textContent = S.departage ? 'Jeu décisif' : joueurM2 ? nom(joueurM2) : S.manche === 1 && S.q ? points(S.valeur) : '';
+  badge.dataset.v = joueurM2 ? '' : String(S.valeur);
   $('#theme').textContent = S.theme;
   rendreJoueurs();
   rendreRepondant();
@@ -589,7 +594,6 @@ function rendre() {
 }
 
 function rendreJoueurs() {
-  const max = S.manche === 1 ? POINTS_QUALIF : S.manche === 2 ? SERIE_MAX : (S.m3?.cible || cibleFaceAFace);
   const tri = S.phase === 'accueil' ? S.joueurs
     : [...S.joueurs].sort((a, b) => Number(a.elimine) - Number(b.elimine) || Number(b.qualifie) - Number(a.qualifie) || b.score - a.score);
   $('#joueurs').innerHTML = tri.map((j) => {
@@ -597,12 +601,12 @@ function rendreJoueurs() {
       : S.m3?.main === j.pid && S.phase !== 'fin' ? 'Main'
         : S.departage?.joueurs.includes(j.pid) ? `Jeu décisif · ${S.departage.points[j.pid] || 0}`
           : S.phase === 'accueil' && j.pid === S.hote ? 'Hôte' : '';
-    const actif = S.repondant === j.pid || S.m2?.joueur === j.pid;
+    const actif = S.repondant === j.pid || S.m2?.joueur === j.pid || (S.phase === 'choix' && S.m2?.choisit === j.pid);
     return `
     <li class="joueur ${j.qualifie ? 'qualifie' : ''} ${j.elimine ? 'elimine' : ''} ${S.bloques.includes(j.pid) ? 'bloque' : ''} ${actif ? 'main' : ''} ${j.connecte ? '' : 'absent'}" style="--c:${j.couleur}">
-      <span class="pastille"></span>
+      <span class="av">${esc(initiales(j.nom))}</span>
       <span class="nom">${esc(j.nom)}</span>
-      ${S.phase === 'accueil' || j.elimine ? '' : `<span class="jauge"><span style="width:${Math.min(100, (j.score / max) * 100)}%"></span></span><span class="score">${j.score}</span>`}
+      ${S.phase === 'accueil' || j.elimine ? '' : `<span class="score">${j.score}</span>`}
       ${tag ? `<span class="tag">${tag}</span>` : ''}
     </li>`;
   }).join('');
@@ -633,7 +637,8 @@ function rendreManche2() {
   $('#themes').hidden = S.phase !== 'choix';
   $('#serie').hidden = !m2.joueur;
   $('#serie').dataset.dernier = S.phase === 'verdict' ? m2.dernier || '' : '';
-  $('#serie').innerHTML = Array.from({ length: SERIE_MAX }, (_, i) => `<span class="${i < m2.serie ? 'allumee' : ''}"></span>`).join('');
+  $('#serie').innerHTML = Array.from({ length: SERIE_MAX }, (_, i) =>
+    `<span class="${i < m2.serie ? 'allumee' : i === m2.serie ? 'courante' : ''}">${i < m2.serie ? '✓' : i + 1}</span>`).join('<i></i>');
   $('#solution2').textContent = S.phase === 'verdict' && m2.solution ? m2.solution : '';
   if (chronoTour) clearInterval(chronoTour);
   const fin = m2.finTour;
@@ -655,10 +660,10 @@ function rendreManche2() {
 function rendreSablier() {
   const m3 = S.m3;
   const box = $('#sablier');
-  box.hidden = !(S.manche === 3 && m3 && ['lecture', 'attente', 'reponse', 'verdict', 'solution'].includes(S.phase));
+  box.hidden = !(S.manche === 3 && m3 && ['main', 'lecture', 'attente', 'reponse', 'verdict', 'solution'].includes(S.phase));
   if (!m3 || box.hidden) return;
   const reste = Math.max(0, m3.total - m3.ecoule);
-  ($('#sablier .grains') as HTMLElement).style.height = (reste / m3.total) * 100 + '%';
+  box.style.setProperty('--r', String(reste / m3.total));
   $('#sablier-points').textContent = String(zone(m3.ecoule)?.points ?? 0);
   $('#sablier-main').textContent = m3.main ? `Main : ${nom(m3.main)}` : '';
 }
@@ -672,6 +677,7 @@ function rendreRepondant() {
   const j = joueur(S.repondant || S.verdict?.pid || null);
   box.style.setProperty('--c', j?.couleur || '#fff');
   $('#repondant-nom').textContent = j?.nom || '';
+  $('#repondant-av').textContent = j ? initiales(j.nom) : '';
   box.dataset.verdict = S.phase === 'verdict' ? (S.verdict?.ok ? 'bon' : 'faux') : '';
   rendreTranscription();
   if (S.phase === 'reponse' && S.finReponse) {
@@ -679,7 +685,8 @@ function rendreRepondant() {
     if (chrono) clearInterval(chrono);
     chrono = setInterval(() => {
       const reste = Math.max(0, fin - performance.now());
-      $('#chrono').style.width = (reste / total) * 100 + '%';
+      $('#chrono').style.setProperty('--p', String(reste / total));
+      $('#chrono').textContent = String(Math.ceil((reste * ACCEL) / 1000));
       if (!reste && chrono) clearInterval(chrono);
     }, 50);
   }

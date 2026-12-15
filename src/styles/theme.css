@@ -1,15 +1,29 @@
-/* Habillage provisoire : toute l'identité visuelle (couleurs, police, arrondis) est ici, en attendant la vraie charte. */
+/* Identité « La Confiture » : papier crème, contours encre, ombres décalées, violet / abricot / corail / lilas.
+   Polices auto-hébergées (fontsource) : Shrikhand pour le logo, Unbounded pour les titres et chiffres, Instrument Sans pour le texte. */
+@import '@fontsource/shrikhand/400.css';
+@import '@fontsource/unbounded/500.css';
+@import '@fontsource/unbounded/700.css';
+@import '@fontsource/unbounded/900.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/instrument-sans/700.css';
+
 :root {
-  --fond: #0d1030;
-  --fond2: #161a45;
-  --carte: #1e2358;
-  --texte: #f4f1ea;
-  --discret: #9aa0d0;
-  --ampoule: #ffd23f;
-  --menthe: #3bceac;
-  --rouge: #ee4266;
-  --rayon: 18px;
-  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--texte);
-  background: radial-gradient(1200px 700px at 30% 0%, #23296b 0%, var(--fond) 60%) fixed;
+  --papier: #F3EEE3;
+  --carte: #FFFDF8;
+  --encre: #16161D;
+  --violet: #6A3CF0;
+  --abricot: #FFC21A;
+  --corail: #FF6B57;
+  --lilas: #E6DEFF;
+  --sable: #E4DDCD;
+  --gris: #8A8274;
+  --trait: 3px;
+  --ombre: 8px;
+  --rayon: 24px;
+  --titre: Unbounded, 'Arial Black', sans-serif;
+  --logo: Shrikhand, Georgia, serif;
+  font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--encre);
+  background: var(--papier);
 }

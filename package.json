@@ -11,6 +11,9 @@
     "e2e": "python3 tests/e2e_partie.py"
   },
   "devDependencies": {
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/shrikhand": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
