@@ -4,8 +4,8 @@ Quiz de culture générale en trois manches (Neuf points gagnants, Quatre à la 
 écran avec un buzzer sur le téléphone de chaque joueur (jusqu'à 12), des réponses données à la voix et Volt, un
 présentateur robot. Conception : https://claude.ai/artifact/5senyEiSMWKDdZtWgM6eNW
 
-**État : prototype de la manche 1 (Neuf points gagnants).** L'habillage est provisoire : toute l'identité visuelle
-est regroupée dans `src/styles/theme.css` (couleurs, police) et `src/console/avatar.ts` (dessin de Volt).
+**État : prototype de la manche 1 (Neuf points gagnants).** Identité visuelle « La Confiture » : couleurs et polices
+(auto-hébergées) dans `src/styles/theme.css`, écrans dans `src/styles/console.css` et `src/styles/play.css`.
 
 ## Lancer en local
 
@@ -37,5 +37,6 @@ npm run dev
 
 ```
 npm test                         # règles et correction des réponses
-npm run dev & npm run e2e        # partie complète simulée (python3 tests/e2e_partie.py 12 pour 12 joueurs)
+npm run dev & npm run e2e        # partie complète simulée (python3 tests/e2e_partie.py 12 pour 12 joueurs ;
+                                 # TOUR=tests/captures/tour pour une capture de chaque écran)
 ```

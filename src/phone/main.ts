@@ -49,7 +49,7 @@ function ecranRejoindre() {
 async function rejoindre() {
   document.body.dataset.ecran = 'attente';
   $('#mon-nom').textContent = nom;
-  transport = await createTransport({ code, clientId: 'j-' + pid, onStatus: (s, r) => { $('#reseau').textContent = (STATUS_LABEL[s] || s) + (r ? ` (${r})` : ''); } });
+  transport = await createTransport({ code, clientId: 'j-' + pid, onStatus: (s, r) => { $('#reseau').textContent = (STATUS_LABEL[s] || s) + (r ? ` (${r})` : ''); $('#reseau').dataset.s = s; } });
   horloge = new Horloge(transport, pid);
   transport.on('state', (d: EtatPublic) => { E = d; rendre(); });
   transport.on('refus', (d) => { if (d?.to === pid) { $('#alerte').textContent = d.raison; document.body.dataset.ecran = 'refus'; } });
@@ -89,7 +89,9 @@ function demarrerReponse() {
   const debut = performance.now();
   const chrono = setInterval(() => {
     const reste = Math.max(0, DUREE_REPONSE_MS - (performance.now() - debut));
-    for (const id of ['#chrono-joueur', '#chrono-joueur-c']) $(id).style.width = (reste / DUREE_REPONSE_MS) * 100 + '%';
+    $('#chrono-joueur-c').style.width = (reste / DUREE_REPONSE_MS) * 100 + '%';
+    $('.anneau').style.setProperty('--p', String(reste / DUREE_REPONSE_MS));
+    $('#chrono-joueur').textContent = `${Math.ceil(reste / 1000)} s`;
     if (!reste) clearInterval(chrono);
   }, 50);
   let envoye = false;
@@ -165,7 +167,9 @@ function rendre() {
   if (!j) { document.body.dataset.ecran = 'attente'; return; }
   document.body.style.setProperty('--c', j.couleur);
   $('#mon-nom').textContent = j.nom;
-  $('#mon-score').textContent = E.phase === 'accueil' || j.elimine ? '' : E.manche === 2 ? `série ${j.score}` : `${j.score} pt${j.score > 1 ? 's' : ''}`;
+  $('#mon-av').textContent = j.nom.trim().slice(0, 2).toUpperCase();
+  $('#mon-score').textContent = E.phase === 'accueil' || j.elimine ? '' : String(j.score);
+  document.body.dataset.manche = String(E.manche);
   $('#badge-main').hidden = !(E.manche === 3 && E.m3?.main === pid);
   $('#info').textContent = E.manche === 1 && E.theme && !['accueil', 'fin'].includes(E.phase) ? `${E.theme} · ${E.valeur} pt${E.valeur > 1 ? 's' : ''}`
     : E.manche === 2 && E.theme && E.m2?.joueur ? `${E.theme} · ${nomDe(E.m2.joueur)}` : '';
@@ -202,7 +206,7 @@ function rendre() {
   b.toggleAttribute('disabled', !actif);
   $('#sous-buzzer').innerHTML = E.bloques.includes(pid) ? 'Bloqué pour cette question'
     : E.phase === 'reponse' ? `${esc(nomDe(E.repondant))} a la main`
-      : actif ? 'Buzze dès que tu sais !' : 'Patiente…';
+      : '';
 }
 
 $('#choix').addEventListener('click', (e) => {

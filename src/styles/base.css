@@ -1,12 +1,33 @@
 @import './theme.css';
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; }
+body { margin: 0; min-height: 100vh; background: var(--papier); }
+
 button {
-  font: inherit; border: 0; border-radius: 999px; padding: .8em 1.6em; cursor: pointer;
-  background: var(--ampoule); color: #1b1600; font-weight: 800;
+  font: inherit; font-family: var(--titre); font-weight: 900; letter-spacing: .03em; text-transform: uppercase;
+  border: var(--trait) solid var(--encre); border-radius: 20px; padding: .8em 1.6em; cursor: pointer;
+  background: var(--abricot); color: var(--encre); box-shadow: 6px 6px 0 var(--encre);
+  transition: transform .08s, box-shadow .08s;
 }
-button[disabled] { opacity: .4; cursor: default; }
-button.secondaire { background: transparent; color: var(--texte); border: 2px solid #ffffff44; }
-input, select { font: inherit; padding: .6em .8em; border-radius: 12px; border: 2px solid #ffffff33; background: #0b0e28; color: var(--texte); }
-.discret { color: var(--discret); font-size: .9em; }
+button:active:not([disabled]) { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--encre); }
+button[disabled] { background: var(--sable); box-shadow: none; opacity: .6; cursor: default; }
+button.secondaire { background: var(--carte); }
+input, select {
+  font: inherit; font-weight: 600; padding: .6em .8em; border-radius: 16px; border: var(--trait) solid var(--encre);
+  background: var(--carte); color: var(--encre);
+}
+input:focus, select:focus { outline: 3px solid var(--violet); outline-offset: 2px; }
+.discret { color: var(--gris); font-size: .9em; }
+
+/* Logo texte (en-têtes) : Shrikhand abricot, contour et ombre encre */
+.logo {
+  font-family: var(--logo); color: var(--abricot); line-height: 1; white-space: nowrap;
+  -webkit-text-stroke: .07em var(--encre); paint-order: stroke fill; text-shadow: .07em .07em 0 var(--encre);
+}
+
+/* Avatar rond à initiales, teinte du joueur */
+.av {
+  flex: none; width: var(--t, 44px); height: var(--t, 44px); border-radius: 50%; display: grid; place-items: center;
+  background: var(--c, var(--lilas)); border: var(--trait) solid var(--encre);
+  font-family: var(--titre); font-weight: 900; font-size: calc(var(--t, 44px) * .36); color: var(--encre);
+}

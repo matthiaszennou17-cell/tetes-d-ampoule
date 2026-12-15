@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get('BASE', 'http://localhost:8888')
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 4
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 7)
+TOUR = os.environ.get('TOUR')  # dossier où ranger une capture de chaque écran (TOUR=tests/captures/tour)
 NOMS = ['Ana', 'Bilal', 'Chloé', 'Dov', 'Elsa', 'Farid', 'Gaëlle', 'Hugo', 'Inès', 'Jules', 'Kenza', 'Léo']
 
 
@@ -29,6 +30,7 @@ def main():
         ctx = nav.new_context()
         erreurs = []
         console = ctx.new_page()
+        console.set_viewport_size({'width': 1600, 'height': 900})
         console.on('pageerror', lambda e: erreurs.append(f'console: {e}'))
         console.goto(f'{BASE}/?local=1&rapide')
         console.wait_for_function("document.querySelector('#code').textContent.length === 4")
@@ -37,10 +39,15 @@ def main():
         for i in range(N):
             pid = f'test{i}'
             t = ctx.new_page()
+            t.set_viewport_size({'width': 390, 'height': 844})
             t.on('pageerror', lambda e, i=i: erreurs.append(f'téléphone {i}: {e}'))
             t.goto(f'{BASE}/j/{code}?local=1&rapide&auto&nom={NOMS[i]}&pid={pid}')
             tels[pid] = t
         console.wait_for_function(f'window.__ta.S.joueurs.length === {N}', timeout=15000)
+        if TOUR:
+            os.makedirs(TOUR, exist_ok=True)
+            console.screenshot(path=f'{TOUR}/c-0-accueil.png')
+            tels['test0'].screenshot(path=f'{TOUR}/t-0-attente.png')
         console.click('#btn-lancer')
         print('Partie', code, f'· {N} joueurs')
 
@@ -70,6 +77,15 @@ def main():
                     console.screenshot(path=f'tests/captures/console-manche{m}.png')
                     if m == 3 and s['m3']['main']:
                         tels[s['m3']['main']].screenshot(path='tests/captures/telephone-main.png')
+            if TOUR:  # visite guidée : une capture de chaque écran rencontré (console + téléphone concerné)
+                ecran = (s['manche'], s['phase'], bool(s['departage']))
+                if ecran not in vu:
+                    vu.add(ecran)
+                    nomc = f"{s['manche']}-{s['phase']}{'-dep' if s['departage'] else ''}"
+                    console.screenshot(path=f'{TOUR}/c-{nomc}.png')
+                    qui = s['repondant'] or (s['m2'] or {}).get('choisit') or (s['m3'] or {}).get('main') or next(iter(tels))
+                    if qui in tels:
+                        tels[qui].screenshot(path=f'{TOUR}/t-{nomc}.png')
             cle = (s['q'], len(s['bloques']), s['phase'], s['manche'], s['finReponse'] if s['phase'] == 'reponse' else None)
             if cle in vu:
                 time.sleep(0.03)
