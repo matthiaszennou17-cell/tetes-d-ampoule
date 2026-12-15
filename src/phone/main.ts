@@ -100,8 +100,8 @@ function demarrerReponse() {
     transport.publish('fin_voix', { pid, q, texte, erreur });
   };
 
-  if (E.voix === 'texte' || !voix.ready) {
-    // Mode clavier : test sans micro, ou micro indisponible
+  // Mode clavier : test sans micro, micro indisponible, ou voix en panne en cours de route
+  const clavier = (dureeMs: number) => {
     document.body.dataset.ecran = 'clavier';
     const input = $('#reponse-texte') as HTMLInputElement;
     input.value = '';
@@ -110,15 +110,16 @@ function demarrerReponse() {
     input.oninput = () => transport.publish('voix', { pid, q, texte: input.value });
     const envoyer = (ev?: Event) => { ev?.preventDefault(); finir(input.value.trim()); };
     ($('#form-reponse') as HTMLFormElement).onsubmit = envoyer;
-    setTimeout(() => finir(input.value.trim()), DUREE_REPONSE_MS);
-    return;
-  }
+    setTimeout(() => finir(input.value.trim()), dureeMs);
+  };
+  if (E.voix === 'texte' || !voix.ready) { clavier(DUREE_REPONSE_MS); return; }
 
   // À la voix : micro ouvert 8 s au plus ; fin anticipée après 1 s de silence une fois une vraie proposition dite
   document.body.dataset.ecran = 'micro';
   const finales: string[] = [];
   let partiel = '';
   let dernierEnvoi = 0;
+  let bascule = false;
   const texte = () => [...finales, partiel].filter(Boolean).join(' ').trim();
   const diffuser = (force = false) => {
     const t = performance.now();
@@ -134,8 +135,15 @@ function demarrerReponse() {
       diffuser(t.end_of_turn);
       if (t.end_of_turn && aPropose(texte())) h.stop();
     },
-    onError: (_c: string, msg: string) => { $('#alerte').textContent = 'Voix : ' + msg; },
-    onEnd: () => { if (partiel && !finales.length) finales.push(partiel); partiel = ''; diffuser(true); finir(texte()); },
+    onError: (_c: string, msg: string) => {
+      $('#alerte').textContent = 'Voix : ' + msg;
+      // Rien entendu et la voix tombe : on passe au clavier pour le temps qui reste, plutôt que de compter une réponse vide
+      if (!texte() && !bascule) {
+        bascule = true;
+        clavier(Math.max(0, DUREE_REPONSE_MS - (performance.now() - debut)));
+      }
+    },
+    onEnd: () => { if (bascule) return; if (partiel && !finales.length) finales.push(partiel); partiel = ''; diffuser(true); finir(texte()); },
   }, DUREE_REPONSE_MS);
 }
 
